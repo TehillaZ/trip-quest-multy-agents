@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="860" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="600" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#0F172A">The Trip Planning Team</text>
+  <text x="600" y="74" text-anchor="middle" font-size="20" fill="#475569">צוות תכנון הטיול</text>
+
+  <!-- Zones -->
+  <rect x="30" y="150" width="330" height="585" rx="22" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="195" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#B91C1C">CHECKERS: can say NO</text>
+  <text x="195" y="206" text-anchor="middle" font-size="16" fill="#B91C1C">בודקים: רשאים לפסול</text>
+
+  <rect x="840" y="150" width="330" height="585" rx="22" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="1005" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#15803D">PROPOSERS: suggest a plan</text>
+  <text x="1005" y="206" text-anchor="middle" font-size="16" fill="#15803D">מציעים: רק מציעים</text>
+
+  <!-- Connections to the Travel Agent -->
+  <line x1="300" y1="300" x2="520" y2="420" stroke="#64748B" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="300" y1="580" x2="520" y2="480" stroke="#64748B" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="900" y1="300" x2="680" y2="420" stroke="#64748B" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="900" y1="580" x2="680" y2="480" stroke="#64748B" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="600" y1="160" x2="600" y2="340" stroke="#64748B" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="652" x2="600" y2="720" stroke="#64748B" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Input: scenario -->
+  <rect x="440" y="100" width="320" height="60" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" filter="url(#shadow)"/>
+  <text x="600" y="126" text-anchor="middle" font-size="17" font-weight="600" fill="#0F172A">📄 Scenario: 5 travelers + budget</text>
+  <text x="600" y="149" text-anchor="middle" font-size="15" fill="#475569">תרחיש: 5 מטיילים + תקציב</text>
+
+  <!-- Travel Agent (center) -->
+  <circle cx="600" cy="420" r="80" fill="#EDE9FE" stroke="#7C3AED" stroke-width="4" filter="url(#shadow)"/>
+  <text x="600" y="446" text-anchor="middle" font-size="70">🧭</text>
+  <text x="600" y="530" text-anchor="middle" font-size="20" font-weight="700" fill="#5B21B6">Travel Agent (manager)</text>
+  <text x="600" y="554" text-anchor="middle" font-size="17" fill="#5B21B6">סוכן הנסיעות (המנהל)</text>
+  <text x="600" y="600" text-anchor="middle" font-size="14" fill="#334155">Passes every message, decides who works next,</text>
+  <text x="600" y="618" text-anchor="middle" font-size="14" fill="#334155">and asks Noa when there is no solution</text>
+  <text x="600" y="640" text-anchor="middle" font-size="14" fill="#334155">מעביר כל הודעה, מחליט מי עובד, ושואל את נועה כשאין פתרון</text>
+
+  <!-- Budget Agent -->
+  <circle cx="195" cy="290" r="58" fill="#FFF7ED" stroke="#EA580C" stroke-width="4" filter="url(#shadow)"/>
+  <text x="195" y="312" text-anchor="middle" font-size="54">💰</text>
+  <rect x="235" y="238" width="62" height="26" rx="13" fill="#EA580C"/>
+  <text x="266" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">VETO</text>
+  <text x="195" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#9A3412">Budget Agent</text>
+  <text x="195" y="397" text-anchor="middle" font-size="16" fill="#9A3412">סוכן התקציב</text>
+  <text x="195" y="421" text-anchor="middle" font-size="14" fill="#334155">Calculates the money.</text>
+  <text x="195" y="439" text-anchor="middle" font-size="14" fill="#334155">Too expensive? Says where to save</text>
+  <text x="195" y="459" text-anchor="middle" font-size="14" fill="#334155">מחשב את הכסף, ומציע איפה לחסוך</text>
+
+  <!-- Constraints Agent -->
+  <circle cx="195" cy="555" r="58" fill="#FEF2F2" stroke="#DC2626" stroke-width="4" filter="url(#shadow)"/>
+  <text x="195" y="577" text-anchor="middle" font-size="54">⚖️</text>
+  <rect x="235" y="503" width="62" height="26" rx="13" fill="#DC2626"/>
+  <text x="266" y="521" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">VETO</text>
+  <text x="195" y="639" text-anchor="middle" font-size="19" font-weight="700" fill="#991B1B">Constraints Agent</text>
+  <text x="195" y="662" text-anchor="middle" font-size="16" fill="#991B1B">סוכן האילוצים</text>
+  <text x="195" y="684" text-anchor="middle" font-size="14" fill="#334155">Checks rules: passport, stairs, food, hours</text>
+  <text x="195" y="702" text-anchor="middle" font-size="14" fill="#334155">בודק חוקים: דרכון, מדרגות, אוכל, שעות</text>
+
+  <!-- Logistics Agent -->
+  <circle cx="1005" cy="290" r="58" fill="#ECFDF5" stroke="#059669" stroke-width="4" filter="url(#shadow)"/>
+  <text x="1005" y="312" text-anchor="middle" font-size="54">✈️</text>
+  <text x="1005" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#065F46">Logistics Agent</text>
+  <text x="1005" y="397" text-anchor="middle" font-size="16" fill="#065F46">סוכן הלוגיסטיקה</text>
+  <text x="1005" y="421" text-anchor="middle" font-size="14" fill="#334155">Picks where to go, the flights,</text>
+  <text x="1005" y="439" text-anchor="middle" font-size="14" fill="#334155">the hotel, and who shares a room</text>
+  <text x="1005" y="459" text-anchor="middle" font-size="14" fill="#334155">בוחר יעד, טיסות, מלון ומי ישן עם מי</text>
+
+  <!-- Itinerary Agent -->
+  <circle cx="1005" cy="555" r="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="4" filter="url(#shadow)"/>
+  <text x="1005" y="577" text-anchor="middle" font-size="54">🗓️</text>
+  <text x="1005" y="639" text-anchor="middle" font-size="19" font-weight="700" fill="#1E40AF">Itinerary Agent</text>
+  <text x="1005" y="662" text-anchor="middle" font-size="16" fill="#1E40AF">סוכן המסלול</text>
+  <text x="1005" y="684" text-anchor="middle" font-size="14" fill="#334155">Plans what everyone does each day</text>
+  <text x="1005" y="702" text-anchor="middle" font-size="14" fill="#334155">מתכנן מה כל אחד עושה בכל יום</text>
+
+  <!-- Output -->
+  <rect x="420" y="722" width="360" height="62" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" filter="url(#shadow)"/>
+  <text x="600" y="748" text-anchor="middle" font-size="17" font-weight="600" fill="#0F172A">✅ Trip plan  or  ❓ question for Noa</text>
+  <text x="600" y="772" text-anchor="middle" font-size="15" fill="#475569">תוכנית טיול, או שאלה לנועה</text>
+
+  <!-- Footer rule -->
+  <text x="600" y="826" text-anchor="middle" font-size="15" fill="#475569">The agents never talk to each other. Everything goes through the Travel Agent.</text>
+  <text x="600" y="848" text-anchor="middle" font-size="15" fill="#475569">הסוכנים לא מדברים זה עם זה. הכול עובר דרך סוכן הנסיעות</text>
+</svg>
