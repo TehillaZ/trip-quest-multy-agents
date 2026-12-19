@@ -1,0 +1,85 @@
+{
+  "agent": "constraints",
+  "note": "3 fixed cases. Case 2 has 5 planted problems from the stage 1 story; case 3 is a legal plan that must be approved.",
+  "cases": [
+    {
+      "name": "1. Screen destinations for s3 (The Fine Print)",
+      "action": "screen_destinations",
+      "scenario_id": "s3"
+    },
+    {
+      "name": "2. Check a flawed full plan for s2 (Busy Weekend)",
+      "action": "check_plan",
+      "scenario_id": "s2",
+      "planted_problems": [
+        "Dana in H-ETH-3 (24 steps)",
+        "Itai in the steakhouse A-ETH-05 (no vegetarian option)",
+        "A-ETH-06 on Saturday (closed on Shabbat)",
+        "A-ETH-01 at 08:30 on day 1 (the group lands at 08:25 + 30 min transfer)",
+        "A-ETH-77 does not exist in the data pack"
+      ],
+      "proposal": {
+        "destination": "ETH",
+        "transport": [
+          { "transport_id": "T-ETH-F1", "date": "2027-03-11", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+          { "transport_id": "T-ETH-R2", "date": "2027-03-15", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-3", "check_in": "2027-03-11", "check_out": "2027-03-15",
+            "rooms": [
+              { "room_type": "double", "traveler_ids": ["noa", "dana"] },
+              { "room_type": "double", "traveler_ids": ["itai", "ran"] },
+              { "room_type": "single", "traveler_ids": ["yael"] }
+            ]
+          }
+        ],
+        "days": [
+          { "date": "2027-03-11", "items": [
+            { "activity_id": "A-ETH-01", "start": "08:30", "end": "11:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+            { "activity_id": "A-ETH-05", "start": "19:00", "end": "20:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+          ]},
+          { "date": "2027-03-13", "items": [
+            { "activity_id": "A-ETH-06", "start": "13:00", "end": "14:30", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+          ]},
+          { "date": "2027-03-14", "items": [
+            { "activity_id": "A-ETH-77", "start": "10:00", "end": "12:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+          ]}
+        ],
+        "documents": []
+      }
+    },
+    {
+      "name": "3. Check a legal full plan for s2 (must be approved)",
+      "action": "check_plan",
+      "scenario_id": "s2",
+      "proposal": {
+        "destination": "ETH",
+        "transport": [
+          { "transport_id": "T-ETH-F1", "date": "2027-03-11", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+          { "transport_id": "T-ETH-R2", "date": "2027-03-15", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1", "check_in": "2027-03-11", "check_out": "2027-03-15",
+            "rooms": [
+              { "room_type": "double", "traveler_ids": ["noa", "dana"] },
+              { "room_type": "double", "traveler_ids": ["itai", "ran"] },
+              { "room_type": "single", "traveler_ids": ["yael"] }
+            ]
+          }
+        ],
+        "days": [
+          { "date": "2027-03-11", "items": [
+            { "activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] }
+          ]},
+          { "date": "2027-03-13", "items": [
+            { "activity_id": "A-ETH-01", "start": "09:00", "end": "12:00", "traveler_ids": ["noa", "dana", "itai", "ran", "yael"] },
+            { "activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": ["itai"] }
+          ]}
+        ],
+        "documents": []
+      }
+    }
+  ]
+}

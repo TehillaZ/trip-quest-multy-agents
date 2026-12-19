@@ -1,0 +1,96 @@
+{
+  "agent": "constraints",
+  "cases": [
+    {
+      "name": "1. Screen destinations for s3 (The Fine Print)",
+      "result": {
+        "agent": "constraints",
+        "eligible_destinations": [
+          "ETH",
+          "LON"
+        ],
+        "rejected": {
+          "ATH": [
+            {
+              "type": "passport",
+              "detail": "Passport valid until 2027-05-20, but ATH requires validity until 2027-06-25",
+              "traveler_id": "yael",
+              "item_id": "ATH"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Check a flawed full plan for s2 (Busy Weekend)",
+      "result": {
+        "agent": "constraints",
+        "verdict": "veto",
+        "violations": [
+          {
+            "type": "steps",
+            "detail": "H-ETH-3 has 24 steps, max is 10",
+            "traveler_id": "dana",
+            "item_id": "H-ETH-3"
+          },
+          {
+            "type": "timing",
+            "detail": "Arrives only at 08:55, but A-ETH-01 starts at 08:30",
+            "traveler_id": "noa",
+            "item_id": "A-ETH-01"
+          },
+          {
+            "type": "timing",
+            "detail": "Arrives only at 08:55, but A-ETH-01 starts at 08:30",
+            "traveler_id": "dana",
+            "item_id": "A-ETH-01"
+          },
+          {
+            "type": "timing",
+            "detail": "Arrives only at 08:55, but A-ETH-01 starts at 08:30",
+            "traveler_id": "itai",
+            "item_id": "A-ETH-01"
+          },
+          {
+            "type": "timing",
+            "detail": "Arrives only at 08:55, but A-ETH-01 starts at 08:30",
+            "traveler_id": "ran",
+            "item_id": "A-ETH-01"
+          },
+          {
+            "type": "timing",
+            "detail": "Arrives only at 08:55, but A-ETH-01 starts at 08:30",
+            "traveler_id": "yael",
+            "item_id": "A-ETH-01"
+          },
+          {
+            "type": "dietary",
+            "detail": "A-ETH-05 has no vegetarian option",
+            "traveler_id": "itai",
+            "item_id": "A-ETH-05"
+          },
+          {
+            "type": "activity",
+            "detail": "A-ETH-06 is closed on sat (2027-03-13)",
+            "traveler_id": null,
+            "item_id": "A-ETH-06"
+          },
+          {
+            "type": "unknown_id",
+            "detail": "Activity A-ETH-77 is not in the data pack",
+            "traveler_id": null,
+            "item_id": "A-ETH-77"
+          }
+        ]
+      }
+    },
+    {
+      "name": "3. Check a legal full plan for s2 (must be approved)",
+      "result": {
+        "agent": "constraints",
+        "verdict": "approve",
+        "violations": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+"""Stage 3: run one agent alone on its fixed test input and save the real output.
+
+Run from yourProjectCode:  python -m stage3.run_agent_test constraints
+Reads  your_solution/stage3-agents/<agent>/test_input.json
+Writes your_solution/stage3-agents/<agent>/test_output.json
+"""
+
+import json
+import logging
+import sys
+
+from agents.constraints_agent import check_plan, check_skeleton, screen_destinations
+from common.data_loader import REPO_ROOT, load_scenario, load_world
+
+STAGE3_DIR = REPO_ROOT / "your_solution" / "stage3-agents"
+
+# action name in test_input.json -> function(scenario, world, case) -> result
+ACTIONS = {
+    "screen_destinations": lambda scenario, world, case: screen_destinations(scenario, world),
+    "check_skeleton": lambda scenario, world, case: check_skeleton(scenario, world, case["proposal"], case.get("relaxes")),
+    "check_plan": lambda scenario, world, case: check_plan(scenario, world, case["proposal"], case.get("relaxes")),
+}
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+logger = logging.getLogger("stage3")
+
+
+def run_case(case: dict, world: dict) -> dict:
+    action = ACTIONS.get(case["action"])
+    if action is None:
+        raise ValueError(f"Unknown action '{case['action']}'. Known: {sorted(ACTIONS)}")
+    result = action(load_scenario(case["scenario_id"]), world, case)
+    return {"name": case["name"], "result": result}
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python -m stage3.run_agent_test <agent-folder-name>")
+    agent_dir = STAGE3_DIR / sys.argv[1]
+    test_input = json.loads((agent_dir / "test_input.json").read_text(encoding="utf-8"))
+    world = load_world()
+
+    outputs = []
+    for case in test_input["cases"]:
+        try:
+            outputs.append(run_case(case, world))
+            logger.info("OK   %s", case["name"])
+        except Exception as error:
+            logger.exception("FAIL %s", case["name"])
+            outputs.append({"name": case["name"], "error": str(error)})
+
+    output = {"agent": test_input["agent"], "cases": outputs}
+    (agent_dir / "test_output.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    logger.info("Saved %s", agent_dir / "test_output.json")
+
+
+if __name__ == "__main__":
+    main()
