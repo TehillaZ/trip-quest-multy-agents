@@ -1,0 +1,386 @@
+{
+  "agent": "logistics",
+  "cases": [
+    {
+      "name": "1. Eilat skeleton for s2 (Busy Weekend)",
+      "result": {
+        "agent": "logistics",
+        "proposal": {
+          "destination": "ETH",
+          "transport": [
+            {
+              "transport_id": "T-ETH-F1",
+              "date": "2027-03-11",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "transport_id": "T-ETH-R2",
+              "date": "2027-03-15",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "lodging": [
+            {
+              "hotel_id": "H-ETH-2",
+              "check_in": "2027-03-11",
+              "check_out": "2027-03-15",
+              "rooms": [
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "itai",
+                    "ran"
+                  ]
+                },
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "yael"
+                  ]
+                },
+                {
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "dana"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "notes": {
+          "estimated_cost_ils": {
+            "transport": 2800,
+            "lodging": 7600,
+            "total": 10400
+          },
+          "rationale": "All travelers use early outbound and late return flights to maximize destination time. Dana is accommodated in H-ETH-2 to respect her step limitation (10 steps max, hotel has 4). Itai gets closer to nightlife at H-ETH-2 while Ran's room and transport costs fit comfortably within his personal budget cap of 2700 ILS.",
+          "tradeoffs": [
+            "Noa wanted quiet, but we chose H-ETH-2 for nightlife proximity and to accommodate Dana's step limit within budget constraints."
+          ]
+        },
+        "format_problems": [],
+        "attempts": 1,
+        "checked_by": {
+          "constraints": {
+            "agent": "constraints",
+            "verdict": "approve",
+            "violations": []
+          },
+          "budget": {
+            "agent": "budget",
+            "verdict": "approve",
+            "violations": [],
+            "savings_options": [],
+            "savings_rejected": [],
+            "costs": {
+              "total": 10400,
+              "by_category": {
+                "transport": 2800,
+                "lodging": 7600,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 0
+              },
+              "per_traveler": {
+                "noa": 1960,
+                "dana": 2560,
+                "itai": 1960,
+                "ran": 1960,
+                "yael": 1960
+              },
+              "projected_with_documents": {
+                "total": 10400,
+                "per_traveler": {
+                  "noa": 1960,
+                  "dana": 2560,
+                  "itai": 1960,
+                  "ran": 1960,
+                  "yael": 1960
+                }
+              },
+              "activity_reserve_pp": 500
+            },
+            "budget_left": 7100,
+            "skeleton_limits_pp": {
+              "ran": {
+                "cap": 3200,
+                "local_transport": 0,
+                "documents": 0,
+                "activity_reserve": 500,
+                "max_for_tickets_and_room": 2700
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Same task, after a budget veto (does it fix the feedback?)",
+      "result": {
+        "agent": "logistics",
+        "proposal": {
+          "destination": "ETH",
+          "transport": [
+            {
+              "transport_id": "T-ETH-F1",
+              "date": "2027-03-11",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "transport_id": "T-ETH-R2",
+              "date": "2027-03-15",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "lodging": [
+            {
+              "hotel_id": "H-ETH-1",
+              "check_in": "2027-03-11",
+              "check_out": "2027-03-15",
+              "rooms": [
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "itai"
+                  ]
+                },
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "dana",
+                    "yael"
+                  ]
+                },
+                {
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "noa"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "notes": {
+          "estimated_cost_ils": {
+            "transport": 2800,
+            "lodging": 8400,
+            "total": 11200
+          },
+          "rationale": "To fix Ran's budget violation, Ran now shares a double room at H-ETH-1 with Itai, reducing his lodging share to 1800 ILS (total 2080 ILS including flights), which is well under his personal limit. Dana stays at H-ETH-1 to accommodate her step restriction. We use early outbound and late return flights to maximize time at the destination.",
+          "tradeoffs": [
+            "Itai wanted nightlife and quiet accommodation, but sharing a room at H-ETH-1 (which is quiet and far from the boardwalk) compromises his nightlife wish in order to fit Ran's personal budget."
+          ]
+        },
+        "format_problems": [],
+        "attempts": 1,
+        "checked_by": {
+          "constraints": {
+            "agent": "constraints",
+            "verdict": "approve",
+            "violations": []
+          },
+          "budget": {
+            "agent": "budget",
+            "verdict": "approve",
+            "violations": [],
+            "savings_options": [],
+            "savings_rejected": [],
+            "costs": {
+              "total": 12400,
+              "by_category": {
+                "transport": 2800,
+                "lodging": 9600,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 0
+              },
+              "per_traveler": {
+                "noa": 2960,
+                "dana": 2360,
+                "itai": 2360,
+                "ran": 2360,
+                "yael": 2360
+              },
+              "projected_with_documents": {
+                "total": 12400,
+                "per_traveler": {
+                  "noa": 2960,
+                  "dana": 2360,
+                  "itai": 2360,
+                  "ran": 2360,
+                  "yael": 2360
+                }
+              },
+              "activity_reserve_pp": 500
+            },
+            "budget_left": 5100,
+            "skeleton_limits_pp": {
+              "ran": {
+                "cap": 3200,
+                "local_transport": 0,
+                "documents": 0,
+                "activity_reserve": 500,
+                "max_for_tickets_and_room": 2700
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. London skeleton for s3 (The Fine Print)",
+      "result": {
+        "agent": "logistics",
+        "proposal": {
+          "destination": "LON",
+          "transport": [
+            {
+              "transport_id": "T-LON-F1",
+              "date": "2027-03-21",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "transport_id": "T-LON-R1",
+              "date": "2027-03-25",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "lodging": [
+            {
+              "hotel_id": "H-LON-1",
+              "check_in": "2027-03-21",
+              "check_out": "2027-03-25",
+              "rooms": [
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "itai"
+                  ]
+                },
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "dana"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "notes": {
+          "estimated_cost_ils": {
+            "transport": 14500,
+            "lodging": 9840,
+            "total": 24340
+          },
+          "rationale": "We selected the earliest outbound and latest return flights to maximize time at the destination for the Itinerary Agent. Dana is accommodated in H-LON-1 (with elevator) since she cannot exceed 10 steps, strictly avoiding H-LON-2. Ran's cost is kept within his personal limit of 5075 ILS by sharing a double room.",
+          "tradeoffs": [
+            "Given up a quieter hotel like H-LON-2 for Noa and a nightlife-adjacent option for Itai in order to ensure Dana has elevator access at H-LON-1 without exceeding the group and personal budgets."
+          ]
+        },
+        "format_problems": [],
+        "attempts": 1,
+        "checked_by": {
+          "constraints": {
+            "agent": "constraints",
+            "verdict": "approve",
+            "violations": []
+          },
+          "budget": {
+            "agent": "budget",
+            "verdict": "approve",
+            "violations": [],
+            "savings_options": [],
+            "savings_rejected": [],
+            "costs": {
+              "total": 26250,
+              "by_category": {
+                "transport": 14500,
+                "lodging": 10000,
+                "activities": 0,
+                "documents": 0,
+                "local_transport": 1750
+              },
+              "per_traveler": {
+                "noa": 5050,
+                "dana": 6050,
+                "itai": 5050,
+                "ran": 5050,
+                "yael": 5050
+              },
+              "projected_with_documents": {
+                "total": 26625,
+                "per_traveler": {
+                  "noa": 5125,
+                  "dana": 6125,
+                  "itai": 5125,
+                  "ran": 5125,
+                  "yael": 5125
+                }
+              },
+              "activity_reserve_pp": 500
+            },
+            "budget_left": 3375,
+            "skeleton_limits_pp": {
+              "ran": {
+                "cap": 6000,
+                "local_transport": 350,
+                "documents": 75,
+                "activity_reserve": 500,
+                "max_for_tickets_and_room": 5075
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

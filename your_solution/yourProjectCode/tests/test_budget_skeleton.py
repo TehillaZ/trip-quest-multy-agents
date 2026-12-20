@@ -5,6 +5,7 @@ import pytest
 
 from agents.budget_agent import BudgetViolation, check_budget, set_envelope
 from agents.constraints_agent import Verdict
+from agents.logistics_agent import build_logistics_input
 from common.data_loader import load_scenario, load_world
 
 EVERYONE = ["noa", "dana", "itai", "ran", "yael"]
@@ -81,6 +82,13 @@ def test_relaxed_budget_also_clears_the_reserve(world, ran_alone_in_eilat):
     result = check_budget(load_scenario("s2"), world, ran_alone_in_eilat, relaxes={"budget"})
     assert result["verdict"] == Verdict.APPROVE
 
+
+def test_logistics_sees_ran_limit_for_london(world):
+    """s3 London: cap 6,000 - local transport 350 - ETA 75 - activity reserve 500 = 5,075."""
+    s3 = load_scenario("s3")
+    envelope = set_envelope(s3, world, ["LON"])["destinations"]["LON"]
+    limits = build_logistics_input(s3, world, "LON", envelope)["budget"]["personal_limits_ils"]
+    assert limits["ran"]["max_for_tickets_and_room"] == 5_075
 
 
 def test_skeleton_max_counts_only_transport_and_lodging(world):
