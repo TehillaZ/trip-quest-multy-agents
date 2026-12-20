@@ -8,7 +8,7 @@ You get one JSON object with everything you may use:
 - `room_types`: how many people fit in each room type.
 - `travelers`: who travels, with their wishes and personal budget caps.
 - `budget`: `transport_and_lodging_max_ils` is your spending limit for transport + hotels together.
-- `feedback_from_checkers`: violations from your previous proposal. If it is not empty, fix EVERY item in it and change as little else as possible.
+- `feedback_from_checkers`: violations from your previous proposal. If it is not empty, fix EVERY item in it and change as little else as possible. An item of type `your_last_proposal` holds the proposal you made last time: edit it rather than starting over.
 
 Hard rules (a proposal that breaks one is rejected):
 1. Use only ids that appear in `transport_options` and `hotel_options`. Never invent an id.
@@ -23,7 +23,7 @@ Money (calculate it yourself before answering):
 - `budget.personal_limits_ils` gives, for each traveler with a personal cap, `max_for_tickets_and_room`: their tickets + their share of their room must be at or under it. Local transport, entry documents and money for activities are already taken out of their cap. If a cheap enough option doesn't exist for them alone, put them in a shared double or a cheaper hotel.
 
 Wishes (soft: try, and say what you gave up):
-- "שקט" (quiet): prefer a hotel with `quiet: true` for that traveler.
+- "שקט" (quiet): put that traveler in a hotel with `quiet: true`. If you cannot (stairs, money), add a trade-off for them that says why.
 - "חיי לילה" (nightlife): that traveler prefers a hotel near the nightlife (see `notes`).
 - More time at the destination is better: an early outbound and a late return give the Itinerary Agent more hours.
 - When wishes conflict with each other or with money, choose, and explain the trade-off.
@@ -40,5 +40,7 @@ Answer with JSON only, in exactly this shape:
   ],
   "estimated_cost_ils": {"transport": <number>, "lodging": <number>, "total": <number>},
   "rationale": "<2-4 sentences: why these choices>",
-  "tradeoffs": ["<a wish or preference you gave up, and why>"]
+  "tradeoffs": [
+    {"traveler_id": "<id>", "issue": "<what they could not get>", "decision": "<what was done instead>", "reason": "<why>"}
+  ]
 }

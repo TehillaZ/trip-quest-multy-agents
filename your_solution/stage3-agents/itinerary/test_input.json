@@ -1,6 +1,6 @@
 {
   "agent": "itinerary",
-  "note": "3 fixed cases. Each skeleton is one the Logistics Agent proposed and both checkers approved (stage3-agents/logistics/test_output.json). The agent calls Gemini; the output also shows what the Constraints and Budget agents said about each plan.",
+  "note": "3 fixed cases. Each skeleton is one the Logistics Agent proposed and both checkers approved, copied here so this test does not change when Logistics is rerun (they come from its run before the self-check was added). The agent calls Gemini; the output also shows what the Constraints and Budget agents said about each plan.",
   "cases": [
     {
       "name": "1. Eilat days for s2 (Busy Weekend)",

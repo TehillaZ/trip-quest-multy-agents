@@ -1,29 +1,30 @@
 """Logistics Agent: proposes the trip skeleton - transport there and back, hotels and rooms.
 
-An LLM agent (Amazon Bedrock). It proposes; it never decides. Its answer goes to the Constraints Agent
+An LLM agent (Gemini or Amazon Bedrock). It proposes; it never decides. Its answer goes to the Constraints Agent
 (absolute veto) and the Budget Agent (negotiable veto), and comes back with their violations.
 
 Part 1: build_logistics_input() - exactly what the model sees. Only legal options, already
         filtered in code: transport that runs on the needed day, hotels marked with who may
         not stay there (stairs), and the budget envelope.
-Part 2: propose_skeleton()      - asks the model, checks the shape of its answer, asks once
-        more if the shape is broken.
+Part 2: propose_skeleton()      - asks the model, then checks its own answer before handing it on:
+        the shape (including broken JSON), the rules and the money (the Constraints and Budget
+        agents' own checks, used as tools) and the quiet-hotel wish. If any is off, asks again
+        with the exact problems, and returns the BEST attempt: legal first, then cheapest.
 """
 
-import json
-import logging
 from pathlib import Path
 
+from agents.budget_agent import check_budget
+from agents.constraints_agent import check_skeleton, index_by_id
 from agents.constraints_filters import allowed_hotels, allowed_transport
 from agents.proposal_format import Stage, format_problems
+from agents.proposer import ask_with_self_check, broken_json_problems, explained_travelers
 from common.llm_client import ask_llm
 from common.time_utils import parse_date
 
 AGENT_NAME = "logistics"
 PROMPT_PATH = Path(__file__).parent / "prompts" / "logistics.md"
-MAX_FORMAT_RETRIES = 1  # one extra call if the answer is malformed; real rule problems go to the checkers
-
-logger = logging.getLogger(__name__)
+QUIET_WISH = "שקט"  # the one wish a hotel field can answer (`quiet`); nightlife is only in free-text notes
 
 
 # --- Part 1: what the model sees ---------------------------------------------------
@@ -73,7 +74,7 @@ def load_prompt() -> str:
     return PROMPT_PATH.read_text(encoding="utf-8")
 
 
-# --- Part 2: ask the model, check the shape ----------------------------------------
+# --- Part 2: ask the model, check the answer before handing it on --------------------
 
 SKELETON_KEYS = ("destination", "transport", "lodging")
 
@@ -85,35 +86,56 @@ def split_answer(answer: dict) -> tuple[dict, dict]:
     return proposal, notes
 
 
-def format_feedback(problems: list[str]) -> list[dict]:
-    return [{"agent": AGENT_NAME, "type": "format", "detail": p} for p in problems]
+def hotel_of(proposal: dict) -> dict:
+    """traveler_id -> hotel_id they sleep in."""
+    return {traveler_id: stay["hotel_id"]
+            for stay in proposal["lodging"] for room in stay["rooms"] for traveler_id in room["traveler_ids"]}
+
+
+def wish_problems(scenario: dict, world: dict, proposal: dict, tradeoffs) -> list[str]:
+    """A traveler who wished for quiet sleeps in a quiet hotel, or a trade-off explains why not."""
+    hotels = index_by_id(world["hotels"])
+    explained = explained_travelers(tradeoffs)
+    problems = []
+    for traveler_id, hotel_id in hotel_of(proposal).items():
+        traveler = next((t for t in scenario["travelers"] if t["id"] == traveler_id), None)
+        hotel = hotels.get(hotel_id)
+        if traveler is None or hotel is None or traveler_id in explained:
+            continue  # unknown ids are the Constraints Agent's to report
+        if QUIET_WISH in traveler["wishes"] and not hotel["quiet"]:
+            problems.append(f"{traveler_id} wished for quiet but sleeps in {hotel_id} (quiet: false). Move them to "
+                            f"a quiet hotel, or add a trade-off for {traveler_id} that explains why not.")
+    return problems
+
+
+def check_attempt(scenario: dict, world: dict, destination: str, answer: dict) -> dict:
+    """Run every self-check on one answer. The rule and money checks are the checkers' own
+    functions, used as tools: the real vetoes still come when the Travel Agent asks them."""
+    proposal, notes = split_answer(answer)
+    shape = broken_json_problems(answer) or format_problems(proposal, Stage.SKELETON)
+    if not shape and proposal["destination"] != destination:
+        shape = [f"'destination' must be {destination}, the destination you were asked to plan"]
+    rules, money, gap, wishes = [], [], 0, []
+    if not shape:
+        rules = [v["detail"] for v in check_skeleton(scenario, world, proposal)["violations"]]
+        budget = check_budget(scenario, world, proposal)
+        money = [v["detail"] for v in budget["violations"]]
+        gap = sum(v["over_by"] for v in budget["violations"])
+        wishes = wish_problems(scenario, world, proposal, notes.get("tradeoffs"))
+    return {
+        "proposal": proposal, "notes": notes, "format_problems": shape, "rule_problems": rules,
+        "money_problems": money, "money_gap": gap, "wish_problems": wishes,
+        "_problems": shape + rules + money + wishes,
+        "_score": (bool(shape), len(rules), gap, len(wishes)),  # constraints > budget > wishes
+        "_last": {"type": "your_last_proposal", "proposal": proposal} if proposal else None,
+    }
 
 
 def propose_skeleton(scenario: dict, world: dict, destination: str, envelope: dict,
                      feedback: list[dict] | None = None, ask=ask_llm) -> dict:
-    """One proposal from the model. `ask` is the LLM call (a fake one in tests).
-    Returns {agent, proposal, notes, format_problems, attempts} or {agent, error, attempts}."""
-    system_prompt = load_prompt()
+    """One skeleton from the model. `ask` is the LLM call (a fake one in tests).
+    Returns {agent, proposal, notes, format_problems, rule_problems, money_problems, money_gap,
+    wish_problems, attempts, chosen_attempt} or {agent, error, attempts}."""
     task = build_logistics_input(scenario, world, destination, envelope, feedback)
-    attempts = 0
-
-    while True:
-        attempts += 1
-        try:
-            answer = ask(system_prompt, json.dumps(task, ensure_ascii=False))
-        except Exception as error:  # network, quota, invalid JSON from the model
-            logger.exception("Logistics Agent: the LLM call failed")
-            return {"agent": AGENT_NAME, "error": f"LLM call failed: {error}", "attempts": attempts}
-
-        if not isinstance(answer, dict):
-            answer = {}
-        proposal, notes = split_answer(answer)
-        problems = format_problems(proposal, Stage.SKELETON)
-        if not problems or attempts > MAX_FORMAT_RETRIES:
-            if problems:
-                logger.warning("Logistics Agent: answer still malformed after %d attempts", attempts)
-            return {"agent": AGENT_NAME, "proposal": proposal, "notes": notes,
-                    "format_problems": problems, "attempts": attempts}
-
-        logger.info("Logistics Agent: malformed answer (%d problems), asking again", len(problems))
-        task = {**task, "feedback_from_checkers": (feedback or []) + format_feedback(problems)}
+    return ask_with_self_check(AGENT_NAME, ask, load_prompt(), task, feedback,
+                               lambda answer: check_attempt(scenario, world, destination, answer))

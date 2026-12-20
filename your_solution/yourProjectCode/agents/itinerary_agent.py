@@ -14,7 +14,6 @@ Part 2: propose_itinerary()     - asks the model for the days, adds the entry do
 """
 
 import json
-import logging
 from datetime import timedelta
 from pathlib import Path
 
@@ -22,12 +21,12 @@ from agents.budget_agent import check_budget
 from agents.constraints_agent import check_plan, format_minutes, free_time_window, index_by_id, opening_hours
 from agents.constraints_filters import allowed_activities
 from agents.proposal_format import Stage, format_problems
+from agents.proposer import ask_with_self_check, broken_json_problems, explained_travelers
 from common.llm_client import ask_llm
 from common.time_utils import parse_date, to_minutes, weekday_code
 
 AGENT_NAME = "itinerary"
 PROMPT_PATH = Path(__file__).parent / "prompts" / "itinerary.md"
-MAX_RETRIES = 2  # extra calls for a malformed answer, broken rules, wrong sums, repeats or missed wishes
 SKELETON_KEYS = ("destination", "transport", "lodging")
 
 # Which activities answer which wish (the wishes are written in Hebrew in the scenarios).
@@ -36,8 +35,6 @@ WISH_MATCHERS = {
     "טבע": ("nature", lambda activity: activity["category"] == "nature"),
     "חיי לילה": ("nightlife", lambda activity: activity["category"] == "nightlife"),
 }
-
-logger = logging.getLogger(__name__)
 
 
 # --- Part 1: what the model sees ---------------------------------------------------
@@ -194,13 +191,6 @@ def repeat_problems(plan: dict) -> list[str]:
             for (traveler_id, activity_id), dates in seen.items() if len(dates) > 1]
 
 
-def explained_travelers(tradeoffs) -> set[str]:
-    """Travelers the model wrote a trade-off for (so a missed wish is at least explained)."""
-    if not isinstance(tradeoffs, list):
-        return set()
-    return {t.get("traveler_id") for t in tradeoffs if isinstance(t, dict)}
-
-
 def wish_problems(scenario: dict, world: dict, plan: dict, tradeoffs) -> list[str]:
     """The checkers only check what is forbidden. This checks the trip is good for each person:
     every wish gets at least one matching activity, or a trade-off that explains why not."""
@@ -239,24 +229,14 @@ def split_notes(answer: dict) -> dict:
     return {k: answer.get(k) for k in ("estimated_activities_cost_ils", "rationale", "tradeoffs")}
 
 
-def self_check_feedback(problems: list[str], last_days) -> list[dict]:
-    """What goes back to the model: each problem, plus the days it proposed so it can edit them."""
-    feedback = [{"agent": AGENT_NAME, "type": "self_check", "detail": p} for p in problems]
-    if isinstance(last_days, list):
-        feedback.append({"agent": AGENT_NAME, "type": "your_last_days", "days": last_days})
-    return feedback
-
-
 def check_attempt(scenario: dict, world: dict, skeleton: dict, answer: dict, money: dict) -> dict:
     """Build the full plan from one answer and run every self-check on it. The rule check is the
     Constraints Agent's check_plan: the agent uses it to fix its plan early; the real veto still
     happens when the Travel Agent sends the plan to the Constraints Agent."""
     plan = build_plan(skeleton, answer, world)
-    shape = format_problems(plan, Stage.PLAN)
-    if "_broken_json" in answer:
-        shape = [f"Your answer was not valid JSON ({answer['_broken_json']})"]
+    shape = broken_json_problems(answer) or format_problems(plan, Stage.PLAN)
     well_formed = not shape
-    return {
+    attempt = {
         "proposal": plan, "notes": split_notes(answer), "format_problems": shape,
         "rule_problems": [v["detail"] for v in check_plan(scenario, world, plan)["violations"]] if well_formed else [],
         "money_problems": money_problems(world, plan, money) if well_formed else [],
@@ -264,6 +244,9 @@ def check_attempt(scenario: dict, world: dict, skeleton: dict, answer: dict, mon
         "wish_problems": wish_problems(scenario, world, plan, answer.get("tradeoffs")) if well_formed else [],
         "money_gap": money_gap(world, plan, money) if well_formed else 0,
     }
+    days = answer.get("days")
+    return {**attempt, "_problems": all_problems(attempt), "_score": attempt_score(attempt),
+            "_last": {"type": "your_last_days", "days": days} if isinstance(days, list) else None}
 
 
 def all_problems(attempt: dict) -> list[str]:
@@ -276,35 +259,7 @@ def propose_itinerary(scenario: dict, world: dict, skeleton: dict,
     """One full plan from the model. `ask` is the LLM call (a fake one in tests).
     Returns {agent, proposal, notes, format_problems, rule_problems, money_problems, repeat_problems, wish_problems,
     money_gap, attempts, chosen_attempt} or {agent, error, attempts}."""
-    system_prompt = load_prompt()
     task = build_itinerary_input(scenario, world, skeleton, feedback)
-    tried = []  # every checked attempt, to return the best one
-
-    while True:
-        try:
-            answer = ask(system_prompt, json.dumps(task, ensure_ascii=False))
-        except json.JSONDecodeError as error:  # broken JSON is a shape problem: worth another try
-            answer = {"_broken_json": str(error)}
-        except Exception as error:  # network, quota
-            logger.exception("Itinerary Agent: the LLM call failed")
-            if tried:  # keep what we already have rather than lose it
-                break
-            return {"agent": AGENT_NAME, "error": f"LLM call failed: {error}", "attempts": 1}
-
-        if not isinstance(answer, dict):
-            answer = {}
-        attempt = check_attempt(scenario, world, skeleton, answer, task["activity_money"])
-        tried.append(attempt)
-        problems = all_problems(attempt)
-        if not problems or len(tried) > MAX_RETRIES:
-            break
-
-        logger.info("Itinerary Agent: attempt %d has %d problems, asking again", len(tried), len(problems))
-        task = {**task, "feedback_from_checkers": (feedback or []) + self_check_feedback(problems, answer.get("days"))}
-
-    best_index = min(range(len(tried)), key=lambda i: attempt_score(tried[i]))
-    best = tried[best_index]
-    if all_problems(best):
-        logger.warning("Itinerary Agent: %d problems left after %d attempts (returning attempt %d)",
-                       len(all_problems(best)), len(tried), best_index + 1)
-    return {"agent": AGENT_NAME, **best, "attempts": len(tried), "chosen_attempt": best_index + 1}
+    return ask_with_self_check(
+        AGENT_NAME, ask, load_prompt(), task, feedback,
+        lambda answer: check_attempt(scenario, world, skeleton, answer, task["activity_money"]))

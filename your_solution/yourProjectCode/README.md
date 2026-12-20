@@ -17,7 +17,7 @@ python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (ca
 
 | Folder / file | What it is | What it produces |
 |---|---|---|
-| `agents/` | The agents themselves: `constraints_agent.py` (rules, absolute veto), `budget_agent.py` (money, negotiable veto), `logistics_agent.py` and `itinerary_agent.py` (LLM proposers, prompts in `prompts/`), plus helpers `constraints_filters.py` (pre-filters for the proposers) and `proposal_format.py` (input shape checks) | Used by everything else |
+| `agents/` | The agents themselves: `constraints_agent.py` (rules, absolute veto), `budget_agent.py` (money, negotiable veto), `logistics_agent.py` and `itinerary_agent.py` (LLM proposers, prompts in `prompts/`), plus helpers `proposer.py` (the shared ask, self-check and retry loop of the two LLM proposers), `constraints_filters.py` (pre-filters for the proposers) and `proposal_format.py` (input shape checks) | Used by everything else |
 | `common/` | Shared tools: `data_loader.py` (reads the scenarios and data pack), `llm_client.py` (the only place that calls the LLM: Gemini or Bedrock, with retries and robust JSON parsing), `time_utils.py` (dates and times) | Used by everything else |
 | `single_agent/` | Stage 1 script: one agent with one prompt (`prompt.md`) gets everything | `../stage1-single-agent/runs/<model>/<time>/trip_plan_<id>.json` |
 | `agent_tests/` | Stage 3 script: runs one agent alone on `test_input.json` | `../stage3-agents/<agent>/test_output.json` |
