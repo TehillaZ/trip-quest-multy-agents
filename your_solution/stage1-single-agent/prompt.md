@@ -1,14 +1,14 @@
 # Stage 1: The Single Agent
 
 ## Tool and model
-- **Tool:** a Python script (`yourProjectCode/stage1/single_agent.py`) that calls the Gemini API through the `google-genai` library.
+- **Tool:** a Python script (`yourProjectCode/single_agent/run.py`) that calls the Gemini API through the `google-genai` library.
 - **Models:** `gemini-2.5-flash` (the main model for this stage), plus `gemini-3.5-flash` and `gemini-3.8-flash` for comparison.
 - **Settings:** temperature 0.2, JSON-only responses (`response_mime_type="application/json"`).
 
 ## The agent's full prompt
 
 ### System prompt
-Copied verbatim from `yourProjectCode/stage1/single_agent_prompt.md`:
+Copied verbatim from `yourProjectCode/single_agent/prompt.md`:
 
 ```text
 You are a travel agent planning a 5-day group trip for a team of 5 coworkers.
@@ -49,7 +49,7 @@ All outputs are in `stage1-single-agent/runs/<model>/<date-time>/`.
 
 To rerun (from `yourProjectCode`, with the venv active):
 ```
-python -m stage1.single_agent s2 s3
+python -m single_agent.run s2 s3
 ```
 
 ---
@@ -57,12 +57,12 @@ python -m stage1.single_agent s2 s3
 # שלב 1: הסוכן היחיד (עברית)
 
 ## באיזה כלי ומודל בניתם
-- **כלי:** סקריפט Python ‏(`yourProjectCode/stage1/single_agent.py`) שקורא ל-Gemini API דרך הספרייה `google-genai`.
+- **כלי:** סקריפט Python ‏(`yourProjectCode/single_agent/run.py`) שקורא ל-Gemini API דרך הספרייה `google-genai`.
 - **מודלים:** `gemini-2.5-flash` (המודל הראשי של השלב), ולהשוואה גם `gemini-3.5-flash` ו-`gemini-3.8-flash`.
 - **הגדרות:** temperature 0.2 ותשובה ב-JSON בלבד (`response_mime_type="application/json"`).
 
 ## הפרומפט המלא של הסוכן
-הוראות המערכת המלאות מופיעות למעלה בחלק האנגלי, בדיוק כפי שהן (`yourProjectCode/stage1/single_agent_prompt.md`).
+הוראות המערכת המלאות מופיעות למעלה בחלק האנגלי, בדיוק כפי שהן (`yourProjectCode/single_agent/prompt.md`).
 
 הודעת המשתמש היא הודעה אחת שהקוד מרכיב (`build_user_prompt`), עם ארבעה חלקים:
 1. `## Scenario`: קובץ התרחיש המלא (`s2.json` או `s3.json`).

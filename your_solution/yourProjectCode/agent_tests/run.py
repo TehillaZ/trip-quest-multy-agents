@@ -1,6 +1,6 @@
 """Stage 3: run one agent alone on its fixed test input and save the real output.
 
-Run from yourProjectCode:  python -m stage3.run_agent_test constraints
+Run from yourProjectCode:  python -m agent_tests.run constraints
 Reads  your_solution/stage3-agents/<agent>/test_input.json
 Writes your_solution/stage3-agents/<agent>/test_output.json
 """
@@ -35,7 +35,7 @@ def run_case(case: dict, world: dict) -> dict:
 
 def main() -> None:
     if len(sys.argv) != 2:
-        sys.exit("Usage: python -m stage3.run_agent_test <agent-folder-name>")
+        sys.exit("Usage: python -m agent_tests.run <agent-folder-name>")
     agent_dir = STAGE3_DIR / sys.argv[1]
     test_input = json.loads((agent_dir / "test_input.json").read_text(encoding="utf-8"))
     world = load_world()

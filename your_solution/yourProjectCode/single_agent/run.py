@@ -1,6 +1,6 @@
 """Stage 1: one agent gets everything and returns a trip plan.
 
-Run from yourProjectCode:  python -m stage1.single_agent s2 s3
+Run from yourProjectCode:  python -m single_agent.run s2 s3
 """
 
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 from common.data_loader import INSTRUCTIONS_DIR, REPO_ROOT, load_scenario, load_world, read_json
 from common.llm_client import DEFAULT_MODEL, ask_llm
 
-PROMPT_PATH = Path(__file__).parent / "single_agent_prompt.md"
+PROMPT_PATH = Path(__file__).parent / "prompt.md"
 OUTPUT_FORMAT_DIR = INSTRUCTIONS_DIR / "output-format"
 RUNS_DIR = REPO_ROOT / "your_solution" / "stage1-single-agent" / "runs"
 DEFAULT_SCENARIOS = ("s2", "s3")
