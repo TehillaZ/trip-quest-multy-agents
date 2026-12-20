@@ -1,0 +1,195 @@
+{
+  "agent": "budget",
+  "note": "4 fixed cases covering the 4 jobs: envelope before booking, veto with savings, approval, and the price of each compromise.",
+  "cases": [
+    {
+      "name": "1. Budget envelope for s4 (The Impossible Trip), before booking",
+      "action": "set_envelope",
+      "scenario_id": "s4",
+      "expected": "London is the only destination the Constraints Agent allows, and even its cheapest trip (21,305) is over 17,000"
+    },
+    {
+      "name": "2. Ran over his personal cap in s2 (veto + savings options)",
+      "action": "check_budget",
+      "scenario_id": "s2",
+      "expected": "veto: Ran pays 3,320 vs. a 3,200 cap (over by 120). Savings options, none that break a rule; the outbound bus is rejected because it arrives after lunch",
+      "proposal": {
+        "destination": "ETH",
+        "transport": [
+          {
+            "transport_id": "T-ETH-F1",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ETH-R2",
+            "date": "2027-03-15",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-11",
+            "items": [
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-09",
+                "start": "19:00",
+                "end": "20:30",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "documents": []
+      }
+    },
+    {
+      "name": "3. Legal s2 plan within budget",
+      "action": "check_budget",
+      "scenario_id": "s2",
+      "expected": "approve: total 13,100, 4,400 left, Ran pays 2,500",
+      "proposal": {
+        "destination": "ETH",
+        "transport": [
+          {
+            "transport_id": "T-ETH-F1",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ETH-R2",
+            "date": "2027-03-15",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-11",
+            "items": [
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "documents": []
+      }
+    },
+    {
+      "name": "4. Price of each compromise for s4",
+      "action": "relaxation_prices",
+      "scenario_id": "s4",
+      "expected": "No option without relaxes. Eilat (abroad_only) 6,240; Athens without Yael 9,140; Athens (passport) 11,205; London (budget) over by 4,305"
+    }
+  ]
+}

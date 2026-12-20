@@ -9,7 +9,7 @@ From this folder (`your_solution/yourProjectCode`), on Windows PowerShell (on ma
 py -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt
 copy .env.example .env      # then put your Gemini API key in .env
 python -m pytest -q         # all automated tests (no API key needed)
-python -m agent_tests.run constraints   # stage 3: run one agent alone on its fixed test input
+python -m agent_tests.run constraints   # stage 3: run one agent alone on its fixed test input (or: budget)
 python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (calls Gemini)
 ```
 
@@ -42,7 +42,7 @@ python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (ca
 1. **התקנה:** `py -m venv .venv`, אחר כך `.venv\Scripts\Activate.ps1`, ואז `pip install -r requirements.txt`.
 2. **מפתח:** מעתיקים את `.env.example` ל-`.env` ושמים בו את מפתח ה-Gemini.
 3. **טסטים:** `python -m pytest -q`. לא צריך בשבילם מפתח.
-4. **שלב 3, בדיקה בודדת:** `python -m agent_tests.run constraints`.
+4. **שלב 3, בדיקה בודדת:** `python -m agent_tests.run constraints`, או `budget` במקום `constraints`.
 5. **שלב 1, הסוכן היחיד:** `python -m single_agent.run s2 s3`. הפקודה הזו קוראת ל-Gemini.
 
 ## מה יש בתיקייה

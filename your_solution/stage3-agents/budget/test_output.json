@@ -1,0 +1,236 @@
+{
+  "agent": "budget",
+  "cases": [
+    {
+      "name": "1. Budget envelope for s4 (The Impossible Trip), before booking",
+      "result": {
+        "agent": "budget",
+        "group_budget": 17000,
+        "personal_caps": {
+          "ran": 4500
+        },
+        "affordable_destinations": [],
+        "destinations": {
+          "LON": {
+            "destination": "LON",
+            "possible": true,
+            "floor_total": 21305,
+            "floor_by_category": {
+              "transport": 13500,
+              "lodging": 5680,
+              "activities": 0,
+              "documents": 375,
+              "local_transport": 1750
+            },
+            "personal_floor": {
+              "noa": 4165,
+              "dana": 4165,
+              "itai": 4165,
+              "ran": 4165,
+              "yael": 4165
+            },
+            "affordable": false,
+            "reasons": [
+              "Even the cheapest trip costs 21305 ILS, over the group budget of 17000 ILS"
+            ],
+            "spare": -4305,
+            "skeleton_max": null
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Ran over his personal cap in s2 (veto + savings options)",
+      "result": {
+        "agent": "budget",
+        "verdict": "veto",
+        "violations": [
+          {
+            "type": "personal_budget",
+            "traveler_id": "ran",
+            "over_by": 120,
+            "detail": "ran's share 3320 ILS is over their personal budget of 3200 ILS"
+          }
+        ],
+        "savings_options": [
+          {
+            "action": "cheaper_hotel",
+            "detail": "Move ran from H-ETH-1 to H-ETH-3 (quiet=False)",
+            "saves_total": 1400,
+            "saves_for": {
+              "ran": 1400
+            },
+            "enough_alone": true
+          },
+          {
+            "action": "share_room",
+            "detail": "itai and ran share a double in H-ETH-1 instead of two singles",
+            "saves_total": 1200,
+            "saves_for": {
+              "ran": 600
+            },
+            "enough_alone": true
+          },
+          {
+            "action": "share_room",
+            "detail": "ran and yael share a double in H-ETH-1 instead of two singles",
+            "saves_total": 1200,
+            "saves_for": {
+              "ran": 600
+            },
+            "enough_alone": true
+          },
+          {
+            "action": "skip_activity",
+            "detail": "Drop A-ETH-09 on 2027-03-11",
+            "saves_total": 220,
+            "saves_for": {
+              "ran": 220
+            },
+            "enough_alone": true
+          },
+          {
+            "action": "cheaper_transport",
+            "detail": "Switch T-ETH-R2 to T-ETH-B2 (bus, 09:00)",
+            "saves_total": 800,
+            "saves_for": {
+              "ran": 160
+            },
+            "enough_alone": true
+          }
+        ],
+        "savings_rejected": [
+          {
+            "detail": "Switch T-ETH-F1 to T-ETH-B1 (bus, 08:00)",
+            "saves_total": 800,
+            "constraints_veto": [
+              "Arrives only at 13:30, but A-ETH-06 starts at 12:30"
+            ]
+          }
+        ],
+        "costs": {
+          "total": 14520,
+          "by_category": {
+            "transport": 2800,
+            "lodging": 10800,
+            "activities": 920,
+            "documents": 0,
+            "local_transport": 0
+          },
+          "per_traveler": {
+            "noa": 2500,
+            "dana": 2500,
+            "itai": 3100,
+            "ran": 3320,
+            "yael": 3100
+          }
+        },
+        "budget_left": 2980
+      }
+    },
+    {
+      "name": "3. Legal s2 plan within budget",
+      "result": {
+        "agent": "budget",
+        "verdict": "approve",
+        "violations": [],
+        "savings_options": [],
+        "savings_rejected": [],
+        "costs": {
+          "total": 13100,
+          "by_category": {
+            "transport": 2800,
+            "lodging": 9600,
+            "activities": 700,
+            "documents": 0,
+            "local_transport": 0
+          },
+          "per_traveler": {
+            "noa": 2500,
+            "dana": 2500,
+            "itai": 2500,
+            "ran": 2500,
+            "yael": 3100
+          }
+        },
+        "budget_left": 4400
+      }
+    },
+    {
+      "name": "4. Price of each compromise for s4",
+      "result": {
+        "agent": "budget",
+        "options": [
+          {
+            "destination": "ETH",
+            "relaxes": [
+              "abroad_only"
+            ],
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ],
+            "possible": true,
+            "floor_total": 6240,
+            "over_group_budget_by": 0,
+            "over_personal_by": {}
+          },
+          {
+            "destination": "ATH",
+            "relaxes": [
+              "everyone_travels"
+            ],
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ],
+            "possible": true,
+            "floor_total": 9140,
+            "over_group_budget_by": 0,
+            "over_personal_by": {}
+          },
+          {
+            "destination": "ATH",
+            "relaxes": [
+              "passport"
+            ],
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ],
+            "possible": true,
+            "floor_total": 11205,
+            "over_group_budget_by": 0,
+            "over_personal_by": {}
+          },
+          {
+            "destination": "LON",
+            "relaxes": [
+              "budget"
+            ],
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ],
+            "possible": true,
+            "floor_total": 21305,
+            "over_group_budget_by": 4305,
+            "over_personal_by": {}
+          }
+        ],
+        "impossible": []
+      }
+    }
+  ]
+}

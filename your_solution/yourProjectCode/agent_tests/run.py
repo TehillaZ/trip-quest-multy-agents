@@ -1,6 +1,6 @@
 """Stage 3: run one agent alone on its fixed test input and save the real output.
 
-Run from yourProjectCode:  python -m agent_tests.run constraints
+Run from yourProjectCode:  python -m agent_tests.run constraints   (or: budget)
 Reads  your_solution/stage3-agents/<agent>/test_input.json
 Writes your_solution/stage3-agents/<agent>/test_output.json
 """
@@ -9,6 +9,7 @@ import json
 import logging
 import sys
 
+from agents.budget_agent import check_budget, relaxation_prices, set_envelope
 from agents.constraints_agent import check_plan, check_skeleton, screen_destinations
 from common.data_loader import REPO_ROOT, load_scenario, load_world
 
@@ -19,6 +20,11 @@ ACTIONS = {
     "screen_destinations": lambda scenario, world, case: screen_destinations(scenario, world),
     "check_skeleton": lambda scenario, world, case: check_skeleton(scenario, world, case["proposal"], case.get("relaxes")),
     "check_plan": lambda scenario, world, case: check_plan(scenario, world, case["proposal"], case.get("relaxes")),
+    # Budget Agent. The envelope gets the destinations the Constraints Agent allowed, as in the real flow.
+    "set_envelope": lambda scenario, world, case: set_envelope(
+        scenario, world, screen_destinations(scenario, world)["eligible_destinations"]),
+    "check_budget": lambda scenario, world, case: check_budget(scenario, world, case["proposal"], case.get("relaxes")),
+    "relaxation_prices": lambda scenario, world, case: relaxation_prices(scenario, world),
 }
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
