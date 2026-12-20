@@ -31,9 +31,18 @@ BUDGET_RELAX = "budget"
 COST_CATEGORIES = ("transport", "lodging", "activities", "documents", "local_transport")
 
 
+# Money each traveler must still have for activities once transport + hotel are booked.
+# A skeleton that leaves less is vetoed: legal, but it would leave the Itinerary Agent stuck.
+ACTIVITY_RESERVE_PP_PER_DAY = 100
+
+
 class BudgetViolation:
     GROUP = "group_budget"
     PERSONAL = "personal_budget"
+    NO_ACTIVITY_ROOM = "no_room_for_activities"
+
+
+PERSONAL_TYPES = {BudgetViolation.PERSONAL, BudgetViolation.NO_ACTIVITY_ROOM}
 
 
 def traveling_ids(scenario: dict, proposal: dict) -> list[str]:
@@ -45,6 +54,25 @@ def trip_days(scenario: dict) -> int:
     start = parse_date(scenario["trip"]["start_date"])
     end = parse_date(scenario["trip"]["end_date"])
     return (end - start).days + 1
+
+
+def activity_reserve_pp(scenario: dict) -> int:
+    return ACTIVITY_RESERVE_PP_PER_DAY * trip_days(scenario)
+
+
+def is_skeleton(proposal: dict) -> bool:
+    """A Logistics proposal: transport + lodging, no days planned yet."""
+    return "days" not in proposal
+
+
+def documents_not_yet_listed(world: dict, proposal: dict, traveler_ids: list[str]) -> dict:
+    """Entry documents the destination requires but the proposal doesn't list yet (a skeleton
+    never lists them). Counted for the budget check, so a skeleton can't hide the UK ETA."""
+    listed = {d["doc_id"] for d in proposal.get("documents", [])}
+    destination = world["rules"]["destinations"].get(proposal["destination"], {})
+    fee = sum(world["rules"]["documents"][doc]["fee_pp_ils"]
+              for doc in destination.get("documents", []) if doc not in listed)
+    return {tid: fee for tid in traveler_ids}
 
 
 class CostSheet:
@@ -128,6 +156,26 @@ def check_budget(scenario: dict, world: dict, proposal: dict, relaxes: set[str] 
     group_budget = scenario["group_budget_ils"]
     violations = []
 
+    skeleton = is_skeleton(proposal)
+    if skeleton:  # judge what the trip WILL cost: documents still to add, and money kept for activities
+        missing_docs = documents_not_yet_listed(world, proposal, list(sheet.per_traveler))
+        reserve = activity_reserve_pp(scenario)
+        projected = {tid: share + missing_docs[tid] for tid, share in sheet.per_traveler.items()}
+        projected_total = sum(projected.values())
+        costs["projected_with_documents"] = {"total": round(projected_total),
+                                             "per_traveler": {k: round(v) for k, v in projected.items()}}
+        costs["activity_reserve_pp"] = reserve
+        if projected_total + reserve * len(projected) > group_budget >= projected_total:
+            violations.append({
+                "type": BudgetViolation.NO_ACTIVITY_ROOM, "traveler_id": None,
+                "over_by": round(projected_total + reserve * len(projected) - group_budget),
+                "detail": f"After transport, hotel and documents ({round(projected_total)} ILS) the group has "
+                          f"{round(group_budget - projected_total)} ILS left, less than {reserve} ILS per traveler for activities",
+            })
+        exact_total = projected_total
+    else:
+        projected = sheet.per_traveler
+
     if exact_total > group_budget:
         violations.append({
             "type": BudgetViolation.GROUP, "traveler_id": None,
@@ -135,12 +183,21 @@ def check_budget(scenario: dict, world: dict, proposal: dict, relaxes: set[str] 
             "detail": f"Total {costs['total']} ILS is over the group budget of {group_budget} ILS",
         })
     for traveler in scenario["travelers"]:
-        cap, share = traveler["personal_budget_ils"], sheet.per_traveler.get(traveler["id"])
-        if cap is not None and share is not None and share > cap:
+        cap, share = traveler["personal_budget_ils"], projected.get(traveler["id"])
+        if cap is None or share is None:
+            continue
+        if share > cap:
             violations.append({
                 "type": BudgetViolation.PERSONAL, "traveler_id": traveler["id"],
                 "over_by": round(share - cap),
                 "detail": f"{traveler['id']}'s share {round(share)} ILS is over their personal budget of {cap} ILS",
+            })
+        elif skeleton and cap - share < reserve:
+            violations.append({
+                "type": BudgetViolation.NO_ACTIVITY_ROOM, "traveler_id": traveler["id"],
+                "over_by": round(reserve - (cap - share)),
+                "detail": f"{traveler['id']}'s transport, room and documents cost {round(share)} ILS, leaving "
+                          f"{round(cap - share)} of their {cap} ILS cap; at least {reserve} ILS must stay for activities",
             })
 
     rejected = []  # savings ideas the Constraints Agent refused, kept for the trace
@@ -154,6 +211,7 @@ def check_budget(scenario: dict, world: dict, proposal: dict, relaxes: set[str] 
         "savings_rejected": rejected,
         "costs": costs,
         "budget_left": round(group_budget - exact_total),
+        "skeleton_limits_pp": personal_skeleton_limits(scenario, world, proposal["destination"]) if skeleton else None,
     }
 
 
@@ -234,6 +292,21 @@ def destination_floor(scenario: dict, world: dict, destination: str) -> dict:
             "floor_by_category": by_category, "personal_floor": personal_floor}
 
 
+def personal_skeleton_limits(scenario: dict, world: dict, destination: str) -> dict:
+    """For each capped traveler: the most their tickets + share of a room may cost, after the
+    fixed costs (local transport, entry documents) and the activity reserve."""
+    info = world["rules"]["destinations"][destination]
+    local = info["local_transport_pp_per_day"] * trip_days(scenario)
+    documents = sum(world["rules"]["documents"][doc]["fee_pp_ils"] for doc in info["documents"])
+    reserve = activity_reserve_pp(scenario)
+    return {
+        t["id"]: {"cap": t["personal_budget_ils"], "local_transport": local, "documents": documents,
+                  "activity_reserve": reserve,
+                  "max_for_tickets_and_room": t["personal_budget_ils"] - local - documents - reserve}
+        for t in scenario["travelers"] if t["personal_budget_ils"] is not None
+    }
+
+
 def set_envelope(scenario: dict, world: dict, eligible_destinations: list[str]) -> dict:
     """Step 2 of the flow. For each destination the Constraints Agent allowed: is it affordable at all,
     and how much may Logistics spend on transport + hotel so that money is left for activities."""
@@ -249,16 +322,23 @@ def set_envelope(scenario: dict, world: dict, eligible_destinations: list[str]) 
         problems = []
         if floor["floor_total"] > group_budget:
             problems.append(f"Even the cheapest trip costs {floor['floor_total']} ILS, over the group budget of {group_budget} ILS")
+        reserve = activity_reserve_pp(scenario)
         for tid, cap in caps.items():
             if floor["personal_floor"][tid] > cap:
                 problems.append(f"Even the cheapest share for {tid} is {floor['personal_floor'][tid]} ILS, over their cap of {cap} ILS")
+            elif floor["personal_floor"][tid] + reserve > cap:
+                problems.append(f"Even the cheapest share for {tid} ({floor['personal_floor'][tid]} ILS) leaves less than "
+                                f"{reserve} ILS of their {cap} ILS cap for activities")
         spare = group_budget - floor["floor_total"]
+        transport_and_lodging = floor["floor_by_category"]["transport"] + floor["floor_by_category"]["lodging"]
         destinations[destination] = {
             **floor,
             "affordable": not problems,
             "reasons": problems,
             "spare": spare,
-            "skeleton_max": round(floor["floor_total"] + spare * SPARE_FOR_SKELETON) if not problems else None,
+            # Logistics spends on transport + lodging only: documents and local transport are fixed costs
+            "skeleton_max": round(transport_and_lodging + spare * SPARE_FOR_SKELETON) if not problems else None,
+            "skeleton_limits_pp": personal_skeleton_limits(scenario, world, destination),
         }
 
     affordable = sorted((d for d in destinations if destinations[d]["affordable"]),
@@ -363,9 +443,9 @@ def savings_options(scenario: dict, world: dict, proposal: dict, violations: lis
     rejected = rejected if rejected is not None else []
     problems_before = constraint_problems(scenario, world, proposal, relaxes)
     before = build_cost_sheet(scenario, world, proposal)
-    over_cap = next((v for v in violations if v["type"] == BudgetViolation.PERSONAL), None)
+    over_cap = next((v for v in violations if v["type"] in PERSONAL_TYPES and v.get("traveler_id")), None)
     focus = over_cap["traveler_id"] if over_cap else None
-    group = next((v for v in violations if v["type"] == BudgetViolation.GROUP), None)
+    group = next((v for v in violations if v.get("traveler_id") is None), None)
 
     candidates = [
         *transport_changes(scenario, world, proposal),
@@ -465,3 +545,5 @@ def relaxation_prices(scenario: dict, world: dict) -> dict:
     possible.sort(key=lambda o: (len(o["relaxes"]), o["floor_total"]))
     return {"agent": AGENT_NAME, "options": possible,
             "impossible": [o for o in options if not o["possible"]]}
+
+

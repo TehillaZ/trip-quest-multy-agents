@@ -31,10 +31,20 @@
             },
             "affordable": false,
             "reasons": [
-              "Even the cheapest trip costs 21305 ILS, over the group budget of 17000 ILS"
+              "Even the cheapest trip costs 21305 ILS, over the group budget of 17000 ILS",
+              "Even the cheapest share for ran (4165 ILS) leaves less than 500 ILS of their 4500 ILS cap for activities"
             ],
             "spare": -4305,
-            "skeleton_max": null
+            "skeleton_max": null,
+            "skeleton_limits_pp": {
+              "ran": {
+                "cap": 4500,
+                "local_transport": 350,
+                "documents": 75,
+                "activity_reserve": 500,
+                "max_for_tickets_and_room": 3575
+              }
+            }
           }
         }
       }
@@ -125,7 +135,8 @@
             "yael": 3100
           }
         },
-        "budget_left": 2980
+        "budget_left": 2980,
+        "skeleton_limits_pp": null
       }
     },
     {
@@ -153,7 +164,8 @@
             "yael": 3100
           }
         },
-        "budget_left": 4400
+        "budget_left": 4400,
+        "skeleton_limits_pp": null
       }
     },
     {

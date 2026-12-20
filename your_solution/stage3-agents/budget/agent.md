@@ -23,7 +23,7 @@ Holds the money. Before anything is booked, it sets the budget envelope for each
 |---|---|---|
 | `set_envelope` | Before booking (step 2) | Cheapest legal trip per destination: cheapest transport that runs that day, cheapest hotel and room mix everyone may stay in (all 243 assignments tried), documents, local transport. Says which destinations are affordable and how much Logistics may spend on transport + hotel (`skeleton_max`) |
 | `calculate_costs` | Any time | Exact cost: tickets, rooms split equally between occupants, activities, UK ETA, local transport per day. Matches the official self-validator shekel for shekel |
-| `check_budget` | After every proposal | Veto on group or personal overrun, compared before rounding (3,200.40 is over 3,200) |
+| `check_budget` | After every proposal | Veto on group or personal overrun, compared before rounding (3,200.40 is over 3,200). On a skeleton it also counts the entry documents not listed yet (UK ETA), and vetoes (`no_room_for_activities`) a skeleton that leaves a capped traveler, or the group, less than 100 ILS per traveler per day for activities |
 | `savings_options` | On a veto | Up to 5 varied changes. Each is applied to a copy of the plan, re-costed, and re-checked by the Constraints Agent. An option that adds a violation is dropped and listed in `savings_rejected` with the reason |
 | `relaxation_prices` | When nothing fits | For each destination: which relaxes make it legal, or which travelers stay home, then its cheapest cost and how far over budget it is. Fewest compromises first, then cheapest |
 
@@ -38,7 +38,7 @@ Holds the money. Before anything is booked, it sets the budget envelope for each
 **Yes, negotiable.** A group or personal overrun means `verdict: veto`, with `over_by` and savings options. The Travel Agent sends it back to the proposer (max 3 rounds). With `relaxes: budget` costs are still reported, but there is no veto. On a conflict, constraints win over budget, and budget wins over wishes.
 
 ## Instructions (the "prompt")
-This agent has no LLM prompt by design. In stage 1 the single agent gave up on Eilat "without calculating" when it was affordable all along. Money must be calculated, not guessed. Its instructions are the code above, covered by 33 automated tests (`yourProjectCode/tests/test_budget*.py`, run with `python -m pytest -q`), including a cross-check against the official `validate.py`.
+This agent has no LLM prompt by design. In stage 1 the single agent gave up on Eilat "without calculating" when it was affordable all along. Money must be calculated, not guessed. Its instructions are the code above, covered by 40 automated tests (`yourProjectCode/tests/test_budget*.py`, run with `python -m pytest -q`), including a cross-check against the official `validate.py`.
 
 ## Isolated test
 - Input: [`test_input.json`](test_input.json), 4 fixed cases, one per job.
@@ -52,6 +52,8 @@ This agent has no LLM prompt by design. In stage 1 the single agent gave up on E
 | 4. Compromise prices for s4 | Eilat if abroad is dropped: 6,240. Athens without Yael: 9,140. Athens if the passport rule is dropped: 11,205. London over budget by 4,305 |
 
 ## What we learned
+A London skeleton from the Logistics Agent was approved even though it left Ran 50 ILS for 5 days of activities, and the UK ETA was not counted yet. Legal is not enough. On a skeleton the agent now judges what the trip will cost, documents and an activity reserve included, and gives Logistics a per-traveler limit (`skeleton_limits_pp`).
+
 The first version of the savings options suggested taking the cheaper outbound bus. It saves 800 ILS, but it arrives an hour after the first activity starts. The Budget Agent only knew prices, not the schedule. Now every saving goes back through the Constraints Agent before it is offered. Checkers also need to check each other's ideas.
 
 ---
@@ -76,7 +78,7 @@ The first version of the savings options suggested taking the cheaper outbound b
 חוקי העלות ב-`rules.json` וחבילת הנתונים, לקריאה בלבד, וקוד Python דטרמיניסטי:
 - **`set_envelope`**, לפני ההזמנה: הטיול הזול ביותר שמותר לכולם בכל יעד. בלינה הקוד מנסה את כל 243 השיבוצים האפשריים.
 - **`calculate_costs`**: עלות מדויקת. מחיר החדר מתחלק בין מי שישן בו. התוצאה זהה לבודק הרשמי, שקל אחרי שקל.
-- **`check_budget`**, אחרי כל הצעה: פסילה על חריגה קבוצתית או אישית. ההשוואה נעשית לפני העיגול.
+- **`check_budget`**, אחרי כל הצעה: פסילה על חריגה קבוצתית או אישית. ההשוואה נעשית לפני העיגול. על שלד הוא סופר גם מסמכים שעוד לא ברשימה (ETA), ופוסל שלד שלא משאיר 100 ₪ ליום לכל מטייל בשביל פעילויות.
 - **`savings_options`**, כשיש פסילה: עד 5 הצעות מגוונות. כל הצעה מחושבת מחדש ו**נבדקת שוב על ידי סוכן האילוצים**.
 - **`relaxation_prices`**, כשאין טיול שמתאים: מחיר לכל ויתור. החלופות עם הכי מעט ויתורים מופיעות קודם.
 
@@ -91,7 +93,7 @@ The first version of the savings options suggested taking the cheaper outbound b
 **כן, גמיש.** חריגה פירושה `veto`, יחד עם הסכום והצעות חיסכון. סוכן הנסיעות מחזיר את ההצעה למציע, עד 3 סבבים. עם `relaxes: budget` אין וטו, אבל העלויות עדיין מדווחות. בהתנגשות, האילוצים גוברים על התקציב, והתקציב גובר על הרצונות.
 
 ## הוראות (ה"פרומפט")
-אין לסוכן הזה פרומפט של LLM, וזו החלטה מכוונת. בשלב 1, הסוכן היחיד ויתר על אילת "בלי לחשב", למרות שהיא הייתה בתקציב. כסף צריך לחשב, לא לנחש. ההוראות שלו הן הקוד, שמכוסה ב-33 טסטים אוטומטיים, כולל השוואה לבודק הרשמי.
+אין לסוכן הזה פרומפט של LLM, וזו החלטה מכוונת. בשלב 1, הסוכן היחיד ויתר על אילת "בלי לחשב", למרות שהיא הייתה בתקציב. כסף צריך לחשב, לא לנחש. ההוראות שלו הן הקוד, שמכוסה ב-40 טסטים אוטומטיים, כולל השוואה לבודק הרשמי.
 
 ## בדיקה בודדת
 הקלט נמצא ב-[`test_input.json`](test_input.json): 4 מקרים, אחד לכל תפקיד. הפלט נמצא ב-[`test_output.json`](test_output.json) ונוצר בהרצה: `python -m agent_tests.run budget`.
@@ -108,4 +110,6 @@ The first version of the savings options suggested taking the cheaper outbound b
 | לונדון | חריגה של 4,305 ₪ |
 
 ## מה למדנו
+שלד של לונדון אושר, למרות שהשאיר לרן 50 ₪ לחמישה ימים של פעילויות, וה-ETA עוד לא נספר בו. "חוקי" זה לא מספיק. היום, על שלד, הסוכן מחשב כמה הטיול **יעלה** בסוף, כולל מסמכים וכסף שנשמר לפעילויות, ונותן לסוכן הלוגיסטיקה מגבלה לכל מטייל.
+
 הגרסה הראשונה של הצעות החיסכון הציעה לנסוע באוטובוס בהלוך. זה חוסך 800 ₪, אבל האוטובוס מגיע שעה אחרי שהפעילות הראשונה מתחילה. סוכן התקציב הכיר מחירים, לא לוחות זמנים. עכשיו כל הצעת חיסכון עוברת קודם דרך סוכן האילוצים. גם הבודקים צריכים לבדוק את הרעיונות אחד של השני.
