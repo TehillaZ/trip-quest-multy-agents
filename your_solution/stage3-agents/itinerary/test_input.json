@@ -1,0 +1,208 @@
+{
+  "agent": "itinerary",
+  "note": "3 fixed cases. Each skeleton is one the Logistics Agent proposed and both checkers approved (stage3-agents/logistics/test_output.json). The agent calls Gemini; the output also shows what the Constraints and Budget agents said about each plan.",
+  "cases": [
+    {
+      "name": "1. Eilat days for s2 (Busy Weekend)",
+      "action": "propose_itinerary",
+      "scenario_id": "s2",
+      "skeleton": {
+        "destination": "ETH",
+        "transport": [
+          {
+            "transport_id": "T-ETH-F1",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ETH-R2",
+            "date": "2027-03-15",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "Nothing that is closed on Shabbat on Sat 2027-03-13, Friday activities end by the early close, Dana never in A-ETH-03 (40 steps), Itai never in a non-vegetarian restaurant, Ran's activities at or under 840 ILS, nature for Noa and nightlife for Itai"
+    },
+    {
+      "name": "2. Same task, after a veto (does it fix the feedback?)",
+      "action": "propose_itinerary",
+      "scenario_id": "s2",
+      "skeleton": {
+        "destination": "ETH",
+        "transport": [
+          {
+            "transport_id": "T-ETH-F1",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ETH-R2",
+            "date": "2027-03-15",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": [
+        {
+          "agent": "constraints",
+          "type": "activity",
+          "traveler_id": null,
+          "item_id": "A-ETH-02",
+          "detail": "A-ETH-02 is closed on sat (2027-03-13)"
+        },
+        {
+          "agent": "budget",
+          "type": "personal_budget",
+          "traveler_id": "ran",
+          "over_by": 135,
+          "detail": "ran's share 3335 ILS is over their personal budget of 3200 ILS"
+        }
+      ],
+      "expected": "A-ETH-02 moved off Saturday, Ran's activities cut by at least 135 ILS; approved by both checkers"
+    },
+    {
+      "name": "3. London days for s3 (The Fine Print)",
+      "action": "propose_itinerary",
+      "scenario_id": "s3",
+      "skeleton": {
+        "destination": "LON",
+        "transport": [
+          {
+            "transport_id": "T-LON-F1",
+            "date": "2027-03-21",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-LON-R1",
+            "date": "2027-03-25",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-LON-1",
+            "check_in": "2027-03-21",
+            "check_out": "2027-03-25",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "Activities that fit after the London landing and before the return flight, DOC-UK-ETA for everyone (added by code), within the money left"
+    }
+  ]
+}

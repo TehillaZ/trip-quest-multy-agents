@@ -1,0 +1,939 @@
+{
+  "agent": "itinerary",
+  "cases": [
+    {
+      "name": "1. Eilat days for s2 (Busy Weekend)",
+      "result": {
+        "agent": "itinerary",
+        "proposal": {
+          "destination": "ETH",
+          "transport": [
+            {
+              "transport_id": "T-ETH-F1",
+              "date": "2027-03-11",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "transport_id": "T-ETH-R2",
+              "date": "2027-03-15",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "lodging": [
+            {
+              "hotel_id": "H-ETH-1",
+              "check_in": "2027-03-11",
+              "check_out": "2027-03-15",
+              "rooms": [
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "itai"
+                  ]
+                },
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "dana",
+                    "yael"
+                  ]
+                },
+                {
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "noa"
+                  ]
+                }
+              ]
+            }
+          ],
+          "days": [
+            {
+              "date": "2027-03-11",
+              "items": [
+                {
+                  "activity_id": "A-ETH-01",
+                  "start": "09:00",
+                  "end": "12:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-06",
+                  "start": "13:00",
+                  "end": "14:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-04",
+                  "start": "17:00",
+                  "end": "19:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-07",
+                  "start": "20:30",
+                  "end": "23:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-12",
+              "items": [
+                {
+                  "activity_id": "A-ETH-08",
+                  "start": "10:00",
+                  "end": "12:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-05",
+                  "start": "12:30",
+                  "end": "14:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-13",
+              "items": [
+                {
+                  "activity_id": "A-ETH-01",
+                  "start": "10:00",
+                  "end": "13:00",
+                  "traveler_ids": [
+                    "itai",
+                    "ran"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-14",
+              "items": [
+                {
+                  "activity_id": "A-ETH-03",
+                  "start": "10:00",
+                  "end": "12:00",
+                  "traveler_ids": [
+                    "noa",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-10",
+                  "start": "21:00",
+                  "end": "23:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-15",
+              "items": [
+                {
+                  "activity_id": "A-ETH-02",
+                  "start": "09:00",
+                  "end": "14:00",
+                  "traveler_ids": [
+                    "itai",
+                    "yael"
+                  ]
+                }
+              ]
+            }
+          ],
+          "documents": []
+        },
+        "notes": {
+          "estimated_activities_cost_ils": {
+            "total": 4905,
+            "per_traveler": {
+              "noa": 1055,
+              "dana": 875,
+              "itai": 995,
+              "ran": 695,
+              "yael": 1055
+            }
+          },
+          "rationale": "Adjusted the previous itinerary by removing Ran from the expensive jeep tour on March 15 to stay within his personal budget and the group budget. Replaced duplicate nightlife attendance for Ran and Itai on March 13 with a free/cheaper snorkeling session, and removed Ran from the expensive fish restaurant on March 12.",
+          "tradeoffs": [
+            {
+              "traveler_id": "ran",
+              "issue": "Exceeded personal budget of 840 ILS in the previous draft.",
+              "decision": "Removed Ran from the jeep tour on March 15 and the fish restaurant on March 12.",
+              "reason": "To comply with personal budget limits."
+            },
+            {
+              "traveler_id": "itai",
+              "issue": "Repeated nightlife activity on March 13 violating variety constraints.",
+              "decision": "Replaced nightlife club with snorkeling on March 13.",
+              "reason": "To avoid participating in the same activity twice."
+            }
+          ]
+        },
+        "format_problems": [],
+        "rule_problems": [],
+        "money_problems": [],
+        "repeat_problems": [
+          "itai is in A-ETH-01 more than once (2027-03-11, 2027-03-13). Keep one and replace the others with a different activity or free time.",
+          "ran is in A-ETH-01 more than once (2027-03-11, 2027-03-13). Keep one and replace the others with a different activity or free time."
+        ],
+        "wish_problems": [],
+        "money_gap": 0,
+        "attempts": 3,
+        "chosen_attempt": 3,
+        "checked_by": {
+          "constraints": {
+            "agent": "constraints",
+            "verdict": "approve",
+            "violations": []
+          },
+          "budget": {
+            "agent": "budget",
+            "verdict": "approve",
+            "violations": [],
+            "savings_options": [],
+            "savings_rejected": [],
+            "costs": {
+              "total": 17175,
+              "by_category": {
+                "transport": 2800,
+                "lodging": 9600,
+                "activities": 4775,
+                "documents": 0,
+                "local_transport": 0
+              },
+              "per_traveler": {
+                "noa": 3900,
+                "dana": 3205,
+                "itai": 3385,
+                "ran": 3165,
+                "yael": 3520
+              }
+            },
+            "budget_left": 325,
+            "skeleton_limits_pp": null
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Same task, after a veto (does it fix the feedback?)",
+      "result": {
+        "agent": "itinerary",
+        "proposal": {
+          "destination": "ETH",
+          "transport": [
+            {
+              "transport_id": "T-ETH-F1",
+              "date": "2027-03-11",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "transport_id": "T-ETH-R2",
+              "date": "2027-03-15",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "lodging": [
+            {
+              "hotel_id": "H-ETH-1",
+              "check_in": "2027-03-11",
+              "check_out": "2027-03-15",
+              "rooms": [
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "itai"
+                  ]
+                },
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "dana",
+                    "yael"
+                  ]
+                },
+                {
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "noa"
+                  ]
+                }
+              ]
+            }
+          ],
+          "days": [
+            {
+              "date": "2027-03-11",
+              "items": [
+                {
+                  "activity_id": "A-ETH-01",
+                  "start": "09:00",
+                  "end": "12:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-06",
+                  "start": "13:00",
+                  "end": "14:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-07",
+                  "start": "20:30",
+                  "end": "23:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-12",
+              "items": [
+                {
+                  "activity_id": "A-ETH-02",
+                  "start": "08:00",
+                  "end": "13:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-04",
+                  "start": "17:00",
+                  "end": "19:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-13",
+              "items": [
+                {
+                  "activity_id": "A-ETH-10",
+                  "start": "21:00",
+                  "end": "23:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-14",
+              "items": [
+                {
+                  "activity_id": "A-ETH-08",
+                  "start": "10:00",
+                  "end": "12:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-ETH-05",
+                  "start": "13:00",
+                  "end": "14:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-15",
+              "items": [
+                {
+                  "activity_id": "A-ETH-03",
+                  "start": "09:00",
+                  "end": "11:00",
+                  "traveler_ids": [
+                    "noa",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            }
+          ],
+          "documents": []
+        },
+        "notes": {
+          "estimated_activities_cost_ils": {
+            "total": 4765,
+            "per_traveler": {
+              "noa": 1015,
+              "dana": 885,
+              "itai": 1015,
+              "ran": 795,
+              "yael": 1015
+            }
+          },
+          "rationale": "Adjusted the itinerary to respect all constraints: removed Ran from the expensive jeep tour on Saturday (which was also closed then) to meet his personal budget limit, and ensured total costs stay within the group maximum.",
+          "tradeoffs": [
+            {
+              "traveler_id": "ran",
+              "issue": "Ran could not join the jeep tour due to personal budget limits.",
+              "decision": "Ran was excluded from A-ETH-02.",
+              "reason": "To strictly keep Ran's total expenses under his personal maximum of 840 ILS."
+            }
+          ]
+        },
+        "format_problems": [],
+        "rule_problems": [],
+        "money_problems": [
+          "Your activities cost 5125 ILS in total; the most is 5100 ILS. Remove or shrink activities worth at least 25 ILS."
+        ],
+        "repeat_problems": [],
+        "wish_problems": [],
+        "money_gap": 25,
+        "attempts": 3,
+        "chosen_attempt": 3,
+        "checked_by": {
+          "constraints": {
+            "agent": "constraints",
+            "verdict": "approve",
+            "violations": []
+          },
+          "budget": {
+            "agent": "budget",
+            "verdict": "veto",
+            "violations": [
+              {
+                "type": "group_budget",
+                "traveler_id": null,
+                "over_by": 25,
+                "detail": "Total 17525 ILS is over the group budget of 17500 ILS"
+              }
+            ],
+            "savings_options": [
+              {
+                "action": "cheaper_hotel",
+                "detail": "Move ran, itai from H-ETH-1 to H-ETH-3 (quiet=False)",
+                "saves_total": 2080,
+                "saves_for": {},
+                "enough_alone": true
+              },
+              {
+                "action": "cheaper_hotel",
+                "detail": "Move noa from H-ETH-1 to H-ETH-3 (quiet=False)",
+                "saves_total": 1400,
+                "saves_for": {},
+                "enough_alone": true
+              },
+              {
+                "action": "skip_activity",
+                "detail": "Drop A-ETH-02 on 2027-03-12",
+                "saves_total": 880,
+                "saves_for": {},
+                "enough_alone": true
+              },
+              {
+                "action": "cheaper_hotel",
+                "detail": "Move ran, itai from H-ETH-1 to H-ETH-2 (quiet=False)",
+                "saves_total": 800,
+                "saves_for": {},
+                "enough_alone": true
+              },
+              {
+                "action": "cheaper_hotel",
+                "detail": "Move dana, yael from H-ETH-1 to H-ETH-2 (quiet=False)",
+                "saves_total": 800,
+                "saves_for": {},
+                "enough_alone": true
+              }
+            ],
+            "savings_rejected": [
+              {
+                "detail": "Switch T-ETH-F1 to T-ETH-B1 (bus, 08:00)",
+                "saves_total": 800,
+                "constraints_veto": [
+                  "Arrives only at 13:30, but A-ETH-01 starts at 09:00",
+                  "Arrives only at 13:30, but A-ETH-06 starts at 13:00"
+                ]
+              },
+              {
+                "detail": "Switch T-ETH-R2 to T-ETH-B2 (bus, 09:00)",
+                "saves_total": 800,
+                "constraints_veto": [
+                  "Must leave by 08:00, but A-ETH-03 ends at 11:00"
+                ]
+              }
+            ],
+            "costs": {
+              "total": 17525,
+              "by_category": {
+                "transport": 2800,
+                "lodging": 9600,
+                "activities": 5125,
+                "documents": 0,
+                "local_transport": 0
+              },
+              "per_traveler": {
+                "noa": 4120,
+                "dana": 3425,
+                "itai": 3340,
+                "ran": 3120,
+                "yael": 3520
+              }
+            },
+            "budget_left": -25,
+            "skeleton_limits_pp": null
+          }
+        }
+      }
+    },
+    {
+      "name": "3. London days for s3 (The Fine Print)",
+      "result": {
+        "agent": "itinerary",
+        "proposal": {
+          "destination": "LON",
+          "transport": [
+            {
+              "transport_id": "T-LON-F1",
+              "date": "2027-03-21",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "transport_id": "T-LON-R1",
+              "date": "2027-03-25",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "lodging": [
+            {
+              "hotel_id": "H-LON-1",
+              "check_in": "2027-03-21",
+              "check_out": "2027-03-25",
+              "rooms": [
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "itai"
+                  ]
+                },
+                {
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "dana"
+                  ]
+                }
+              ]
+            }
+          ],
+          "days": [
+            {
+              "date": "2027-03-21",
+              "items": [
+                {
+                  "activity_id": "A-LON-04",
+                  "start": "12:00",
+                  "end": "15:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-LON-05",
+                  "start": "16:00",
+                  "end": "17:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-LON-08",
+                  "start": "20:00",
+                  "end": "22:30",
+                  "traveler_ids": [
+                    "noa",
+                    "itai",
+                    "ran"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-22",
+              "items": [
+                {
+                  "activity_id": "A-LON-01",
+                  "start": "10:00",
+                  "end": "13:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-LON-02",
+                  "start": "13:30",
+                  "end": "16:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-LON-07",
+                  "start": "19:30",
+                  "end": "22:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-23",
+              "items": [
+                {
+                  "activity_id": "A-LON-09",
+                  "start": "10:00",
+                  "end": "12:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                },
+                {
+                  "activity_id": "A-LON-10",
+                  "start": "12:30",
+                  "end": "15:30",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-24",
+              "items": [
+                {
+                  "activity_id": "A-LON-04",
+                  "start": "10:00",
+                  "end": "13:00",
+                  "traveler_ids": [
+                    "noa",
+                    "dana",
+                    "itai",
+                    "ran",
+                    "yael"
+                  ]
+                }
+              ]
+            },
+            {
+              "date": "2027-03-25",
+              "items": []
+            }
+          ],
+          "documents": [
+            {
+              "doc_id": "DOC-UK-ETA",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        "notes": {
+          "estimated_activities_cost_ils": {
+            "total": 3150,
+            "per_traveler": {
+              "noa": 715,
+              "dana": 625,
+              "itai": 715,
+              "ran": 715,
+              "yael": 375
+            }
+          },
+          "rationale": "The itinerary balances nature, culture, food, and nightlife across the available days while ensuring strict adherence to opening hours, traveler restrictions (such as Dana's stairs limit and Itai's vegetarian diet), and budget caps. On the last day (2027-03-25), all travelers must be done by 06:45, so no activities are scheduled for that day.",
+          "tradeoffs": [
+            {
+              "traveler_id": "yael",
+              "issue": "Could not join the cocktail bar (A-LON-08)",
+              "decision": "Skipped A-LON-08 for Yael",
+              "reason": "Allowed travelers for A-LON-08 exclude Yael according to activity specifications."
+            }
+          ]
+        },
+        "format_problems": [],
+        "rule_problems": [],
+        "money_problems": [
+          "Your activities cost 4265 ILS in total; the most is 3375 ILS. Remove or shrink activities worth at least 890 ILS.",
+          "ran's activities cost 905 ILS; the most is 875 ILS. Take ran out of activities worth at least 30 ILS."
+        ],
+        "repeat_problems": [
+          "noa is in A-LON-04 more than once (2027-03-21, 2027-03-24). Keep one and replace the others with a different activity or free time.",
+          "dana is in A-LON-04 more than once (2027-03-21, 2027-03-24). Keep one and replace the others with a different activity or free time.",
+          "itai is in A-LON-04 more than once (2027-03-21, 2027-03-24). Keep one and replace the others with a different activity or free time.",
+          "ran is in A-LON-04 more than once (2027-03-21, 2027-03-24). Keep one and replace the others with a different activity or free time.",
+          "yael is in A-LON-04 more than once (2027-03-21, 2027-03-24). Keep one and replace the others with a different activity or free time."
+        ],
+        "wish_problems": [],
+        "money_gap": 920,
+        "attempts": 3,
+        "chosen_attempt": 1,
+        "checked_by": {
+          "constraints": {
+            "agent": "constraints",
+            "verdict": "approve",
+            "violations": []
+          },
+          "budget": {
+            "agent": "budget",
+            "verdict": "veto",
+            "violations": [
+              {
+                "type": "group_budget",
+                "traveler_id": null,
+                "over_by": 890,
+                "detail": "Total 30890 ILS is over the group budget of 30000 ILS"
+              },
+              {
+                "type": "personal_budget",
+                "traveler_id": "ran",
+                "over_by": 30,
+                "detail": "ran's share 6030 ILS is over their personal budget of 6000 ILS"
+              }
+            ],
+            "savings_options": [
+              {
+                "action": "cheaper_hotel",
+                "detail": "Move ran, yael from H-LON-1 to H-LON-3 (quiet=False)",
+                "saves_total": 1520,
+                "saves_for": {
+                  "ran": 760
+                },
+                "enough_alone": true
+              },
+              {
+                "action": "skip_activity",
+                "detail": "ran skips A-LON-07 on 2027-03-22",
+                "saves_total": 420,
+                "saves_for": {
+                  "ran": 420
+                },
+                "enough_alone": true
+              },
+              {
+                "action": "cheaper_hotel",
+                "detail": "Move ran, yael from H-LON-1 to H-LON-2 (quiet=True)",
+                "saves_total": 600,
+                "saves_for": {
+                  "ran": 300
+                },
+                "enough_alone": true
+              },
+              {
+                "action": "skip_activity",
+                "detail": "ran skips A-LON-05 on 2027-03-21",
+                "saves_total": 150,
+                "saves_for": {
+                  "ran": 150
+                },
+                "enough_alone": true
+              },
+              {
+                "action": "cheaper_transport",
+                "detail": "Switch T-LON-R1 to T-LON-R2 (flight, 17:30)",
+                "saves_total": 500,
+                "saves_for": {
+                  "ran": 100
+                },
+                "enough_alone": true
+              }
+            ],
+            "savings_rejected": [
+              {
+                "detail": "Switch T-LON-F1 to T-LON-F2 (flight, 13:30)",
+                "saves_total": 500,
+                "constraints_veto": [
+                  "Arrives only at 18:15, but A-LON-04 starts at 12:00",
+                  "Arrives only at 18:15, but A-LON-05 starts at 16:00"
+                ]
+              }
+            ],
+            "costs": {
+              "total": 30890,
+              "by_category": {
+                "transport": 14500,
+                "lodging": 10000,
+                "activities": 4265,
+                "documents": 375,
+                "local_transport": 1750
+              },
+              "per_traveler": {
+                "noa": 6030,
+                "dana": 6900,
+                "itai": 6030,
+                "ran": 6030,
+                "yael": 5900
+              }
+            },
+            "budget_left": -890,
+            "skeleton_limits_pp": null
+          }
+        }
+      }
+    }
+  ]
+}

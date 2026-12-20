@@ -9,7 +9,7 @@ From this folder (`your_solution/yourProjectCode`), on Windows PowerShell (on ma
 py -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt
 copy .env.example .env      # choose LLM_PROVIDER and fill in its key
 python -m pytest -q         # all automated tests (no API key needed)
-python -m agent_tests.run constraints   # stage 3: run one agent alone on its fixed test input (or: budget, logistics)
+python -m agent_tests.run constraints   # stage 3: run one agent alone on its fixed test input (or: budget, logistics, itinerary)
 python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (calls the LLM)
 ```
 
@@ -17,7 +17,7 @@ python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (ca
 
 | Folder / file | What it is | What it produces |
 |---|---|---|
-| `agents/` | The agents themselves: `constraints_agent.py` (rules, absolute veto), `budget_agent.py` (money, negotiable veto), `logistics_agent.py` (LLM proposer, prompt in `prompts/`), plus helpers `constraints_filters.py` (pre-filters for the proposers) and `proposal_format.py` (input shape checks) | Used by everything else |
+| `agents/` | The agents themselves: `constraints_agent.py` (rules, absolute veto), `budget_agent.py` (money, negotiable veto), `logistics_agent.py` and `itinerary_agent.py` (LLM proposers, prompts in `prompts/`), plus helpers `constraints_filters.py` (pre-filters for the proposers) and `proposal_format.py` (input shape checks) | Used by everything else |
 | `common/` | Shared tools: `data_loader.py` (reads the scenarios and data pack), `llm_client.py` (the only place that calls the LLM: Gemini or Bedrock, with retries and robust JSON parsing), `time_utils.py` (dates and times) | Used by everything else |
 | `single_agent/` | Stage 1 script: one agent with one prompt (`prompt.md`) gets everything | `../stage1-single-agent/runs/<model>/<time>/trip_plan_<id>.json` |
 | `agent_tests/` | Stage 3 script: runs one agent alone on `test_input.json` | `../stage3-agents/<agent>/test_output.json` |
@@ -46,7 +46,7 @@ python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (ca
 1. **התקנה:** `py -m venv .venv`, אחר כך `.venv\Scripts\Activate.ps1`, ואז `pip install -r requirements.txt`.
 2. **הגדרות:** מעתיקים את `.env.example` ל-`.env`, ובוחרים ספק ב-`LLM_PROVIDER`: ‏`gemini` (ברירת המחדל, צריך `GEMINI_API_KEY`) או `bedrock` (מפתח `AWS_BEARER_TOKEN_BEDROCK` ממשתני הסביבה, או פרופיל AWS אחרי `aws login`).
 3. **טסטים:** `python -m pytest -q`. לא צריך בשבילם מפתח.
-4. **שלב 3, בדיקה בודדת:** `python -m agent_tests.run constraints`, או `budget` / `logistics` במקום `constraints`. ‏`logistics` קורא למודל.
+4. **שלב 3, בדיקה בודדת:** `python -m agent_tests.run constraints`, או `budget` / `logistics` / `itinerary` במקום `constraints`. ‏`logistics` ו-`itinerary` קוראים למודל.
 5. **שלב 1, הסוכן היחיד:** `python -m single_agent.run s2 s3`. הפקודה הזו קוראת למודל.
 
 ## מה יש בתיקייה

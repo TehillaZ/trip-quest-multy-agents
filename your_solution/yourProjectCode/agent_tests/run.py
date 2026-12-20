@@ -1,6 +1,6 @@
 """Stage 3: run one agent alone on its fixed test input and save the real output.
 
-Run from yourProjectCode:  python -m agent_tests.run constraints   (or: budget, logistics)
+Run from yourProjectCode:  python -m agent_tests.run constraints   (or: budget, logistics, itinerary)
 Reads  your_solution/stage3-agents/<agent>/test_input.json
 Writes your_solution/stage3-agents/<agent>/test_output.json
 """
@@ -11,6 +11,7 @@ import sys
 
 from agents.budget_agent import check_budget, relaxation_prices, set_envelope
 from agents.constraints_agent import check_plan, check_skeleton, screen_destinations
+from agents.itinerary_agent import propose_itinerary
 from agents.logistics_agent import propose_skeleton
 from common.data_loader import REPO_ROOT, load_scenario, load_world
 
@@ -26,8 +27,9 @@ ACTIONS = {
         scenario, world, screen_destinations(scenario, world)["eligible_destinations"]),
     "check_budget": lambda scenario, world, case: check_budget(scenario, world, case["proposal"], case.get("relaxes")),
     "relaxation_prices": lambda scenario, world, case: relaxation_prices(scenario, world),
-    # Logistics Agent (calls Bedrock). The checkers' verdicts are added so the output shows if it passed.
+    # Logistics and Itinerary agents (call the LLM). The checkers' verdicts are added so the output shows if it passed.
     "propose_skeleton": lambda scenario, world, case: propose_and_check(scenario, world, case),
+    "propose_itinerary": lambda scenario, world, case: plan_and_check(scenario, world, case),
 }
 
 
@@ -38,6 +40,16 @@ def propose_and_check(scenario: dict, world: dict, case: dict) -> dict:
     if "proposal" in result and not result["format_problems"]:
         result["checked_by"] = {
             "constraints": check_skeleton(scenario, world, result["proposal"]),
+            "budget": check_budget(scenario, world, result["proposal"]),
+        }
+    return result
+
+
+def plan_and_check(scenario: dict, world: dict, case: dict) -> dict:
+    result = propose_itinerary(scenario, world, case["skeleton"], case.get("feedback"))
+    if "proposal" in result and not result["format_problems"]:
+        result["checked_by"] = {
+            "constraints": check_plan(scenario, world, result["proposal"]),
             "budget": check_budget(scenario, world, result["proposal"]),
         }
     return result
