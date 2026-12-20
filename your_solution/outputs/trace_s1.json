@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה: תרחיש 1: יוצאים לדרך. תקציב 38,000 ₪, 2027-03-07 עד 2027-03-11",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "constraints",
+    "action": "veto",
+    "summary": "פוסל את אתונה: הדרכון של יעל בתוקף עד 2027-05-20, וזה לא מספיק לכללי הכניסה לאתונה",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "יעדים חוקיים לכל הקבוצה: אילת, לונדון",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "אילת: הטיול הזול ביותר 6,240 ₪, מותר עד 22,120 ₪ לטיסות ומלון",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "לונדון: הטיול הזול ביותר 21,305 ₪, מותר עד 27,528 ₪ לטיסות ומלון",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "סדר היעדים: אילת ← לונדון. דירוג היעדים מבוסס על מענה מיטבי לצרכי הקבוצה, השארת מרווח תקציבי מספק והתאמה למגבלות הפיזיות והדרכון. אילת (ETH) מדורגת ראשונה משום שהיא מאפשרת מלון שקט לכולם (קריטי לדנה), מציעה עודף תקציבי גדול בהרבה ששומר על התקציב של רן, ואינה דורשת מסמכי כניסה מיוחדים.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מבקש מסוכן הלוגיסטיקה שלד לאילת, עד 22,120 ₪ לטיסות ומלון",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "logistics",
+    "action": "propose",
+    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "מאשר",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "מאשר, נשארו 25,600 ₪",
+    "round": 1
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "השלד אושר. מבקש מסוכן המסלול את הימים",
+    "round": 1
+  },
+  {
+    "step": 12,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "ימים, בדיקה עצמית, ניסיון 1: 26 בעיות, מתקן ושולח שוב. A-ETH-04 is open 17:00-19:00 on thu, planned 11:00-13:00; noa is in A-ETH-01 more than once (2027-03-07, 2027-03-09). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-07, 2027-03-09). Keep one and replace the others with a different activity or free time. ועוד 23",
+    "round": 1
+  },
+  {
+    "step": 13,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "ימים, בדיקה עצמית, ניסיון 2: 13 בעיות, מתקן ושולח שוב. noa is in A-ETH-05 more than once (2027-03-08, 2027-03-10). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-05 more than once (2027-03-08, 2027-03-10). Keep one and replace the others with a different activity or free time.; ran is in A-ETH-05 more than once (2027-03-08, 2027-03-10). Keep one and replace the others with a different activity or free time. ועוד 10",
+    "round": 1
+  },
+  {
+    "step": 14,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "ימים: 10 פעילויות ב-5 ימים (נבחר ניסיון 3 מתוך 3)",
+    "round": 1
+  },
+  {
+    "step": 15,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "מאשר",
+    "round": 1
+  },
+  {
+    "step": 16,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "מאשר, נשארו 19,195 ₪",
+    "round": 1
+  },
+  {
+    "step": 17,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "התוכנית לאילת מוכנה: 18,805 ₪ מתוך 38,000 ₪",
+    "round": 1
+  }
+]

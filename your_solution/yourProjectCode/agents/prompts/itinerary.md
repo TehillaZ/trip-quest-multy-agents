@@ -34,6 +34,8 @@ Wishes (soft: try, and say what you gave up):
 - If a wish cannot be met (no money, no matching activity they may join), add a trade-off for that traveler that says so.
 - When wishes conflict with each other, with money or with the rules, choose, and explain the trade-off.
 
+Write `rationale` and every `tradeoffs` field in Hebrew: Noa, the trip organizer, reads them. Ids and JSON keys stay as they are.
+
 Answer with JSON only, in exactly this shape:
 {
   "days": [

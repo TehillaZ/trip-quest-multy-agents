@@ -46,7 +46,8 @@ def self_check_feedback(agent_name: str, problems: list[str], last: dict | None)
 def ask_with_self_check(agent_name: str, ask, system_prompt: str, task: dict,
                         feedback: list[dict] | None, check_answer) -> dict:
     """Ask the model, self-check each answer, retry with the problems, return the best attempt.
-    Returns {agent, ...best attempt..., attempts, chosen_attempt} or {agent, error, attempts}."""
+    Returns {agent, ...best attempt..., attempts, chosen_attempt, self_check} or {agent, error, attempts}.
+    `self_check` lists every attempt's problems, so the Travel Agent can show them in the trace."""
     tried = []
     while True:
         try:
@@ -74,4 +75,6 @@ def ask_with_self_check(agent_name: str, ask, system_prompt: str, task: dict,
         logger.warning("%s Agent: %d problems left after %d attempts (returning attempt %d)",
                        agent_name.capitalize(), len(best["_problems"]), len(tried), best_index + 1)
     result = {k: v for k, v in best.items() if k not in INTERNAL_KEYS}
-    return {"agent": agent_name, **result, "attempts": len(tried), "chosen_attempt": best_index + 1}
+    history = [{"attempt": n, "problems": a["_problems"]} for n, a in enumerate(tried, 1)]
+    return {"agent": agent_name, **result, "attempts": len(tried), "chosen_attempt": best_index + 1,
+            "self_check": history}

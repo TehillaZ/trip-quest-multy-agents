@@ -432,6 +432,31 @@ def constraint_problems(scenario: dict, world: dict, proposal: dict, relaxes: se
     return {(v["type"], v.get("traveler_id"), v.get("item_id"), v["detail"]) for v in result["violations"]}
 
 
+def focus_traveler(violations: list[dict]) -> str | None:
+    """The capped traveler a personal violation is about (savings then focus on them)."""
+    over_cap = next((v for v in violations if v["type"] in PERSONAL_TYPES and v.get("traveler_id")), None)
+    return over_cap["traveler_id"] if over_cap else None
+
+
+def saving_candidates(scenario: dict, world: dict, proposal: dict, focus: str | None) -> list[tuple]:
+    """Every single change that might save money: (action, detail, changed proposal)."""
+    return [
+        *transport_changes(scenario, world, proposal),
+        *hotel_changes(scenario, world, proposal),
+        *room_sharing_changes(scenario, world, proposal),
+        *activity_changes(scenario, world, proposal, focus),
+    ]
+
+
+def apply_saving(scenario: dict, world: dict, proposal: dict, violations: list[dict], option: dict) -> dict | None:
+    """The proposal with one of the savings options applied (matched by its detail).
+    The Travel Agent uses it when a proposer could not fit the budget in 3 rounds."""
+    for _, detail, changed in saving_candidates(scenario, world, proposal, focus_traveler(violations)):
+        if detail == option["detail"]:
+            return changed
+    return None
+
+
 def savings_options(scenario: dict, world: dict, proposal: dict, violations: list[dict],
                     relaxes: set[str] | None = None, rejected: list | None = None) -> list[dict]:
     """Concrete, calculated ways to fix the budget violations, biggest relevant saving first.
@@ -444,17 +469,11 @@ def savings_options(scenario: dict, world: dict, proposal: dict, violations: lis
     problems_before = constraint_problems(scenario, world, proposal, relaxes)
     before = build_cost_sheet(scenario, world, proposal)
     over_cap = next((v for v in violations if v["type"] in PERSONAL_TYPES and v.get("traveler_id")), None)
-    focus = over_cap["traveler_id"] if over_cap else None
+    focus = focus_traveler(violations)
     group = next((v for v in violations if v.get("traveler_id") is None), None)
 
-    candidates = [
-        *transport_changes(scenario, world, proposal),
-        *hotel_changes(scenario, world, proposal),
-        *room_sharing_changes(scenario, world, proposal),
-        *activity_changes(scenario, world, proposal, focus),
-    ]
     options = []
-    for action, detail, changed in candidates:
+    for action, detail, changed in saving_candidates(scenario, world, proposal, focus):
         after = build_cost_sheet(scenario, world, changed)
         saves_total = round(sum(before.by_category.values()) - sum(after.by_category.values()))
         saves_for_focus = round(before.per_traveler[focus] - after.per_traveler[focus]) if focus else 0

@@ -28,6 +28,8 @@ Wishes (soft: try, and say what you gave up):
 - More time at the destination is better: an early outbound and a late return give the Itinerary Agent more hours.
 - When wishes conflict with each other or with money, choose, and explain the trade-off.
 
+Write `rationale` and every `tradeoffs` field in Hebrew: Noa, the trip organizer, reads them. Ids and JSON keys stay as they are.
+
 Answer with JSON only, in exactly this shape:
 {
   "destination": "<destination id>",
