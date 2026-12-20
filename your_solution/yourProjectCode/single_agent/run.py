@@ -5,13 +5,12 @@ Run from yourProjectCode:  python -m single_agent.run s2 s3
 
 import json
 import logging
-import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
 from common.data_loader import INSTRUCTIONS_DIR, REPO_ROOT, load_scenario, load_world, read_json
-from common.llm_client import DEFAULT_MODEL, ask_llm
+from common.llm_client import ask_llm, current_model
 
 PROMPT_PATH = Path(__file__).parent / "prompt.md"
 OUTPUT_FORMAT_DIR = INSTRUCTIONS_DIR / "output-format"
@@ -40,8 +39,8 @@ def build_user_prompt(scenario: dict, world: dict) -> str:
 
 
 def make_run_dir() -> Path:
-    """Each run gets its own folder, e.g. runs/gemini-2.5-flash/20261219-2015."""
-    model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+    """Each run gets its own folder, named after the model (Gemini or Bedrock)."""
+    model = current_model()
     run_dir = RUNS_DIR / model / datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir.mkdir(parents=True, exist_ok=True)
     return run_dir

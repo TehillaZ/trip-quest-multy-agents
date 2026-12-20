@@ -1,3 +1,5 @@
 google-genai
+boto3>=1.39.0
+botocore[crt]
 python-dotenv
 pytest
