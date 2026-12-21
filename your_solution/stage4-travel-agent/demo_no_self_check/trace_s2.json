@@ -3,112 +3,112 @@
     "step": 1,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "פותח משימה: תרחיש 2: סוף שבוע עמוס. תקציב 17,500 ₪, 2027-03-11 עד 2027-03-15",
+    "summary": "Opens scenario s2: budget 17,500 ILS, 2027-03-11 to 2027-03-15",
     "round": 1
   },
   {
     "step": 2,
     "agent": "constraints",
     "action": "veto",
-    "summary": "פוסל את אתונה: הדרכון של יעל בתוקף עד 2027-05-20, וזה לא מספיק לכללי הכניסה לאתונה",
+    "summary": "Rules out Athens: Yael's passport is valid until 2027-05-20, not enough for the entry rules of Athens",
     "round": 1
   },
   {
     "step": 3,
     "agent": "constraints",
     "action": "approve",
-    "summary": "יעדים חוקיים לכל הקבוצה: אילת, לונדון",
+    "summary": "Legal for the whole group: Eilat, London",
     "round": 1
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "propose",
-    "summary": "אילת: הטיול הזול ביותר 6,240 ₪, מותר עד 11,870 ₪ לטיסות ומלון",
+    "summary": "Eilat: the cheapest trip is 6,240 ILS, up to 11,870 ILS allowed for transport and hotel",
     "round": 1
   },
   {
     "step": 5,
     "agent": "budget",
     "action": "veto",
-    "summary": "לונדון לא נכנס לתקציב: הטיול הזול ביותר ללונדון עולה 21,305 ₪, מעל התקציב של 17,500 ₪; החלק הזול ביותר של רן בלונדון (4,165 ₪) לא משאיר 500 ₪ לפעילויות מתוך התקרה האישית (3,200 ₪)",
+    "summary": "London doesn't fit the budget: the cheapest trip to London costs 21,305 ILS, over the budget of 17,500 ILS; Ran's cheapest share in London (4,165 ILS) doesn't leave 500 ILS for activities within the personal cap (3,200 ILS)",
     "round": 1
   },
   {
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "יעד אחד אפשרי: אילת",
+    "summary": "One possible destination: Eilat",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "מבקש מסוכן הלוגיסטיקה שלד לאילת, עד 11,870 ₪ לטיסות ומלון",
+    "summary": "Asks the Logistics Agent for a skeleton for Eilat, up to 11,870 ILS for transport and hotel",
     "round": 1
   },
   {
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
+    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-2",
     "round": 1
   },
   {
     "step": 9,
     "agent": "constraints",
     "action": "approve",
-    "summary": "מאשר",
+    "summary": "Approved",
     "round": 1
   },
   {
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 5,100 ₪",
+    "summary": "Approved, 7,100 ILS left",
     "round": 1
   },
   {
     "step": 11,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "השלד אושר. מבקש מסוכן המסלול את הימים",
+    "summary": "Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "ימים: 10 פעילויות ב-5 ימים",
+    "summary": "Days: 9 activities in 5 days",
     "round": 1
   },
   {
     "step": 13,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-01 (2027-03-13); dana: A-ETH-01 (2027-03-13); itai: A-ETH-01 (2027-03-13); ran: A-ETH-01 (2027-03-13); yael: A-ETH-01 (2027-03-13); noa: A-ETH-07 (2027-03-13); dana: A-ETH-07 (2027-03-13); itai: A-ETH-07 (2027-03-13); ran: A-ETH-07 (2027-03-13); yael: A-ETH-07 (2027-03-13); noa: A-ETH-08 (2027-03-14); dana: A-ETH-08 (2027-03-14); itai: A-ETH-08 (2027-03-14); ran: A-ETH-08 (2027-03-14); yael: A-ETH-08 (2027-03-14); noa: A-ETH-01 (2027-03-15); dana: A-ETH-01 (2027-03-15); itai: A-ETH-01 (2027-03-15); ran: A-ETH-01 (2027-03-15); yael: A-ETH-01 (2027-03-15))",
+    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-13 (noa, dana, itai, ran, yael); A-ETH-07 on 2027-03-14 (noa, dana, itai, ran, yael); A-ETH-01 on 2027-03-15 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
     "step": 14,
     "agent": "constraints",
     "action": "approve",
-    "summary": "מאשר",
+    "summary": "Approved",
     "round": 1
   },
   {
     "step": 15,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 1,625 ₪",
+    "summary": "Approved, 3,625 ILS left",
     "round": 1
   },
   {
     "step": 16,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "התוכנית לאילת מוכנה: 15,875 ₪ מתוך 17,500 ₪",
+    "summary": "The plan for Eilat is ready: 13,875 ILS of 17,500 ILS",
     "round": 1
   }
 ]

@@ -91,46 +91,6 @@
           ]
         },
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-22",
-      "items": [
-        {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-05",
-          "start": "12:30",
-          "end": "14:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "ran",
-            "yael"
-          ]
-        },
-        {
           "activity_id": "A-ETH-07",
           "start": "20:30",
           "end": "23:30",
@@ -145,12 +105,12 @@
       ]
     },
     {
-      "date": "2027-03-23",
+      "date": "2027-03-22",
       "items": [
         {
-          "activity_id": "A-ETH-02",
-          "start": "08:00",
-          "end": "13:00",
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -161,8 +121,8 @@
         },
         {
           "activity_id": "A-ETH-06",
-          "start": "13:30",
-          "end": "15:00",
+          "start": "12:00",
+          "end": "13:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -175,6 +135,31 @@
           "activity_id": "A-ETH-10",
           "start": "21:00",
           "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "11:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "14:00",
+          "end": "15:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -189,35 +174,13 @@
       "date": "2027-03-24",
       "items": [
         {
-          "activity_id": "A-ETH-03",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
           "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
+          "start": "13:30",
+          "end": "15:00",
           "traveler_ids": [
             "noa",
             "dana",
             "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-09",
-          "start": "17:00",
-          "end": "18:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
             "ran",
             "yael"
           ]
@@ -231,24 +194,18 @@
           "activity_id": "A-ETH-06",
           "start": "12:30",
           "end": "14:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
+          "traveler_ids": []
         }
       ]
     }
   ],
   "documents": [],
   "budget": {
-    "total": 20905,
+    "total": 17385,
     "by_category": {
       "transport": 2800,
       "lodging": 9600,
-      "activities": 8505,
+      "activities": 4985,
       "documents": 0,
       "local_transport": 0
     }
@@ -256,15 +213,15 @@
   "tradeoffs": [
     {
       "traveler_id": "itai",
-      "issue": "מלון קרוב לחיי לילה",
-      "decision": "לינה במלון H-ETH-1 השקט",
-      "reason": "דנה מוגבלת במדרגות ולא יכולה לשהות במלון H-ETH-2 או H-ETH-3, ולכן כל הקבוצה לנה במלון המותאם לנגישות של דנה."
+      "issue": "קרוב לחיי לילה",
+      "decision": "הלינה נקבעה במלון H-ETH-1 הרחוק מהטיילת",
+      "reason": "חובה להתאים את המלון למגבלת המדרגות של דנה ולוודא עמידה בתקציב, ולכן כל הקבוצה שוכנה במלון השקט."
     },
     {
-      "traveler_id": "dana",
-      "issue": "לא יכלה להשתתף במצפה התת-ימי עקב מדרגות ספירלה",
-      "decision": "דנה קיבלה זמן חופשי בזמן ששאר הקבוצה ביקרה במצפה התת-ימי",
-      "reason": "מגבלת המדרגות של דנה (עד 10 מדרגות) אינה מאפשרת כניסה למצפה התת-ימי"
+      "traveler_id": "itai",
+      "issue": "השתתפות בפעילות שייט נוספת",
+      "decision": "המרת כפילויות בפעילויות חלופיות או זמן חופשי",
+      "reason": "מניעת השתתפות כפולה באותה פעילות ועמידה בכללי הטיול"
     }
   ]
 }

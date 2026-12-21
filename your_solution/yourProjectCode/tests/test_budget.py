@@ -142,3 +142,11 @@ def test_matches_official_validator(world, plan):
     ours = calculate_costs(scenario, world, plan)
     assert ours["total"] == round(official_total)
     assert ours["per_traveler"] == {k: round(v) for k, v in official_per_traveler.items()}
+
+
+def test_a_broken_proposal_is_vetoed_not_a_crash(world, s2, eilat_plan):
+    """A model answer cut off mid-JSON: days missing. A price is never guessed, so it is a veto."""
+    eilat_plan["days"] = None
+    result = check_budget(s2, world, eilat_plan)
+    assert result["verdict"] == Verdict.VETO
+    assert result["violations"][0]["type"] == BudgetViolation.CANNOT_PRICE

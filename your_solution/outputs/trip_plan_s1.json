@@ -42,15 +42,15 @@
         {
           "room_type": "double",
           "traveler_ids": [
-            "noa",
-            "yael"
+            "dana",
+            "ran"
           ]
         },
         {
           "room_type": "double",
           "traveler_ids": [
-            "dana",
-            "ran"
+            "noa",
+            "yael"
           ]
         },
         {
@@ -101,34 +101,6 @@
             "ran",
             "yael"
           ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-08",
-      "items": [
-        {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-05",
-          "start": "13:00",
-          "end": "14:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "ran",
-            "yael"
-          ]
         },
         {
           "activity_id": "A-ETH-07",
@@ -145,7 +117,7 @@
       ]
     },
     {
-      "date": "2027-03-09",
+      "date": "2027-03-08",
       "items": [
         {
           "activity_id": "A-ETH-02",
@@ -160,9 +132,48 @@
           ]
         },
         {
+          "activity_id": "A-ETH-08",
+          "start": "14:00",
+          "end": "16:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-05",
+          "start": "17:00",
+          "end": "18:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
           "activity_id": "A-ETH-09",
-          "start": "13:30",
-          "end": "15:00",
+          "start": "13:00",
+          "end": "14:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -188,11 +199,12 @@
       "date": "2027-03-10",
       "items": [
         {
-          "activity_id": "A-ETH-03",
-          "start": "10:00",
-          "end": "12:00",
+          "activity_id": "A-ETH-06",
+          "start": "14:00",
+          "end": "15:30",
           "traveler_ids": [
             "noa",
+            "dana",
             "itai",
             "ran",
             "yael"
@@ -202,16 +214,29 @@
     },
     {
       "date": "2027-03-11",
-      "items": []
+      "items": [
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
     }
   ],
   "documents": [],
   "budget": {
-    "total": 18805,
+    "total": 20205,
     "by_category": {
       "transport": 2800,
       "lodging": 9600,
-      "activities": 6405,
+      "activities": 7805,
       "documents": 0,
       "local_transport": 0
     }
@@ -219,21 +244,21 @@
   "tradeoffs": [
     {
       "traveler_id": "itai",
-      "issue": "המלון השקט רחוק ממרכז חיי הלילה",
-      "decision": "לינה במלון H-ETH-1 השקט והנגיש",
-      "reason": "חובה להתאים את המלון למוגבלות המדרגות של דאנה, מה שמחייב את כל הקבוצה לשהות באותו המלון הנגיש."
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "אי יכולת להשתתף במצפה התת-ימי עקב מדרגות ספירלה",
-      "decision": "דנה נשארה בחוץ בזמן שהקבוצה ביקרה במצפה התת-ימי",
-      "reason": "שמירה על מגבלת הניידות של דנה (עד 10 מדרגות)"
+      "issue": "קרוב לחיי הילה",
+      "decision": "לינה במלון H-ETH-1 השקט",
+      "reason": "התאמה למגבלות הנגישות של דנה ותקציב הקבוצה מחייבים ריכוז במלון נגיש וללא מדרגות."
     },
     {
       "traveler_id": "itai",
-      "issue": "השתתפות במסעדות בשריות",
-      "decision": "איתי לא השתתף במסעדת בשרים וקיבל אלטרנטיבות צמחוניות",
-      "reason": "התאמה להעדפה הצמחונית של איתי"
+      "issue": "לא השתתף במסעדת הבשרים ובמסעדת הדגים בשל היותו צמחוני.",
+      "decision": "שולב במסעדות צמחוניות ובשאר הפעילויות הכלליות.",
+      "reason": "שמירה על התזונה הצמחונית של איתי."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "לא יכלה להשתתף במצפה התת-ימי בשל מדרגות הספירלה.",
+      "decision": "דנה קיבלה זמן חופשי בזמן ששאר הקבוצה ביקרה במצפה התת-ימי.",
+      "reason": "עמידה במגבלת המדרגות של דנה (עד 10 מדרגות)."
     }
   ]
 }

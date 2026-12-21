@@ -34,6 +34,7 @@ RETRY_BASE_SECONDS = 5
 RETRYABLE_STATUS_CODES = {429, 500, 503}  # rate limit / server busy
 
 logger = logging.getLogger(__name__)
+LIBRARY_LOGGERS = ("httpx", "google_genai", "google_genai.models")
 _clients = {}
 
 
@@ -76,6 +77,8 @@ def gemini_client():
         if not os.getenv("GEMINI_API_KEY"):
             raise RuntimeError("GEMINI_API_KEY is missing. Put it in your .env file.")
         _clients[Provider.GEMINI] = genai.Client()  # picks up GEMINI_API_KEY automatically
+        for noisy in LIBRARY_LOGGERS:  # one line per HTTP call drowns the agents' own log
+            logging.getLogger(noisy).setLevel(logging.WARNING)
     return _clients[Provider.GEMINI]
 
 

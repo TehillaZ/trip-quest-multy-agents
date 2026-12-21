@@ -8,9 +8,11 @@ message becomes one line in the trace. Order of work:
   4. Itinerary fills the days; same loop. If after round 3 only the budget still vetoes, the
      Travel Agent applies the Budget Agent's own savings, re-checked by both checkers.
   5. A destination that cannot pass -> the next one. None left -> infeasible: violated
-     constraints in Hebrew, at least 2 complete alternatives (each built and checked by the same
+     constraints, at least 2 complete alternatives (each built and checked by the same
      pipeline under its `relaxes`), and one question for Noa.
 Priority on conflicts: constraints > budget > wishes. Nothing is compromised silently.
+Languages: the trace (and the terminal) is English. What Noa reads in the plan is Hebrew:
+the question for her, the alternatives' summaries and the trade-offs.
 """
 
 import copy
@@ -26,6 +28,7 @@ from agents.budget_agent import (activity_reserve_pp, apply_saving, calculate_co
 from agents.constraints_agent import Verdict, check_plan, check_skeleton, index_by_id, screen_destinations
 from agents.itinerary_agent import is_repeatable, propose_itinerary
 from agents.logistics_agent import propose_skeleton
+from agents.proposal_format import Stage, format_problems
 from common.llm_client import ask_llm
 from common.wishes import WISH_MATCHERS, unmet_wishes
 
@@ -39,17 +42,20 @@ BUDGET_MARGIN = 1.15           # a relaxed budget: the cheapest trip + activitie
 CALL_RETRY_WAIT_SECONDS = 30   # a failed model call (e.g. 503 "high demand") is tried once more after this
 
 logger = logging.getLogger(__name__)
+PLACE_EN = {"ETH": "Eilat", "ATH": "Athens", "LON": "London"}
 
-VIOLATION_HE = {
-    "passport": "דרכון", "abroad_only": "רק בחו\"ל", "destination_not_allowed": "יעד לא מותר",
-    "everyone_travels": "כולם נוסעים", "unknown_id": "מזהה לא קיים", "wrong_city": "עיר אחרת",
-    "transport": "תחבורה", "lodging": "לינה", "steps": "מדרגות", "activity": "פעילות",
-    "dietary": "תזונה", "timing": "זמנים", "overlap": "חפיפה", "documents": "מסמכים",
-    "format": "מבנה", "group_budget": "תקציב קבוצתי", "personal_budget": "תקציב אישי",
-    "no_room_for_activities": "אין כסף לפעילויות",
+VIOLATION_LABEL = {
+    "passport": "passport", "abroad_only": "abroad only", "destination_not_allowed": "destination not allowed",
+    "everyone_travels": "everyone travels", "unknown_id": "unknown id", "wrong_city": "wrong city",
+    "transport": "transport", "lodging": "lodging", "steps": "stairs", "activity": "activity",
+    "dietary": "diet", "timing": "timing", "overlap": "overlap", "documents": "documents",
+    "format": "structure", "cannot_price": "cannot price", "group_budget": "group budget",
+    "personal_budget": "personal budget", "no_room_for_activities": "no money left for activities",
 }
-RELAX_HE = {"budget": "חריגה מהתקציב", "abroad_only": "ויתור על \"רק בחו\"ל\"",
-            "everyone_travels": "לא כולם נוסעים", "passport": "התעלמות מכלל הדרכון"}
+RELAX_LABEL = {"budget": "over budget", "abroad_only": "not abroad", "everyone_travels": "not everyone travels",
+               "passport": "ignoring a passport rule"}
+SAVING_HE = {"cheaper_transport": "תחבורה זולה יותר", "cheaper_hotel": "מלון זול יותר",
+             "share_room": "חדר משותף", "skip_activity": "ויתור על פעילות"}  # trade-offs are for Noa
 
 
 # --- The trace: one line per message ------------------------------------------------
@@ -75,19 +81,32 @@ class Team:
     ask: callable = ask_llm  # the Travel Agent's own LLM call (ranking destinations)
 
 
-# --- Hebrew helpers --------------------------------------------------------------------
+# --- Naming helpers --------------------------------------------------------------------
+
+def place_name(destination: str) -> str:
+    """'ETH' -> 'Eilat' for the English trace (the data pack names places in Hebrew)."""
+    return PLACE_EN.get(destination, destination)
+
 
 def place_he(world: dict, destination: str) -> str:
     return world["rules"]["destinations"][destination]["name"]
+
+
+def person(traveler_id: str) -> str:
+    return traveler_id.capitalize()
 
 
 def name_he(scenario: dict, traveler_id: str) -> str:
     return next((t["name"] for t in scenario["travelers"] if t["id"] == traveler_id), traveler_id)
 
 
-def violations_he(violations: list[dict]) -> str:
-    """'מדרגות: H-ETH-3 has 24 steps...; תקציב אישי: ...' (the details stay in the checkers' words)."""
-    return "; ".join(f"{VIOLATION_HE.get(v['type'], v['type'])}: {v['detail']}" for v in violations)
+def violations_text(violations: list[dict]) -> str:
+    """'stairs: H-ETH-3 has 24 steps...; personal budget: ...' (the details are the checkers' own words)."""
+    return "; ".join(f"{VIOLATION_LABEL.get(v['type'], v['type'])}: {v['detail']}" for v in violations)
+
+
+def ils(amount: float) -> str:
+    return f"{round(amount):,} ILS"
 
 
 def shekels(amount: float) -> str:
@@ -96,65 +115,66 @@ def shekels(amount: float) -> str:
 
 # --- Step 1: screening and the envelope ------------------------------------------------
 
-def screening_reasons_he(scenario: dict, world: dict, destination: str, violations: list[dict]) -> list[str]:
-    """Why a destination was ruled out, in Hebrew, for the trace and violated_constraints."""
-    place = place_he(world, destination)
+def screening_reasons(scenario: dict, world: dict, destination: str, violations: list[dict]) -> list[str]:
+    """Why a destination was ruled out, for the trace and violated_constraints."""
+    place = place_name(destination)
     travelers = {t["id"]: t for t in scenario["travelers"]}
     reasons = []
     for v in violations:
         if v["type"] == "passport":
             t = travelers[v["traveler_id"]]
-            reasons.append(f"הדרכון של {t['name']} בתוקף עד {t['passport_expires']}, וזה לא מספיק לכללי הכניסה ל{place}")
+            reasons.append(f"{person(t['id'])}'s passport is valid until {t['passport_expires']}, "
+                           f"not enough for the entry rules of {place}")
         elif v["type"] == "abroad_only":
-            reasons.append(f"{place} לא בחו\"ל, וההנהלה אישרה רק טיול בחו\"ל")
+            reasons.append(f"{place} is not abroad, and management approved only a trip abroad")
         elif v["type"] == "destination_not_allowed":
-            reasons.append(f"{place} לא ברשימת היעדים המותרים בתרחיש")
+            reasons.append(f"{place} is not on the scenario's list of allowed destinations")
         else:
             reasons.append(f"{place}: {v['detail']}")
     return reasons
 
 
-def budget_reasons_he(scenario: dict, world: dict, entry: dict) -> list[str]:
-    place = place_he(world, entry["destination"])
+def budget_reasons(scenario: dict, world: dict, entry: dict) -> list[str]:
+    place = place_name(entry["destination"])
     if not entry["possible"]:
-        return [f"אי אפשר להגיע ל{place} ולחזור בתאריכים האלה, או שאין מלון שמתאים לכולם"]
+        return [f"no way to get to {place} and back on these dates, or no hotel that suits everyone"]
     reasons = []
     if entry["floor_total"] > scenario["group_budget_ils"]:
-        reasons.append(f"הטיול הזול ביותר ל{place} עולה {shekels(entry['floor_total'])}, "
-                       f"מעל התקציב של {shekels(scenario['group_budget_ils'])}")
+        reasons.append(f"the cheapest trip to {place} costs {ils(entry['floor_total'])}, "
+                       f"over the budget of {ils(scenario['group_budget_ils'])}")
     reserve = activity_reserve_pp(scenario)
     for t in scenario["travelers"]:
         cap = t["personal_budget_ils"]
         if cap is not None and entry["personal_floor"][t["id"]] + reserve > cap:
-            reasons.append(f"החלק הזול ביותר של {t['name']} ב{place} ({shekels(entry['personal_floor'][t['id']])}) "
-                           f"לא משאיר {shekels(reserve)} לפעילויות מתוך התקרה האישית ({shekels(cap)})")
+            reasons.append(f"{person(t['id'])}'s cheapest share in {place} ({ils(entry['personal_floor'][t['id']])}) "
+                           f"doesn't leave {ils(reserve)} for activities within the personal cap ({ils(cap)})")
     return reasons
 
 
 def screen_and_envelope(scenario: dict, world: dict, trace: Trace) -> tuple[list[str], dict, list[str]]:
-    """Constraints screening, then the Budget envelope. Returns (candidates, envelope, reasons_he)."""
+    """Constraints screening, then the Budget envelope. Returns (candidates, envelope, reasons)."""
     screening = screen_destinations(scenario, world)
     reasons = []
     for destination, violations in screening["rejected"].items():
-        why = screening_reasons_he(scenario, world, destination, violations)
+        why = screening_reasons(scenario, world, destination, violations)
         reasons += why
-        trace.log("constraints", "veto", f"פוסל את {place_he(world, destination)}: " + "; ".join(why), 1)
+        trace.log("constraints", "veto", f"Rules out {place_name(destination)}: " + "; ".join(why), 1)
     eligible = screening["eligible_destinations"]
     trace.log("constraints", "approve",
-              "יעדים חוקיים לכל הקבוצה: " + (", ".join(place_he(world, d) for d in eligible) or "אין"), 1)
+              "Legal for the whole group: " + (", ".join(place_name(d) for d in eligible) or "none"), 1)
 
     envelope = set_envelope(scenario, world, eligible)
     candidates = []
     for destination, entry in envelope["destinations"].items():
-        place = place_he(world, destination)
+        place = place_name(destination)
         if entry.get("affordable"):
             candidates.append(destination)
-            trace.log("budget", "propose", f"{place}: הטיול הזול ביותר {shekels(entry['floor_total'])}, "
-                      f"מותר עד {shekels(entry['skeleton_max'])} לטיסות ומלון", 1)
+            trace.log("budget", "propose", f"{place}: the cheapest trip is {ils(entry['floor_total'])}, "
+                      f"up to {ils(entry['skeleton_max'])} allowed for transport and hotel", 1)
         else:
-            why = budget_reasons_he(scenario, world, entry)
+            why = budget_reasons(scenario, world, entry)
             reasons += why
-            trace.log("budget", "veto", f"{place} לא נכנס לתקציב: " + "; ".join(why), 1)
+            trace.log("budget", "veto", f"{place} doesn't fit the budget: " + "; ".join(why), 1)
     return candidates, envelope, reasons
 
 
@@ -172,7 +192,7 @@ def ranking_input(scenario: dict, world: dict, candidates: list[str], envelope: 
         entry = envelope["destinations"][destination]
         hotels = [h for h in world["hotels"] if h["city"] == destination]
         rows.append({
-            "id": destination, "name": place_he(world, destination),
+            "id": destination, "name": place_name(destination),
             "abroad": world["rules"]["destinations"][destination]["abroad"],
             "cheapest_trip_ils": entry["floor_total"],
             "money_left_after_cheapest_ils": scenario["group_budget_ils"] - entry["floor_total"],
@@ -194,7 +214,7 @@ def rank_destinations(scenario: dict, world: dict, candidates: list[str], envelo
     """The model ranks; code checks the ranking. Any problem -> cheapest first (and the trace says so)."""
     cheapest_first = sorted(candidates, key=lambda d: envelope["destinations"][d]["floor_total"])
     if len(candidates) == 1:
-        trace.log(AGENT_NAME, "propose", f"יעד אחד אפשרי: {place_he(world, candidates[0])}", 1)
+        trace.log(AGENT_NAME, "propose", f"One possible destination: {place_name(candidates[0])}", 1)
         return candidates
     try:
         answer = team.ask(PROMPT_PATH.read_text(encoding="utf-8"),
@@ -202,13 +222,13 @@ def rank_destinations(scenario: dict, world: dict, candidates: list[str], envelo
         ranking = answer.get("ranking") if isinstance(answer, dict) else None
         if not isinstance(ranking, list) or sorted(ranking) != sorted(candidates):
             raise ValueError(f"ranking {ranking!r} is not an order of {candidates}")
-        trace.log(AGENT_NAME, "propose", "סדר היעדים: " + " ← ".join(place_he(world, d) for d in ranking)
+        trace.log(AGENT_NAME, "propose", "Destination order: " + " -> ".join(place_name(d) for d in ranking)
                   + f". {answer.get('reason', '')}", 1)
         return ranking
     except Exception as error:  # the LLM failed or answered nonsense: code decides, and says so
         logger.warning("Travel Agent: ranking failed (%s), cheapest first", error)
-        trace.log(AGENT_NAME, "propose", "הדירוג של המודל נכשל, ולכן מנסים מהזול ליקר: "
-                  + " ← ".join(place_he(world, d) for d in cheapest_first), 1)
+        trace.log(AGENT_NAME, "propose", "The model's ranking failed, so trying cheapest first: "
+                  + " -> ".join(place_name(d) for d in cheapest_first), 1)
         return cheapest_first
 
 
@@ -224,7 +244,7 @@ class Context:
     relaxes: set
     team: Team
     trace: Trace
-    label: str = ""         # "" for the main plan, "חלופה 2: " for an alternative
+    label: str = ""         # "" for the main plan, "Alternative 2 (...): " for an alternative
 
     @property
     def traveler_ids(self) -> list[str]:
@@ -258,13 +278,22 @@ def feedback_for(verdicts: dict, proposal: dict) -> list[dict]:
     return feedback
 
 
+def stage_of(proposal: dict) -> str:
+    return Stage.PLAN if "days" in proposal else Stage.SKELETON
+
+
 def describe(proposal: dict) -> str:
+    """One line for the trace. A broken answer (e.g. JSON cut off) is said to be broken, never crashes:
+    the Constraints Agent then vetoes its structure and the proposer gets another round."""
+    problems = format_problems(proposal, stage_of(proposal))
+    if problems:
+        return f"broken answer ({len(problems)} structure problems, e.g. {problems[0]})"
     if "days" in proposal:
         items = sum(len(d["items"]) for d in proposal["days"])
-        return f"{items} פעילויות ב-{len(proposal['days'])} ימים"
+        return f"{items} activities in {len(proposal['days'])} days"
     transport = " + ".join(b["transport_id"] for b in proposal["transport"])
     hotels = ", ".join(s["hotel_id"] for s in proposal["lodging"])
-    return f"{transport}, מלון {hotels}"
+    return f"{transport}, hotel {hotels}"
 
 
 def log_verdicts(ctx: Context, verdicts: dict, round_: int) -> bool:
@@ -273,23 +302,23 @@ def log_verdicts(ctx: Context, verdicts: dict, round_: int) -> bool:
     for agent in ("constraints", "budget"):
         verdict = verdicts[agent]
         if verdict["verdict"] == Verdict.APPROVE:
-            note = f", נשארו {shekels(verdict['budget_left'])}" if agent == "budget" else ""
-            ctx.trace.log(agent, "approve", f"{ctx.label}מאשר{note}", round_)
+            note = f", {ils(verdict['budget_left'])} left" if agent == "budget" else ""
+            ctx.trace.log(agent, "approve", f"{ctx.label}Approved{note}", round_)
         else:
             approved = False
-            ctx.trace.log(agent, "veto", f"{ctx.label}פוסל: {violations_he(verdict['violations'])}", round_)
+            ctx.trace.log(agent, "veto", f"{ctx.label}Vetoed: {violations_text(verdict['violations'])}", round_)
     return approved
 
 
-def log_self_check(ctx: Context, agent: str, result: dict, phase_he: str, round_: int, action: str) -> str:
+def log_self_check(ctx: Context, agent: str, result: dict, phase: str, round_: int, action: str) -> str:
     """Every self-check attempt that found problems is one trace line: nothing the proposer fixed
     with the checkers' functions stays hidden. The first line is the proposal, the rest revisions.
     Returns the action for the line of the final answer."""
     for entry in result.get("self_check", [])[:-1]:
         problems = entry["problems"]
-        sample = "; ".join(problems[:3]) + (f" ועוד {len(problems) - 3}" if len(problems) > 3 else "")
-        ctx.trace.log(agent, action, f"{ctx.label}{phase_he}, בדיקה עצמית, ניסיון {entry['attempt']}: "
-                      f"{len(problems)} בעיות, מתקן ושולח שוב. {sample}", round_)
+        sample = "; ".join(problems[:3]) + (f" and {len(problems) - 3} more" if len(problems) > 3 else "")
+        ctx.trace.log(agent, action, f"{ctx.label}{phase}, self-check, attempt {entry['attempt']}: "
+                      f"{len(problems)} problems, fixing and trying again. {sample}", round_)
         action = "revise"
     return action
 
@@ -310,15 +339,15 @@ def repair_budget(ctx: Context, proposal: dict, verdicts: dict, applied: list[di
         if changed is None:
             return None
         applied.append(option)
-        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}מיישם חיסכון של סוכן התקציב: {option['detail']} "
-                      f"(חוסך {shekels(option['saves_total'])})", MAX_ROUNDS)
+        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}Applies the Budget Agent's saving: {option['detail']} "
+                      f"(saves {ils(option['saves_total'])})", MAX_ROUNDS)
         proposal = ctx.with_ids(changed)
         verdicts = ctx.check(proposal)
         log_verdicts(ctx, verdicts, MAX_ROUNDS)
     return (proposal, verdicts) if verdicts["budget"]["verdict"] == Verdict.APPROVE else None
 
 
-def run_phase(ctx: Context, propose, phase_he: str) -> dict:
+def run_phase(ctx: Context, propose, phase: str) -> dict:
     """Propose -> check -> send back, up to MAX_ROUNDS. Returns {ok, proposal, notes, savings, problems}."""
     feedback = []
     for round_ in range(1, MAX_ROUNDS + 1):
@@ -326,35 +355,35 @@ def run_phase(ctx: Context, propose, phase_he: str) -> dict:
         agent = result["agent"]
         action = "propose" if round_ == 1 else "revise"
         if "error" in result:  # the model is busy or down: wait and ask once more before giving up
-            ctx.trace.log(agent, action, f"{ctx.label}{phase_he}: הקריאה למודל נכשלה ({result['error']}), "
-                          f"מנסה שוב בעוד {CALL_RETRY_WAIT_SECONDS} שניות", round_)
+            ctx.trace.log(agent, action, f"{ctx.label}{phase}: the model call failed ({result['error']}), "
+                          f"trying again in {CALL_RETRY_WAIT_SECONDS} seconds", round_)
             time.sleep(CALL_RETRY_WAIT_SECONDS)
             result = propose(feedback)
         if "error" in result:
-            ctx.trace.log(agent, action, f"{ctx.label}{phase_he}: הקריאה למודל נכשלה ({result['error']})", round_)
-            return {"ok": False, "problems": [f"{phase_he}: הקריאה למודל נכשלה"]}
+            ctx.trace.log(agent, action, f"{ctx.label}{phase}: the model call failed ({result['error']})", round_)
+            return {"ok": False, "problems": [f"{phase}: the model call failed"]}
         proposal = ctx.with_ids(result["proposal"])
-        action = log_self_check(ctx, agent, result, phase_he, round_, action)
-        chosen = f" (נבחר ניסיון {result['chosen_attempt']} מתוך {result['attempts']})" if result.get("attempts", 1) > 1 else ""
-        ctx.trace.log(agent, action, f"{ctx.label}{phase_he}: {describe(proposal)}{chosen}", round_)
-        if "days" in proposal:
+        action = log_self_check(ctx, agent, result, phase, round_, action)
+        chosen = f" (chose attempt {result['chosen_attempt']} of {result['attempts']})" if result.get("attempts", 1) > 1 else ""
+        ctx.trace.log(agent, action, f"{ctx.label}{phase}: {describe(proposal)}{chosen}", round_)
+        if "days" in proposal and not format_problems(proposal, Stage.PLAN):
             proposal = tidy_days(ctx, proposal, round_)
         verdicts = ctx.check(proposal)
         if log_verdicts(ctx, verdicts, round_):
             return {"ok": True, "proposal": proposal, "notes": result.get("notes", {}), "savings": [], "round": round_}
         if round_ < MAX_ROUNDS:
             feedback = feedback_for(verdicts, proposal)
-            ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}מחזיר ל-{agent} לתיקון "
-                          f"({len(verdicts['constraints']['violations'])} פסילות כללים, "
-                          f"{len(verdicts['budget']['violations'])} פסילות תקציב)", round_ + 1)
+            ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}Sends it back to {agent} "
+                          f"({len(verdicts['constraints']['violations'])} rule vetoes, "
+                          f"{len(verdicts['budget']['violations'])} budget vetoes)", round_ + 1)
 
     applied = []
     repaired = repair_budget(ctx, proposal, verdicts, applied)
     if repaired:
         return {"ok": True, "proposal": repaired[0], "notes": result.get("notes", {}), "savings": applied,
                 "round": MAX_ROUNDS}
-    problems = [violations_he(verdicts["constraints"]["violations"] + verdicts["budget"]["violations"])]
-    return {"ok": False, "problems": [f"{phase_he}: {p}" for p in problems if p]}
+    problems = [violations_text(verdicts["constraints"]["violations"] + verdicts["budget"]["violations"])]
+    return {"ok": False, "problems": [f"{phase}: {p}" for p in problems if p]}
 
 
 # --- Tidy: repeats the checkers allow but nobody wants -------------------------------------
@@ -370,7 +399,9 @@ def drop_repeats(plan: dict, activities: dict) -> tuple[dict, list[str]]:
                 kept_items.append(item)
                 continue
             stays = [tid for tid in item["traveler_ids"] if (tid, item["activity_id"]) not in seen]
-            removed += [f"{tid}: {item['activity_id']} ({day['date']})" for tid in item["traveler_ids"] if tid not in stays]
+            gone = [tid for tid in item["traveler_ids"] if tid not in stays]
+            if gone:
+                removed.append(f"{item['activity_id']} on {day['date']} ({', '.join(gone)})")
             seen.update((tid, item["activity_id"]) for tid in stays)
             if stays:
                 kept_items.append({**item, "traveler_ids": stays})
@@ -384,8 +415,8 @@ def tidy_days(ctx: Context, proposal: dict, round_: int) -> dict:
     then judge the tidy plan, and no saving is spent on money a repeat was wasting."""
     tidy, removed = drop_repeats(proposal, index_by_id(ctx.world["activities"]))
     if removed:
-        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות "
-                      f"פעמיים. מוריד את הביקור השני ({'; '.join(removed)})", round_)
+        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}Removes repeats before checking (the same person in "
+                      f"the same activity twice keeps the first visit): {'; '.join(removed)}", round_)
     return tidy
 
 
@@ -402,21 +433,21 @@ def missing_wish_tradeoffs(ctx: Context, plan: dict, tradeoffs: list[dict]) -> l
 
 def plan_destination(ctx: Context) -> dict:
     """Skeleton (Logistics) then days (Itinerary), each with up to 3 rounds. {ok, plan | problems}."""
-    world, place = ctx.world, place_he(ctx.world, ctx.destination)
+    world, place = ctx.world, place_name(ctx.destination)
     envelope = set_envelope(ctx.planning, world, [ctx.destination])["destinations"][ctx.destination]
     if not envelope.get("affordable"):
-        return {"ok": False, "problems": budget_reasons_he(ctx.planning, world, envelope)}
-    ctx.trace.log(AGENT_NAME, "propose", f"{ctx.label}מבקש מסוכן הלוגיסטיקה שלד ל{place}, "
-                  f"עד {shekels(envelope['skeleton_max'])} לטיסות ומלון", 1)
+        return {"ok": False, "problems": budget_reasons(ctx.planning, world, envelope)}
+    ctx.trace.log(AGENT_NAME, "propose", f"{ctx.label}Asks the Logistics Agent for a skeleton for {place}, "
+                  f"up to {ils(envelope['skeleton_max'])} for transport and hotel", 1)
 
     skeleton = run_phase(ctx, lambda fb: ctx.team.propose_skeleton(
-        ctx.planning, world, ctx.destination, envelope, fb), "שלד")
+        ctx.planning, world, ctx.destination, envelope, fb), "Skeleton")
     if not skeleton["ok"]:
         return skeleton
-    ctx.trace.log(AGENT_NAME, "propose", f"{ctx.label}השלד אושר. מבקש מסוכן המסלול את הימים", 1)
+    ctx.trace.log(AGENT_NAME, "propose", f"{ctx.label}Skeleton approved. Asks the Itinerary Agent for the days", 1)
 
     days = run_phase(ctx, lambda fb: ctx.team.propose_itinerary(
-        ctx.planning, world, skeleton["proposal"], fb), "ימים")
+        ctx.planning, world, skeleton["proposal"], fb), "Days")
     if not days["ok"]:
         return days
 
@@ -424,7 +455,8 @@ def plan_destination(ctx: Context) -> dict:
     tradeoffs = [t for t in (skeleton["notes"].get("tradeoffs") or []) + (days["notes"].get("tradeoffs") or [])
                  if isinstance(t, dict) and t.get("issue")]
     for option in skeleton["savings"] + days["savings"]:
-        tradeoffs.append({"issue": f"חיסכון: {option['detail']}", "decision": "סוכן הנסיעות יישם את החיסכון",
+        tradeoffs.append({"issue": f"חיסכון: {SAVING_HE.get(option['action'], option['action'])}",
+                          "decision": "סוכן הנסיעות יישם את החיסכון שסוכן התקציב הציע",
                           "reason": f"ההצעה לא נכנסה לתקציב אחרי {MAX_ROUNDS} סבבים; החיסכון חוסך {shekels(option['saves_total'])}"})
     tradeoffs += missing_wish_tradeoffs(ctx, plan, tradeoffs)
     costs = calculate_costs(ctx.scenario, world, plan)
@@ -491,20 +523,20 @@ def build_alternatives(scenario: dict, world: dict, team: Team, trace: Trace) ->
     alternatives = []
     for option in options[:MAX_ALTERNATIVES]:
         number = len(alternatives) + 1
-        label = f"חלופה {number} ({place_he(world, option['destination'])}, "
-        label += ", ".join(RELAX_HE[r] for r in option["relaxes"]) + "): "
-        trace.log(AGENT_NAME, "propose", f"{label}בונה תוכנית מלאה", 1)
+        label = f"Alternative {number} ({place_name(option['destination'])}, "
+        label += ", ".join(RELAX_LABEL[r] for r in option["relaxes"]) + "): "
+        trace.log(AGENT_NAME, "propose", f"{label}Builds a complete plan", 1)
         ctx = Context(scenario, relaxed_scenario(scenario, world, option), world, option["destination"],
                       set(option["relaxes"]), team, trace, label)
         result = plan_destination(ctx)
         if not result["ok"]:
-            trace.log(AGENT_NAME, "revise", f"{label}לא הצליחה: " + "; ".join(result["problems"]), 1)
+            trace.log(AGENT_NAME, "revise", f"{label}Failed: " + "; ".join(result["problems"]), 1)
             continue
         plan = feasible_plan(scenario, result["plan"])
         plan.pop("scenario_id"), plan.pop("status")
         alternatives.append({"relaxes": sorted(option["relaxes"]),
                              "summary": alternative_summary(scenario, world, option, plan), **plan})
-        trace.log(AGENT_NAME, "approve", f"{label}מוכנה: {alternatives[-1]['summary']}", 1)
+        trace.log(AGENT_NAME, "approve", f"{label}Ready: {ils(plan['budget']['total'])}", 1)
     return alternatives
 
 
@@ -519,8 +551,8 @@ def run_scenario(scenario: dict, world: dict, team: Team | None = None) -> tuple
     """Plan one scenario. Returns (trip_plan, trace)."""
     team = team or Team()
     trace = Trace()
-    trace.log(AGENT_NAME, "propose", f"פותח משימה: {scenario['title']}. תקציב {shekels(scenario['group_budget_ils'])}, "
-              f"{scenario['trip']['start_date']} עד {scenario['trip']['end_date']}", 1)
+    trace.log(AGENT_NAME, "propose", f"Opens scenario {scenario['scenario_id']}: budget {ils(scenario['group_budget_ils'])}, "
+              f"{scenario['trip']['start_date']} to {scenario['trip']['end_date']}", 1)
 
     candidates, envelope, reasons = screen_and_envelope(scenario, world, trace)
     if candidates:
@@ -529,18 +561,20 @@ def run_scenario(scenario: dict, world: dict, team: Team | None = None) -> tuple
             result = plan_destination(ctx)
             if result["ok"]:
                 plan = feasible_plan(scenario, result["plan"])
-                trace.log(AGENT_NAME, "approve", f"התוכנית ל{place_he(world, destination)} מוכנה: "
-                          f"{shekels(plan['budget']['total'])} מתוך {shekels(scenario['group_budget_ils'])}",
+                trace.log(AGENT_NAME, "approve", f"The plan for {place_name(destination)} is ready: "
+                          f"{ils(plan['budget']['total'])} of {ils(scenario['group_budget_ils'])}",
                           trace.events[-1]["round"])
                 return plan, trace.events
-            reasons += [f"{place_he(world, destination)}: {p}" for p in result["problems"]]
-            trace.log(AGENT_NAME, "revise", f"{place_he(world, destination)} לא עברה את הבודקים ב-{MAX_ROUNDS} "
-                      "סבבים. עובר ליעד הבא", 1)
+            reasons += [f"{place_name(destination)}: {p}" for p in result["problems"]]
+            trace.log(AGENT_NAME, "revise", f"{place_name(destination)} didn't pass the checkers in {MAX_ROUNDS} "
+                      "rounds. Moving to the next destination", 1)
 
     alternatives = build_alternatives(scenario, world, team, trace)
     plan = {"scenario_id": scenario["scenario_id"], "status": "infeasible",
             "violated_constraints": reasons, "question_for_human": question_for_noa(alternatives),
             "alternatives": alternatives}
-    trace.log(AGENT_NAME, "escalate", f"אין תוכנית שעומדת בכל האילוצים. {len(alternatives)} חלופות מלאות. "
-              + plan["question_for_human"], 1)
+    choices = "; ".join(f"({n}) {place_name(a['destination'])}, {ils(a['budget']['total'])}, "
+                        + ", ".join(RELAX_LABEL[r] for r in a["relaxes"]) for n, a in enumerate(alternatives, 1))
+    trace.log(AGENT_NAME, "escalate", f"No plan meets every constraint. Asking Noa to choose between "
+              f"{len(alternatives)} complete alternatives: {choices}", 1)
     return plan, trace.events

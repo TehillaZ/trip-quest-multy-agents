@@ -19,5 +19,5 @@ Put every candidate in the ranking, best first. The team tries them in this orde
 Answer with JSON only, in exactly this shape:
 {
   "ranking": ["<destination id>", "..."],
-  "reason": "<2-3 sentences in Hebrew, for Noa: why this order>"
+  "reason": "<2-3 sentences in English: why this order>"
 }

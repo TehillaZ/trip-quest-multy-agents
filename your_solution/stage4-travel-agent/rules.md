@@ -18,7 +18,7 @@ When no destination can reach "feasible":
 - its plan could not pass both checkers in 3 rounds, even after the Budget Agent's savings.
 
 It returns:
-- `violated_constraints`: every reason, in Hebrew (for example "הטיול הזול ביותר ללונדון עולה 21,305 ₪, מעל התקציב של 17,000 ₪").
+- `violated_constraints`: every reason (for example "the cheapest trip to London costs 21,305 ILS, over the budget of 17,000 ILS").
 - `alternatives`: 2 or 3 **complete plans**, each with `relaxes`. Each one comes from the Budget Agent's `relaxation_prices` (fewest compromises first, then cheapest), is planned by the same pipeline (Logistics, Itinerary, both checkers, up to 3 rounds), and is checked against the original rules with only its relaxes allowed. Each has a `summary` in Hebrew with its price and what it gives up.
 - `question_for_human`: one question for Noa, listing the alternatives.
 - A last trace line with `action: escalate`.
@@ -53,7 +53,7 @@ It returns:
 - התוכנית לא עברה את שני הבודקים ב-3 סבבים, גם אחרי החיסכונות של סוכן התקציב.
 
 מה הוא מחזיר:
-- `violated_constraints`: כל הסיבות, בעברית.
+- `violated_constraints`: כל הסיבות (באנגלית, כמו ה-trace).
 - `alternatives`: 2 או 3 **תוכניות מלאות**, כל אחת עם `relaxes`. כל חלופה מגיעה מ-`relaxation_prices` של סוכן התקציב (קודם הכי מעט פשרות, אחר כך הכי זול), נבנית באותו תהליך (לוגיסטיקה, מסלול, שני הבודקים, עד 3 סבבים), ונבדקת מול החוקים המקוריים כשרק הפשרה שלה מותרת. לכל חלופה יש `summary` בעברית עם המחיר ועם מה שמוותרים עליו.
 - `question_for_human`: שאלה אחת לנועה, עם החלופות.
 - שורה אחרונה ב-trace עם `action: escalate`.

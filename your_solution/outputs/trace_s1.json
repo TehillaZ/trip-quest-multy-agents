@@ -3,126 +3,126 @@
     "step": 1,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "פותח משימה: תרחיש 1: יוצאים לדרך. תקציב 38,000 ₪, 2027-03-07 עד 2027-03-11",
+    "summary": "Opens scenario s1: budget 38,000 ILS, 2027-03-07 to 2027-03-11",
     "round": 1
   },
   {
     "step": 2,
     "agent": "constraints",
     "action": "veto",
-    "summary": "פוסל את אתונה: הדרכון של יעל בתוקף עד 2027-05-20, וזה לא מספיק לכללי הכניסה לאתונה",
+    "summary": "Rules out Athens: Yael's passport is valid until 2027-05-20, not enough for the entry rules of Athens",
     "round": 1
   },
   {
     "step": 3,
     "agent": "constraints",
     "action": "approve",
-    "summary": "יעדים חוקיים לכל הקבוצה: אילת, לונדון",
+    "summary": "Legal for the whole group: Eilat, London",
     "round": 1
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "propose",
-    "summary": "אילת: הטיול הזול ביותר 6,240 ₪, מותר עד 22,120 ₪ לטיסות ומלון",
+    "summary": "Eilat: the cheapest trip is 6,240 ILS, up to 22,120 ILS allowed for transport and hotel",
     "round": 1
   },
   {
     "step": 5,
     "agent": "budget",
     "action": "propose",
-    "summary": "לונדון: הטיול הזול ביותר 21,305 ₪, מותר עד 27,528 ₪ לטיסות ומלון",
+    "summary": "London: the cheapest trip is 21,305 ILS, up to 27,528 ILS allowed for transport and hotel",
     "round": 1
   },
   {
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "סדר היעדים: אילת ← לונדון. דירגנו את אילת ראשונה מכיוון שהיא עונה על כל המשאלות של כולם, משאירה תקציב רב לשדרוגים ומציעה מלון שקט המתאים לדנה ללא בעיות נגישות. לונדון מוקמה אחריה כיוון שהיא יקרה משמעותית, מותירה פחות תקציב פנוי, דורשת מסמכי כניסה ואין בה מלון שקט שמתאים לכולם מבחינת הנגישות.",
+    "summary": "Destination order: Eilat -> London. Eilat is ranked first because it requires no entry documents, leaves significantly more money after the cheapest trip, and accommodates Dana with a quiet hotel for everyone, whereas London requires additional entry documents and does not guarantee a quiet hotel for everyone.",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "מבקש מסוכן הלוגיסטיקה שלד לאילת, עד 22,120 ₪ לטיסות ומלון",
+    "summary": "Asks the Logistics Agent for a skeleton for Eilat, up to 22,120 ILS for transport and hotel",
     "round": 1
   },
   {
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
+    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-1",
     "round": 1
   },
   {
     "step": 9,
     "agent": "constraints",
     "action": "approve",
-    "summary": "מאשר",
+    "summary": "Approved",
     "round": 1
   },
   {
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 25,600 ₪",
+    "summary": "Approved, 25,600 ILS left",
     "round": 1
   },
   {
     "step": 11,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "השלד אושר. מבקש מסוכן המסלול את הימים",
+    "summary": "Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "ימים, בדיקה עצמית, ניסיון 1: 15 בעיות, מתקן ושולח שוב. noa is in A-ETH-01 more than once (2027-03-07, 2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-07, 2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-01 more than once (2027-03-07, 2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time. ועוד 12",
+    "summary": "Days, self-check, attempt 1: 15 problems, fixing and trying again. noa is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time. and 12 more",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "ימים, בדיקה עצמית, ניסיון 2: 6 בעיות, מתקן ושולח שוב. A-ETH-04 is open 17:00-19:00 on thu, planned 10:00-12:00; noa is in A-ETH-04 more than once (2027-03-07, 2027-03-11). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-04 more than once (2027-03-07, 2027-03-11). Keep one and replace the others with a different activity or free time. ועוד 3",
+    "summary": "Days, self-check, attempt 2: 5 problems, fixing and trying again. A-ETH-05 has no vegetarian option; noa is in A-ETH-03 more than once (2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-03 more than once (2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time. and 2 more",
     "round": 1
   },
   {
     "step": 14,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "ימים: 11 פעילויות ב-5 ימים (נבחר ניסיון 3 מתוך 3)",
+    "summary": "Days: 15 activities in 5 days (chose attempt 1 of 3)",
     "round": 1
   },
   {
     "step": 15,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-08 (2027-03-11); dana: A-ETH-08 (2027-03-11); itai: A-ETH-08 (2027-03-11); ran: A-ETH-08 (2027-03-11); yael: A-ETH-08 (2027-03-11))",
+    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-04 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-11 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
     "step": 16,
     "agent": "constraints",
     "action": "approve",
-    "summary": "מאשר",
+    "summary": "Approved",
     "round": 1
   },
   {
     "step": 17,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 19,195 ₪",
+    "summary": "Approved, 17,795 ILS left",
     "round": 1
   },
   {
     "step": 18,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "התוכנית לאילת מוכנה: 18,805 ₪ מתוך 38,000 ₪",
+    "summary": "The plan for Eilat is ready: 20,205 ILS of 38,000 ILS",
     "round": 1
   }
 ]

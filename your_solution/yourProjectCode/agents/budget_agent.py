@@ -24,6 +24,7 @@ from itertools import combinations, product
 from agents.constraints_agent import (RELAXABLE, Verdict, ViolationType, check_destination, check_plan,
                                        check_skeleton, index_by_id)
 from agents.constraints_filters import allowed_hotels, allowed_transport
+from agents.proposal_format import Stage, format_problems
 from common.time_utils import parse_date
 from common.wishes import unmet_wishes
 
@@ -41,6 +42,7 @@ class BudgetViolation:
     GROUP = "group_budget"
     PERSONAL = "personal_budget"
     NO_ACTIVITY_ROOM = "no_room_for_activities"
+    CANNOT_PRICE = "cannot_price"  # a broken proposal (e.g. the model's JSON was cut off)
 
 
 PERSONAL_TYPES = {BudgetViolation.PERSONAL, BudgetViolation.NO_ACTIVITY_ROOM}
@@ -150,6 +152,13 @@ def check_budget(scenario: dict, world: dict, proposal: dict, relaxes: set[str] 
     unknown = relaxes - RELAXABLE
     if unknown:
         raise ValueError(f"These constraints cannot be relaxed: {sorted(unknown)}")
+
+    broken = format_problems(proposal, Stage.SKELETON if is_skeleton(proposal) else Stage.PLAN)
+    if broken:  # a price is never guessed: a proposal that cannot be read cannot be approved
+        return {"agent": AGENT_NAME, "verdict": Verdict.VETO, "savings_options": [], "savings_rejected": [],
+                "costs": None, "budget_left": None, "skeleton_limits_pp": None,
+                "violations": [{"type": BudgetViolation.CANNOT_PRICE, "traveler_id": None, "over_by": 0,
+                                "detail": f"Cannot price a broken proposal: {broken[0]}"}]}
 
     sheet = build_cost_sheet(scenario, world, proposal)
     costs = sheet.to_dict()

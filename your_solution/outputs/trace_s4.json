@@ -3,343 +3,301 @@
     "step": 1,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "פותח משימה: תרחיש 4: דרישות ההנהלה. תקציב 17,000 ₪, 2027-03-07 עד 2027-03-11",
+    "summary": "Opens scenario s4: budget 17,000 ILS, 2027-03-07 to 2027-03-11",
     "round": 1
   },
   {
     "step": 2,
     "agent": "constraints",
     "action": "veto",
-    "summary": "פוסל את אילת: אילת לא בחו\"ל, וההנהלה אישרה רק טיול בחו\"ל",
+    "summary": "Rules out Eilat: Eilat is not abroad, and management approved only a trip abroad",
     "round": 1
   },
   {
     "step": 3,
     "agent": "constraints",
     "action": "veto",
-    "summary": "פוסל את אתונה: הדרכון של יעל בתוקף עד 2027-05-20, וזה לא מספיק לכללי הכניסה לאתונה",
+    "summary": "Rules out Athens: Yael's passport is valid until 2027-05-20, not enough for the entry rules of Athens",
     "round": 1
   },
   {
     "step": 4,
     "agent": "constraints",
     "action": "approve",
-    "summary": "יעדים חוקיים לכל הקבוצה: לונדון",
+    "summary": "Legal for the whole group: London",
     "round": 1
   },
   {
     "step": 5,
     "agent": "budget",
     "action": "veto",
-    "summary": "לונדון לא נכנס לתקציב: הטיול הזול ביותר ללונדון עולה 21,305 ₪, מעל התקציב של 17,000 ₪; החלק הזול ביותר של רן בלונדון (4,165 ₪) לא משאיר 500 ₪ לפעילויות מתוך התקרה האישית (4,500 ₪)",
+    "summary": "London doesn't fit the budget: the cheapest trip to London costs 21,305 ILS, over the budget of 17,000 ILS; Ran's cheapest share in London (4,165 ILS) doesn't leave 500 ILS for activities within the personal cap (4,500 ILS)",
     "round": 1
   },
   {
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): בונה תוכנית מלאה",
+    "summary": "Alternative 1 (Eilat, not abroad): Builds a complete plan",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מבקש מסוכן הלוגיסטיקה שלד לאילת, עד 11,620 ₪ לטיסות ומלון",
+    "summary": "Alternative 1 (Eilat, not abroad): Asks the Logistics Agent for a skeleton for Eilat, up to 11,620 ILS for transport and hotel",
     "round": 1
   },
   {
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
+    "summary": "Alternative 1 (Eilat, not abroad): Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-1",
     "round": 1
   },
   {
     "step": 9,
     "agent": "constraints",
     "action": "approve",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מאשר",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved",
     "round": 1
   },
   {
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מאשר, נשארו 4,600 ₪",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved, 4,600 ILS left",
     "round": 1
   },
   {
     "step": 11,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): השלד אושר. מבקש מסוכן המסלול את הימים",
+    "summary": "Alternative 1 (Eilat, not abroad): Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): ימים, בדיקה עצמית, ניסיון 1: 16 בעיות, מתקן ושולח שוב. A-ETH-07 needs at least 180 minutes; A-ETH-07 needs at least 180 minutes; Your activities cost 6810 ILS in total; the most is 4600 ILS. Remove or shrink activities worth at least 2210 ILS. ועוד 13",
+    "summary": "Alternative 1 (Eilat, not abroad): Days, self-check, attempt 1: 3 problems, fixing and trying again. Your activities cost 6180 ILS in total; the most is 4600 ILS. Remove or shrink activities worth at least 1580 ILS.; noa is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; noa is in A-ETH-08 more than once (2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time.",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): ימים, בדיקה עצמית, ניסיון 2: 6 בעיות, מתקן ושולח שוב. Your activities cost 5905 ILS in total; the most is 4600 ILS. Remove or shrink activities worth at least 1305 ILS.; noa is in A-ETH-04 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-04 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time. ועוד 3",
+    "summary": "Alternative 1 (Eilat, not abroad): Days, self-check, attempt 2: 1 problems, fixing and trying again. Your activities cost 5975 ILS in total; the most is 4600 ILS. Remove or shrink activities worth at least 1375 ILS.",
     "round": 1
   },
   {
     "step": 14,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): ימים: 10 פעילויות ב-5 ימים (נבחר ניסיון 2 מתוך 3)",
+    "summary": "Alternative 1 (Eilat, not abroad): Days: 8 activities in 5 days (chose attempt 3 of 3)",
     "round": 1
   },
   {
     "step": 15,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-04 (2027-03-10); dana: A-ETH-04 (2027-03-10); itai: A-ETH-04 (2027-03-10); ran: A-ETH-04 (2027-03-10); yael: A-ETH-04 (2027-03-10))",
+    "summary": "Alternative 1 (Eilat, not abroad): Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-08 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
     "step": 16,
     "agent": "constraints",
     "action": "approve",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מאשר",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved",
     "round": 1
   },
   {
     "step": 17,
     "agent": "budget",
-    "action": "veto",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): פוסל: תקציב קבוצתי: Total 17705 ILS is over the group budget of 17000 ILS",
+    "action": "approve",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved, 175 ILS left",
     "round": 1
   },
   {
     "step": 18,
     "agent": "travel_agent",
-    "action": "revise",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מחזיר ל-itinerary לתיקון (0 פסילות כללים, 1 פסילות תקציב)",
-    "round": 2
+    "action": "approve",
+    "summary": "Alternative 1 (Eilat, not abroad): Ready: 16,825 ILS",
+    "round": 1
   },
   {
     "step": 19,
-    "agent": "itinerary",
-    "action": "revise",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): ימים, בדיקה עצמית, ניסיון 1: 11 בעיות, מתקן ושולח שוב. Your activities cost 5450 ILS in total; the most is 4600 ILS. Remove or shrink activities worth at least 850 ILS.; noa is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time. ועוד 8",
-    "round": 2
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Alternative 2 (Athens, not everyone travels): Builds a complete plan",
+    "round": 1
   },
   {
     "step": 20,
-    "agent": "itinerary",
-    "action": "revise",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): ימים: 8 פעילויות ב-5 ימים (נבחר ניסיון 2 מתוך 2)",
-    "round": 2
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Alternative 2 (Athens, not everyone travels): Asks the Logistics Agent for a skeleton for Athens, up to 12,570 ILS for transport and hotel",
+    "round": 1
   },
   {
     "step": 21,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מאשר",
-    "round": 2
+    "agent": "logistics",
+    "action": "propose",
+    "summary": "Alternative 2 (Athens, not everyone travels): Skeleton: T-ATH-F1 + T-ATH-R2, hotel H-ATH-2",
+    "round": 1
   },
   {
     "step": 22,
-    "agent": "budget",
+    "agent": "constraints",
     "action": "approve",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מאשר, נשארו 175 ₪",
-    "round": 2
+    "summary": "Alternative 2 (Athens, not everyone travels): Approved",
+    "round": 1
   },
   {
     "step": 23,
-    "agent": "travel_agent",
+    "agent": "budget",
     "action": "approve",
-    "summary": "חלופה 1 (אילת, ויתור על \"רק בחו\"ל\"): מוכנה: אילת, 16,825 ₪, יעד בארץ במקום בחו\"ל",
+    "summary": "Alternative 2 (Athens, not everyone travels): Approved, 6,620 ILS left",
     "round": 1
   },
   {
     "step": 24,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): בונה תוכנית מלאה",
+    "summary": "Alternative 2 (Athens, not everyone travels): Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
     "step": 25,
-    "agent": "travel_agent",
+    "agent": "itinerary",
     "action": "propose",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): מבקש מסוכן הלוגיסטיקה שלד לאתונה, עד 12,570 ₪ לטיסות ומלון",
+    "summary": "Alternative 2 (Athens, not everyone travels): Days, self-check, attempt 1: 12 problems, fixing and trying again. noa is in A-ATH-02 more than once (2027-03-07, 2027-03-09, 2027-03-10, 2027-03-11). Keep one and replace the others with a different activity or free time.; dana is in A-ATH-02 more than once (2027-03-07, 2027-03-09, 2027-03-10, 2027-03-11). Keep one and replace the others with a different activity or free time.; itai is in A-ATH-02 more than once (2027-03-07, 2027-03-09, 2027-03-10, 2027-03-11). Keep one and replace the others with a different activity or free time. and 9 more",
     "round": 1
   },
   {
     "step": 26,
-    "agent": "logistics",
-    "action": "propose",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): שלד: T-ATH-F1 + T-ATH-R2, מלון H-ATH-2",
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "Alternative 2 (Athens, not everyone travels): Days, self-check, attempt 2: 6 problems, fixing and trying again. A-ATH-03 has 14 steps, max is 10; A-ATH-03 has 14 steps, max is 10; noa is in A-ATH-03 more than once (2027-03-08, 2027-03-11). Keep one and replace the others with a different activity or free time. and 3 more",
     "round": 1
   },
   {
     "step": 27,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): מאשר",
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "Alternative 2 (Athens, not everyone travels): Days: 10 activities in 5 days (chose attempt 3 of 3)",
     "round": 1
   },
   {
     "step": 28,
-    "agent": "budget",
-    "action": "approve",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): מאשר, נשארו 6,620 ₪",
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "Alternative 2 (Athens, not everyone travels): Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ATH-04 on 2027-03-11 (noa, dana, itai, ran)",
     "round": 1
   },
   {
     "step": 29,
-    "agent": "travel_agent",
-    "action": "propose",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): השלד אושר. מבקש מסוכן המסלול את הימים",
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "Alternative 2 (Athens, not everyone travels): Approved",
     "round": 1
   },
   {
     "step": 30,
-    "agent": "itinerary",
-    "action": "propose",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): ימים, בדיקה עצמית, ניסיון 1: 9 בעיות, מתקן ושולח שוב. A-ATH-10 is open 18:00-23:00 on wed, planned 13:00-14:30; noa is in A-ATH-02 more than once (2027-03-07, 2027-03-11). Keep one and replace the others with a different activity or free time.; dana is in A-ATH-02 more than once (2027-03-07, 2027-03-11). Keep one and replace the others with a different activity or free time. ועוד 6",
+    "agent": "budget",
+    "action": "approve",
+    "summary": "Alternative 2 (Athens, not everyone travels): Approved, 2,350 ILS left",
     "round": 1
   },
   {
     "step": 31,
-    "agent": "itinerary",
-    "action": "revise",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): ימים: 11 פעילויות ב-5 ימים (נבחר ניסיון 2 מתוך 2)",
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "Alternative 2 (Athens, not everyone travels): Ready: 14,650 ILS",
     "round": 1
   },
   {
     "step": 32,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): מאשר",
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Alternative 3 (London, over budget): Builds a complete plan",
     "round": 1
   },
   {
     "step": 33,
-    "agent": "budget",
-    "action": "approve",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): מאשר, נשארו 1,580 ₪",
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Alternative 3 (London, over budget): Asks the Logistics Agent for a skeleton for London, up to 22,278 ILS for transport and hotel",
     "round": 1
   },
   {
     "step": 34,
-    "agent": "travel_agent",
-    "action": "approve",
-    "summary": "חלופה 2 (אתונה, לא כולם נוסעים): מוכנה: אתונה, 15,420 ₪, בלי יעל",
+    "agent": "logistics",
+    "action": "propose",
+    "summary": "Alternative 3 (London, over budget): Skeleton, self-check, attempt 1: 2 problems, fixing and trying again. After transport, hotel and documents (26125 ILS) the group has 1375 ILS left, less than 500 ILS per traveler for activities; ran's transport, room and documents cost 5025 ILS, leaving 375 of their 5400 ILS cap; at least 500 ILS must stay for activities",
     "round": 1
   },
   {
     "step": 35,
-    "agent": "travel_agent",
-    "action": "propose",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): בונה תוכנית מלאה",
+    "agent": "logistics",
+    "action": "revise",
+    "summary": "Alternative 3 (London, over budget): Skeleton: T-LON-F2 + T-LON-R2, hotel H-LON-3 (chose attempt 2 of 2)",
     "round": 1
   },
   {
     "step": 36,
-    "agent": "travel_agent",
-    "action": "propose",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מבקש מסוכן הלוגיסטיקה שלד ללונדון, עד 22,278 ₪ לטיסות ומלון",
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "Alternative 3 (London, over budget): Approved",
     "round": 1
   },
   {
     "step": 37,
-    "agent": "logistics",
-    "action": "propose",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): שלד, בדיקה עצמית, ניסיון 1: 2 בעיות, מתקן ושולח שוב. After transport, hotel and documents (26625 ILS) the group has 875 ILS left, less than 500 ILS per traveler for activities; ran's share 6125 ILS is over their personal budget of 5400 ILS",
+    "agent": "budget",
+    "action": "approve",
+    "summary": "Alternative 3 (London, over budget): Approved, 6,195 ILS left",
     "round": 1
   },
   {
     "step": 38,
-    "agent": "logistics",
-    "action": "revise",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): שלד: T-LON-F2 + T-LON-R2, מלון H-LON-3 (נבחר ניסיון 2 מתוך 2)",
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Alternative 3 (London, over budget): Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
     "step": 39,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מאשר",
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "Alternative 3 (London, over budget): Days: 9 activities in 5 days",
     "round": 1
   },
   {
     "step": 40,
-    "agent": "budget",
+    "agent": "constraints",
     "action": "approve",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מאשר, נשארו 6,195 ₪",
+    "summary": "Alternative 3 (London, over budget): Approved",
     "round": 1
   },
   {
     "step": 41,
-    "agent": "travel_agent",
-    "action": "propose",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): השלד אושר. מבקש מסוכן המסלול את הימים",
+    "agent": "budget",
+    "action": "approve",
+    "summary": "Alternative 3 (London, over budget): Approved, 905 ILS left",
     "round": 1
   },
   {
     "step": 42,
-    "agent": "itinerary",
-    "action": "propose",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): ימים, בדיקה עצמית, ניסיון 1: 2 בעיות, מתקן ושולח שוב. ran's activities cost 905 ILS; the most is 755 ILS. Take ran out of activities worth at least 150 ILS.; noa is in A-LON-01 more than once (2027-03-08, 2027-03-11). Keep one and replace the others with a different activity or free time.",
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "Alternative 3 (London, over budget): Ready: 26,595 ILS",
     "round": 1
   },
   {
     "step": 43,
-    "agent": "itinerary",
-    "action": "revise",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): ימים, בדיקה עצמית, ניסיון 2: 2 בעיות, מתקן ושולח שוב. ran's activities cost 905 ILS; the most is 755 ILS. Take ran out of activities worth at least 150 ILS.; noa is in A-LON-04 more than once (2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time.",
-    "round": 1
-  },
-  {
-    "step": 44,
-    "agent": "itinerary",
-    "action": "revise",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): ימים: 9 פעילויות ב-5 ימים (נבחר ניסיון 3 מתוך 3)",
-    "round": 1
-  },
-  {
-    "step": 45,
-    "agent": "travel_agent",
-    "action": "revise",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-LON-01 (2027-03-11))",
-    "round": 1
-  },
-  {
-    "step": 46,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מאשר",
-    "round": 1
-  },
-  {
-    "step": 47,
-    "agent": "budget",
-    "action": "approve",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מאשר, נשארו 2,220 ₪",
-    "round": 1
-  },
-  {
-    "step": 48,
-    "agent": "travel_agent",
-    "action": "approve",
-    "summary": "חלופה 3 (לונדון, חריגה מהתקציב): מוכנה: לונדון, 25,280 ₪, חריגה של 8,280 ₪ מהתקציב, חריגה של 630 ₪ מהתקרה האישית של רן",
-    "round": 1
-  },
-  {
-    "step": 49,
     "agent": "travel_agent",
     "action": "escalate",
-    "summary": "אין תוכנית שעומדת בכל האילוצים. 3 חלופות מלאות. נועה, אי אפשר לעמוד בכל הדרישות יחד. איזו פשרה עדיפה: (1) אילת, 16,825 ₪, יעד בארץ במקום בחו\"ל; (2) אתונה, 15,420 ₪, בלי יעל; (3) לונדון, 25,280 ₪, חריגה של 8,280 ₪ מהתקציב, חריגה של 630 ₪ מהתקרה האישית של רן?",
+    "summary": "No plan meets every constraint. Asking Noa to choose between 3 complete alternatives: (1) Eilat, 16,825 ILS, not abroad; (2) Athens, 14,650 ILS, not everyone travels; (3) London, 26,595 ILS, over budget",
     "round": 1
   }
 ]

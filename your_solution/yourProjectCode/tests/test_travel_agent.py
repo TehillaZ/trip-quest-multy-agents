@@ -132,7 +132,7 @@ def test_veto_goes_back_and_the_fix_is_approved(world, official):
     assert any(f["agent"] == "constraints" and f["type"] == "steps" for f in calls[1])
     assert any(f["type"] == "your_last_proposal" for f in calls[1])
     vetoes = [e for e in trace if e["action"] == "veto" and e["agent"] == "constraints" and e["round"] == 1]
-    assert any("מדרגות" in e["summary"] for e in vetoes)
+    assert any("stairs" in e["summary"] for e in vetoes)
     assert any(e["agent"] == "logistics" and e["action"] == "revise" and e["round"] == 2 for e in trace)
     assert_official_ok(official, scenario, plan, trace)
 
@@ -146,7 +146,7 @@ def test_rounds_never_go_above_three(world):
     plan, trace = run_scenario(load_scenario("s2"), world, Team(always_stairs, empty_days, no_llm))
     assert max(e["round"] for e in trace) == MAX_ROUNDS
     assert plan["status"] == "infeasible"   # Eilat never passed, so it escalates with alternatives
-    assert any("אילת" in c for c in plan["violated_constraints"])
+    assert any("Eilat" in c for c in plan["violated_constraints"])
 
 
 def test_after_round_three_the_budget_agents_savings_are_applied(world, official):
@@ -172,7 +172,7 @@ def test_after_round_three_the_budget_agents_savings_are_applied(world, official
 
     plan, trace = run_scenario(scenario, world, Team(fake_logistics, ran_does_everything, no_llm))
     assert plan["status"] == "feasible"
-    applied = [e for e in trace if e["agent"] == "travel_agent" and "מיישם חיסכון" in e["summary"]]
+    applied = [e for e in trace if e["agent"] == "travel_agent" and "Applies the Budget Agent's saving" in e["summary"]]
     assert applied and all(e["round"] == MAX_ROUNDS for e in applied)
     assert any(t["issue"].startswith("חיסכון: ") for t in plan["tradeoffs"])   # whichever saving the Budget Agent ranked first
     assert_official_ok(official, scenario, plan, trace)
@@ -182,11 +182,11 @@ def test_after_round_three_the_budget_agents_savings_are_applied(world, official
 
 def test_the_models_ranking_is_used(world):
     def london_first(system_prompt, user_prompt):
-        return {"ranking": ["LON", "ETH"], "reason": "תקציב גדול: לונדון נותנת לאיתי חיי לילה"}
+        return {"ranking": ["LON", "ETH"], "reason": "A big budget: London gives Itai nightlife"}
 
     plan, trace = run_scenario(load_scenario("s1"), world, Team(fake_logistics, empty_days, london_first))
     assert plan["destination"] == "LON"
-    assert any("לונדון ← אילת" in e["summary"] for e in trace)
+    assert any("London -> Eilat" in e["summary"] for e in trace)
 
 
 def test_a_bad_ranking_falls_back_to_cheapest_first(world):
@@ -195,7 +195,7 @@ def test_a_bad_ranking_falls_back_to_cheapest_first(world):
 
     plan, trace = run_scenario(load_scenario("s1"), world, Team(fake_logistics, empty_days, invents_athens))
     assert plan["destination"] == "ETH"
-    assert any("הדירוג של המודל נכשל" in e["summary"] for e in trace)
+    assert any("ranking failed" in e["summary"] for e in trace)
 
 
 def test_a_busy_model_is_asked_once_more(world, official, monkeypatch):
@@ -213,7 +213,7 @@ def test_a_busy_model_is_asked_once_more(world, official, monkeypatch):
     scenario = load_scenario("s2")
     plan, trace = run_scenario(scenario, world, Team(busy_once, empty_days, no_llm))
     assert plan["status"] == "feasible" and calls == ["ETH", "ETH"]
-    assert any("מנסה שוב" in e["summary"] for e in trace)
+    assert any("trying again" in e["summary"] for e in trace)
     assert_official_ok(official, scenario, plan, trace)
 
 
@@ -232,7 +232,7 @@ def test_a_destination_that_fails_moves_to_the_next(world, official, monkeypatch
     scenario = load_scenario("s1")
     plan, trace = run_scenario(scenario, world, Team(london_is_down, empty_days, london_first))
     assert plan["destination"] == "ETH"
-    assert any("עובר ליעד הבא" in e["summary"] for e in trace)
+    assert any("next destination" in e["summary"] for e in trace)
     assert_official_ok(official, scenario, plan, trace)
 
 
@@ -245,11 +245,11 @@ def test_the_proposers_self_check_is_visible_in_the_trace(world):
             {"attempt": 2, "problems": []}]}
 
     _, trace = run_scenario(load_scenario("s2"), world, Team(fixed_two_problems, empty_days, no_llm))
-    line = next(e for e in trace if "בדיקה עצמית" in e["summary"])
+    line = next(e for e in trace if "self-check" in e["summary"])
     assert line["agent"] == "logistics" and line["action"] == "propose"   # attempt 1 is the proposal
     final = trace[trace.index(line) + 1]
-    assert final["action"] == "revise" and "נבחר ניסיון 2 מתוך 2" in final["summary"]
-    assert "ניסיון 1: 2 בעיות" in line["summary"] and "24 steps" in line["summary"]
+    assert final["action"] == "revise" and "chose attempt 2 of 2" in final["summary"]
+    assert "attempt 1: 2 problems" in line["summary"] and "24 steps" in line["summary"]
 
 
 # --- tidy: repeats ---------------------------------------------------------------------------
@@ -266,7 +266,7 @@ def test_drop_repeats_keeps_the_first_visit_only():
     tidy, removed = drop_repeats(plan, activities)
     assert tidy["days"][1]["items"] == [{"activity_id": "A", "traveler_ids": ["itai"]},   # Dana's item is gone
                                         {"activity_id": "FOOD", "traveler_ids": ["itai"]}]  # a second meal stays
-    assert removed == ["dana: A (d2)", "noa: A (d2)"]
+    assert removed == ["A on d2 (dana)", "A on d2 (noa)"]
     assert plan["days"][1]["items"][0]["traveler_ids"] == ["dana"]                         # original untouched
 
 
@@ -284,8 +284,39 @@ def test_repeated_visits_are_removed_and_rechecked(world, official):
     plan, trace = run_scenario(scenario, world, Team(fake_logistics, spa_twice, no_llm))
     visits = [i for d in plan["days"] for i in d["items"] if i["activity_id"] == "A-ETH-08"]
     assert len(visits) == 1 and visits[0]["traveler_ids"] == ["dana"]
-    line = next(e for e in trace if "מנקה חזרות" in e["summary"])
-    assert line["agent"] == "travel_agent" and "dana: A-ETH-08 (2027-03-14)" in line["summary"]
+    line = next(e for e in trace if "Removes repeats" in e["summary"])
+    assert line["agent"] == "travel_agent" and "A-ETH-08 on 2027-03-14 (dana)" in line["summary"]
     checked = trace[trace.index(line) + 1]                  # the checkers see the tidy plan
     assert checked["agent"] == "constraints" and checked["action"] == "approve"
     assert_official_ok(official, scenario, plan, trace)
+
+
+# --- broken answers never crash the Travel Agent ------------------------------------------------
+
+def test_a_cut_off_answer_is_vetoed_and_fixed_not_a_crash(world, official):
+    """Found in a live run: Gemini's JSON was cut off, so the days came back as None.
+    The Constraints Agent vetoes the structure, and round 2 gets a good answer."""
+    calls = []
+
+    def cut_off_then_fine(scenario, world_, skeleton, feedback=None):
+        calls.append(feedback)
+        result = empty_days(scenario, world_, skeleton)
+        if len(calls) == 1:
+            result["proposal"]["days"] = None
+        return result
+
+    scenario = load_scenario("s2")
+    plan, trace = run_scenario(scenario, world, Team(fake_logistics, cut_off_then_fine, no_llm))
+    assert plan["status"] == "feasible" and len(calls) == 2
+    assert any("broken answer" in e["summary"] for e in trace)
+    assert any(e["agent"] == "constraints" and e["action"] == "veto" and e["round"] == 1 for e in trace)
+    assert_official_ok(official, scenario, plan, trace)
+
+
+def test_the_trace_is_english_and_noas_parts_are_hebrew(world):
+    """No mixed languages in the trace (and the terminal). Noa reads the question, summaries and trade-offs in Hebrew."""
+    import re
+    plan, trace = run_scenario(load_scenario("s4"), world, FAKE_TEAM)
+    hebrew = re.compile("[\u0590-\u05FF]")
+    assert not [e["summary"] for e in trace if hebrew.search(e["summary"])]
+    assert hebrew.search(plan["question_for_human"]) and all(hebrew.search(a["summary"]) for a in plan["alternatives"])

@@ -14,6 +14,8 @@ import argparse
 import json
 import logging
 
+from pathlib import Path
+
 from agents import proposer
 from agents.travel_agent import run_scenario
 from common.data_loader import REPO_ROOT, load_scenario, load_world
@@ -38,6 +40,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("scenarios", nargs="*", default=SCENARIOS, help="scenario ids, default: all four")
     parser.add_argument("--no-self-check", action="store_true",
                         help="demo: proposers skip their self-check; output goes to the demo folder")
+    parser.add_argument("--out", type=Path, help="write to this folder instead (e.g. for a try-out run)")
     return parser.parse_args()
 
 
@@ -47,6 +50,8 @@ def main() -> None:
     if args.no_self_check:
         proposer.MAX_RETRIES = 0  # one answer per round, checked only by the checkers
         folder = DEMO_DIR
+    if args.out:
+        folder = args.out
     world = load_world()
     logger.info("Model: %s, self-check: %s, writing to %s", current_model(),
                 "off" if args.no_self_check else "on", folder)

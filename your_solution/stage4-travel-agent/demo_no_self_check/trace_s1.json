@@ -3,112 +3,112 @@
     "step": 1,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "פותח משימה: תרחיש 1: יוצאים לדרך. תקציב 38,000 ₪, 2027-03-07 עד 2027-03-11",
+    "summary": "Opens scenario s1: budget 38,000 ILS, 2027-03-07 to 2027-03-11",
     "round": 1
   },
   {
     "step": 2,
     "agent": "constraints",
     "action": "veto",
-    "summary": "פוסל את אתונה: הדרכון של יעל בתוקף עד 2027-05-20, וזה לא מספיק לכללי הכניסה לאתונה",
+    "summary": "Rules out Athens: Yael's passport is valid until 2027-05-20, not enough for the entry rules of Athens",
     "round": 1
   },
   {
     "step": 3,
     "agent": "constraints",
     "action": "approve",
-    "summary": "יעדים חוקיים לכל הקבוצה: אילת, לונדון",
+    "summary": "Legal for the whole group: Eilat, London",
     "round": 1
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "propose",
-    "summary": "אילת: הטיול הזול ביותר 6,240 ₪, מותר עד 22,120 ₪ לטיסות ומלון",
+    "summary": "Eilat: the cheapest trip is 6,240 ILS, up to 22,120 ILS allowed for transport and hotel",
     "round": 1
   },
   {
     "step": 5,
     "agent": "budget",
     "action": "propose",
-    "summary": "לונדון: הטיול הזול ביותר 21,305 ₪, מותר עד 27,528 ₪ לטיסות ומלון",
+    "summary": "London: the cheapest trip is 21,305 ILS, up to 27,528 ILS allowed for transport and hotel",
     "round": 1
   },
   {
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "סדר היעדים: אילת ← לונדון. נועה, דירגתי את אילת ראשונה כי אין בה בעיות דרכון או כניסה, יש בה שפע תקציב פנוי לשדרוגים והיא עונה על כל משאלות הנוסעים כולל מלון שקט שמתאים לדנה. לונדון במקום השני כיוון שהיא יקרה משמעותית, מותירה פחות תקציב לפעילויות, דורשת אישורי כניסה ואין בה מלון שקט מובטח שנגיש לכולם.",
+    "summary": "Destination order: Eilat -> London. Eilat is ranked first because it is a legal abroad-only destination in this context, has plenty of money left for activities, satisfies all wishes, requires no documents, and provides accessible quiet hotels for Dana. London is ranked second since it leaves much less money after the cheapest trip and lacks a quiet hotel suitable for everyone.",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "מבקש מסוכן הלוגיסטיקה שלד לאילת, עד 22,120 ₪ לטיסות ומלון",
+    "summary": "Asks the Logistics Agent for a skeleton for Eilat, up to 22,120 ILS for transport and hotel",
     "round": 1
   },
   {
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
+    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-1",
     "round": 1
   },
   {
     "step": 9,
     "agent": "constraints",
     "action": "approve",
-    "summary": "מאשר",
+    "summary": "Approved",
     "round": 1
   },
   {
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 25,600 ₪",
+    "summary": "Approved, 25,600 ILS left",
     "round": 1
   },
   {
     "step": 11,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "השלד אושר. מבקש מסוכן המסלול את הימים",
+    "summary": "Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "ימים: 13 פעילויות ב-5 ימים",
+    "summary": "Days: 15 activities in 5 days",
     "round": 1
   },
   {
     "step": 13,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-01 (2027-03-10); noa: A-ETH-04 (2027-03-10); dana: A-ETH-04 (2027-03-10); itai: A-ETH-04 (2027-03-10); ran: A-ETH-04 (2027-03-10); yael: A-ETH-04 (2027-03-10); itai: A-ETH-08 (2027-03-11))",
+    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-09 (noa, dana, itai, ran, yael); A-ETH-07 on 2027-03-09 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-10 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-04 on 2027-03-11 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
     "step": 14,
     "agent": "constraints",
     "action": "approve",
-    "summary": "מאשר",
+    "summary": "Approved",
     "round": 1
   },
   {
     "step": 15,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 19,315 ₪",
+    "summary": "Approved, 19,475 ILS left",
     "round": 1
   },
   {
     "step": 16,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "התוכנית לאילת מוכנה: 18,685 ₪ מתוך 38,000 ₪",
+    "summary": "The plan for Eilat is ready: 18,525 ILS of 38,000 ILS",
     "round": 1
   }
 ]

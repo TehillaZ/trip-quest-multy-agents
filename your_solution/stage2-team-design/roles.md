@@ -24,7 +24,7 @@ Core principle from stage 1: **LLM agents propose, code checks.** Anything that 
 
 ## What changed while building (stages 3–4)
 The design above is the plan from stage 2. Building and testing it changed four things:
-1. **The checkers have no LLM at all.** The design allowed one "to phrase the explanation" (Constraints) and "to rank savings options" (Budget). In the end both are pure code: their violation details are clear enough, and a checker that cannot hallucinate is the whole point. The Travel Agent phrases them in Hebrew for the trace.
+1. **The checkers have no LLM at all.** The design allowed one "to phrase the explanation" (Constraints) and "to rank savings options" (Budget). In the end both are pure code: their violation details are clear enough, and a checker that cannot hallucinate is the whole point. The Travel Agent writes them into the trace as they are.
 2. **The proposers check themselves before they answer.** Logistics and Itinerary run the checkers' own functions on their answer and retry up to 2 times with the exact problems (`agents/proposer.py`). The real verdicts still come from the checkers, through the Travel Agent, and every self-check attempt is a line in the trace.
 3. **The Travel Agent may make two kinds of change itself**, both deterministic and both re-checked: after round 3 it applies the **Budget Agent's own** savings options (it never invents one; a saving that costs someone a wish comes last), and before the checkers see a daily plan it **removes repeated visits** (the same person in the same activity twice; meals may repeat). It still never picks a flight, hotel or activity.
 4. **More than one destination is tried.** If the first-ranked destination cannot pass in 3 rounds, the next one is planned before escalating. Its LLM decision is only the ranking of the legal, affordable destinations. Full flow: [`stage4-travel-agent/flow.md`](../stage4-travel-agent/flow.md).
@@ -57,7 +57,7 @@ The design above is the plan from stage 2. Building and testing it changed four 
 
 ## מה השתנה בזמן הבנייה (שלבים 3–4)
 התכנון שלמעלה הוא התוכנית משלב 2. הבנייה והבדיקות שינו ארבעה דברים:
-1. **לבודקים אין LLM בכלל.** התכנון השאיר מקום למודל "לנסח את ההסבר" (אילוצים) ו"לדרג אפשרויות חיסכון" (תקציב). בסוף שניהם קוד בלבד: הסיבות שלהם ברורות מספיק, וכל הרעיון הוא בודק שלא יכול להמציא. סוכן הנסיעות מנסח אותן בעברית ב-trace.
+1. **לבודקים אין LLM בכלל.** התכנון השאיר מקום למודל "לנסח את ההסבר" (אילוצים) ו"לדרג אפשרויות חיסכון" (תקציב). בסוף שניהם קוד בלבד: הסיבות שלהם ברורות מספיק, וכל הרעיון הוא בודק שלא יכול להמציא. סוכן הנסיעות כותב אותן ל-trace כמו שהן.
 2. **המציעים בודקים את עצמם לפני שהם עונים.** הלוגיסטיקה והמסלול מריצים על התשובה את הפונקציות של הבודקים, ומנסים שוב עד פעמיים עם הבעיות המדויקות (`agents/proposer.py`). ההחלטות שקובעות עדיין מגיעות מהבודקים דרך סוכן הנסיעות, וכל ניסיון של בדיקה עצמית הוא שורה ב-trace.
 3. **סוכן הנסיעות רשאי לעשות בעצמו שני סוגי שינוי**, שניהם בקוד ושניהם נבדקים שוב: אחרי סבב 3 הוא מיישם את אפשרויות החיסכון **של סוכן התקציב** (הוא לא ממציא חיסכון, וחיסכון שעולה למישהו ברצון שלו בא אחרון), ולפני שהבודקים רואים תוכנית יומית הוא **מוריד ביקורים חוזרים** (אותו אדם באותה פעילות פעמיים; ארוחות מותר לחזור). הוא עדיין לא בוחר טיסה, מלון או פעילות.
 4. **מנסים יותר מיעד אחד.** אם היעד הראשון בדירוג לא עובר ב-3 סבבים, מתכננים את הבא לפני שפונים לנועה. ההחלטה שלו עם LLM היא רק הדירוג של היעדים החוקיים שבתקציב. הזרימה המלאה: [`stage4-travel-agent/flow.md`](../stage4-travel-agent/flow.md).
