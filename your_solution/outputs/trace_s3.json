@@ -38,7 +38,7 @@
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "סדר היעדים: אילת ← לונדון. דירוג היעדים מתבסס קודם כל על התאמה לדרישות הפיזיות של דנה (מלון שקט ונגיש) והתקציב המוגבל של רן. אילת (ETH) ממוקמת ראשונה כי היא משאירה סכום כסף גדול בהרבה לפעילויות ואין בה בעיות נגישות או דרכונים, בניגוד ללונדון (LON) היקרה בהרבה.",
+    "summary": "סדר היעדים: אילת ← לונדון. דירוג היעדים נקבע קודם כל לפי עמידה בדרישות הבסיסיות של חברי הקבוצה ותקציב. אילת ממוקמת ראשונה כיוון שהיא זולה משמעותית ומותאמת יותר למגבלות התקציב האישי של רן, ומציעה מלון שקט שמתאים לדנה ללא בעיות נגישות. לונדון מוקמה אחריה עקב עלויות גבוהות בהרבה, פחות כסף פנוי לפעילויות וחוסר במלון שקט מתאים לדנה.",
     "round": 1
   },
   {
@@ -80,14 +80,14 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "ימים, בדיקה עצמית, ניסיון 1: 20 בעיות, מתקן ושולח שוב. noa is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time. ועוד 17",
+    "summary": "ימים, בדיקה עצמית, ניסיון 1: 15 בעיות, מתקן ושולח שוב. noa is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time. ועוד 12",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "ימים, בדיקה עצמית, ניסיון 2: 1 בעיות, מתקן ושולח שוב. Your answer was not valid JSON (Expecting ',' delimiter: line 167 column 82 (char 3269))",
+    "summary": "ימים, בדיקה עצמית, ניסיון 2: 6 בעיות, מתקן ושולח שוב. A-ETH-04 is open 17:00-19:00 on thu, planned 10:00-12:00; noa is in A-ETH-04 more than once (2027-03-21, 2027-03-25). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-04 more than once (2027-03-21, 2027-03-25). Keep one and replace the others with a different activity or free time. ועוד 3",
     "round": 1
   },
   {
@@ -99,23 +99,30 @@
   },
   {
     "step": 15,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-08 (2027-03-25); dana: A-ETH-08 (2027-03-25); itai: A-ETH-08 (2027-03-25); ran: A-ETH-08 (2027-03-25); yael: A-ETH-08 (2027-03-25))",
+    "round": 1
+  },
+  {
+    "step": 16,
     "agent": "constraints",
     "action": "approve",
     "summary": "מאשר",
     "round": 1
   },
   {
-    "step": 16,
+    "step": 17,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 10,070 ₪",
+    "summary": "מאשר, נשארו 9,095 ₪",
     "round": 1
   },
   {
-    "step": 17,
+    "step": 18,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "התוכנית לאילת מוכנה: 19,930 ₪ מתוך 30,000 ₪",
+    "summary": "התוכנית לאילת מוכנה: 20,905 ₪ מתוך 30,000 ₪",
     "round": 1
   }
 ]

@@ -1,0 +1,173 @@
+{
+  "model": "gemini-2.5-flash",
+  "runs_per_scenario": 3,
+  "results": [
+    {
+      "scenario": "s1",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 17925,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 2,
+      "seconds": 39
+    },
+    {
+      "scenario": "s1",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 16575,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 2,
+      "seconds": 37
+    },
+    {
+      "scenario": "s1",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 17275,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 3,
+      "seconds": 38
+    },
+    {
+      "scenario": "s2",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 14225,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 1,
+      "max_round": 2,
+      "tradeoffs": 2,
+      "seconds": 30
+    },
+    {
+      "scenario": "s2",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 16025,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 2,
+      "seconds": 54
+    },
+    {
+      "scenario": "s2",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 16225,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 1,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 3,
+      "seconds": 20
+    },
+    {
+      "scenario": "s3",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 19625,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 2,
+      "seconds": 60
+    },
+    {
+      "scenario": "s3",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 20205,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 3,
+      "seconds": 39
+    },
+    {
+      "scenario": "s3",
+      "status": "feasible",
+      "destination": "ETH",
+      "total": 18525,
+      "alternatives": [],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 0,
+      "max_round": 1,
+      "tradeoffs": 3,
+      "seconds": 51
+    },
+    {
+      "scenario": "s4",
+      "status": "infeasible",
+      "destination": null,
+      "total": null,
+      "alternatives": [
+        "ETH",
+        "ATH",
+        "LON"
+      ],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 1,
+      "max_round": 2,
+      "tradeoffs": 0,
+      "seconds": 112
+    },
+    {
+      "scenario": "s4",
+      "status": "infeasible",
+      "destination": null,
+      "total": null,
+      "alternatives": [
+        "ETH",
+        "ATH"
+      ],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 1,
+      "max_round": 2,
+      "tradeoffs": 0,
+      "seconds": 106
+    },
+    {
+      "scenario": "s4",
+      "status": "infeasible",
+      "destination": null,
+      "total": null,
+      "alternatives": [
+        "ETH",
+        "ATH",
+        "LON"
+      ],
+      "official_fails": 0,
+      "official_warnings": 0,
+      "planning_vetoes": 2,
+      "max_round": 3,
+      "tradeoffs": 0,
+      "seconds": 118
+    }
+  ]
+}

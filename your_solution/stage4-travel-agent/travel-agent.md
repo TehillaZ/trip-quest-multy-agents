@@ -48,9 +48,10 @@ Answer with JSON only, in exactly this shape:
 ## How it handles vetoes
 - **Round 1:** the proposal goes to both checkers. Each answers `approve` or `veto` with its violations; each answer is a trace line.
 - **On a veto:** the Travel Agent sends the proposer all the violations, **constraints first** (priority constraints > budget > wishes), the Budget Agent's savings options, and the proposer's own last answer, so it edits instead of starting over. That is round 2, then round 3.
-- **After round 3:** if the rules pass and only the budget still vetoes, the Travel Agent applies the Budget Agent's own savings options one at a time (for example "Ran and Itai move to the cheaper hostel"), each re-checked by both checkers. Each applied saving is a trace line and a trade-off. A saving never buys a broken rule.
+- **After round 3:** if the rules pass and only the budget still vetoes, the Travel Agent applies the Budget Agent's own savings options one at a time (for example "Ran and Itai move to the cheaper hostel"), each re-checked by both checkers. Each applied saving is a trace line and a trade-off. A saving never buys a broken rule, and a saving that costs someone a wish (Noa to a hotel that is not quiet) is tried only after the ones that cost nobody anything.
 - **Otherwise** the destination fails, and the next one is tried.
 - **Inside a round**, each proposer first checks its own answer with the checkers' functions and retries (up to 2 times, see stage 3). Every such attempt is also a trace line ("בדיקה עצמית, ניסיון 1: 26 בעיות...").
+- **Before the checkers see a daily plan**, the Travel Agent removes repeated visits by code: the same person in the same activity twice keeps only the first (meals may repeat). Removing a person from an activity cannot break a rule and only saves money, so the checkers then judge the tidy plan, and no saving is spent on money a repeat was wasting. It is a trace line ("מנקה חזרות לפני הבדיקה...").
 
 ## How the agents talk
 - **The agents never talk to each other.** The Travel Agent calls each one, takes its answer, and decides what goes to whom. Every message is one line in `trace_<id>.json`: `{step, agent, action, summary, round}` with `action` in `propose / veto / revise / approve / escalate`.
@@ -58,16 +59,33 @@ Answer with JSON only, in exactly this shape:
 - The trace is in Hebrew, for Noa. The checkers' violation details stay in their own words, so they can be traced back to the code.
 
 ## Results (final run, `gemini-2.5-flash`)
-The official validator (`instructions_and_data/selfValidationTool/validate.py`): **"הכול עבר. אפשר להגיש."** for all 4 scenarios.
+The official validator (`instructions_and_data/selfValidationTool/validate.py`): **"הכול עבר. אפשר להגיש."** for all 4 scenarios. Files: [`outputs/`](../outputs/).
 
 | Scenario | Status | What happened |
 |---|---|---|
 | s1, generous budget | feasible: Eilat, 18,805 of 38,000 | Athens screened out (Yael's passport). Eilat and London both legal and affordable; the model ranked Eilat first: a quiet hotel Dana can reach, no entry documents, money left. |
-| s2, busy weekend | feasible: Eilat, 12,195 of 17,500 | Athens screened out, London over budget (and leaves Ran under 500 for activities). One candidate. Nothing on Shabbat except the open nightlife. |
-| s3, the fine print | feasible: Eilat, 19,930 of 30,000 | The "tempting" Athens screened out by Yael's passport, before anything was booked. |
-| s4, abroad only, 17,000 | **infeasible**, 3 alternatives | Eilat is not abroad, Athens rejects Yael's passport, London costs at least 21,305. Alternatives: Eilat (16,105), Athens without Yael (14,710), London over budget (25,570). |
+| s2, busy weekend | feasible: Eilat, 14,155 of 17,500 | Athens screened out, London over budget. A **real veto between agents**: the days went 255 ILS over the group budget and put Ran 250 over his cap; the Budget Agent vetoed, the Travel Agent sent both violations back, and round 2 was approved. |
+| s3, the fine print | feasible: Eilat, 20,905 of 30,000 | The "tempting" Athens screened out by Yael's passport, before anything was booked. |
+| s4, abroad only, 17,000 | **infeasible**, 3 alternatives | Eilat is not abroad, Athens rejects Yael's passport, London costs at least 21,305. Alternatives: Eilat (16,825), Athens without Yael (15,420), London over budget (25,280). |
 
-**Honest note:** in this run every proposal passed both checkers in round 1. The proposers' self-check caught everything first (26 problems in s1's first itinerary attempt, for example), and those attempts are in the trace. The revision rounds between agents, and the savings applied after round 3, are covered by tests with fake agents (`yourProjectCode/tests/test_travel_agent.py`, 13 tests, each finished plan and trace checked by the official validator).
+### Is it stable? (3 runs per scenario)
+The LLM answers differently each time, so one good run could be luck. [`orchestrator/stability.py`](../yourProjectCode/orchestrator/stability.py) ran each scenario 3 more times and checked every run with the official validator ([`stability/`](stability/)):
+
+| Scenario | Passed the official validator | Status | Destination / alternatives | Total (ILS) | Planning vetoes | Max round | Seconds |
+|---|---|---|---|---|---|---|---|
+| s1 | 3/3 | feasible | ETH | 16,575–17,925 | 0, 0, 0 | 1 | 38 |
+| s2 | 3/3 | feasible | ETH | 14,225–16,225 | 1, 0, 0 | 2 | 35 |
+| s3 | 3/3 | feasible | ETH | 18,525–20,205 | 0, 0, 0 | 1 | 50 |
+| s4 | 3/3 | infeasible | ETH/ATH, ETH/ATH/LON | - | 1, 1, 2 | 3 | 112 |
+
+**12 of 12 runs passed**, always the same status and destination. One s4 run lost its London alternative when Gemini answered "503 high demand" four times in a row (it still had 2 alternatives). Since then the Travel Agent waits 30 seconds and asks once more before it gives up on a call.
+
+### Demo: the veto loop without the self-check
+With the self-check on, most mistakes are fixed inside the proposer, so the trace shows few vetoes between agents. To show the loop itself, `python -m orchestrator.run --no-self-check` runs the same team with each proposer sending its first answer. The checkers then catch real mistakes, and the proposers fix them in rounds 2–3. Files: [`demo_no_self_check/`](demo_no_self_check/), all 4 pass the official validator. From that run (s4, alternatives):
+- **Constraints vetoes:** an Athens bar planned at noon (open 18:00–23:00), then an activity with 14 stairs for Dana (max 10), then approved in round 3; a broken date (`2027-03-010`).
+- **Budget vetoes:** the Eilat alternative over the group budget in rounds 1, 2 and 3 (17,825 → 17,025 → approved after the repeat cleanup); the London skeleton leaving too little for activities, sent back to Logistics and fixed in round 2.
+
+The savings applied after round 3 are also covered by tests with fake agents ([`tests/test_travel_agent.py`](../yourProjectCode/tests/test_travel_agent.py), 16 tests, each finished plan and trace checked by the official validator).
 
 ---
 
@@ -95,9 +113,10 @@ The official validator (`instructions_and_data/selfValidationTool/validate.py`):
 ## איך הוא מנהל פסילות
 - **סבב 1:** ההצעה עוברת לשני הבודקים. כל אחד עונה "מאשר" או "פוסל" עם הסיבות, וכל תשובה היא שורה ב-trace.
 - **אחרי פסילה:** סוכן הנסיעות שולח למציע את כל הסיבות, **קודם האילוצים** (אילוצים > תקציב > רצונות), את אפשרויות החיסכון של סוכן התקציב, ואת ההצעה הקודמת שלו, כדי שיתקן ולא יתחיל מהתחלה. זה סבב 2, ואחריו סבב 3.
-- **אחרי סבב 3:** אם הכללים עוברים ורק התקציב עדיין פוסל, סוכן הנסיעות מיישם את החיסכונות של סוכן התקציב אחד אחד (למשל "רן ואיתי עוברים לאכסניה הזולה"), וכל אחד נבדק שוב על ידי שני הבודקים. כל חיסכון שיושם הוא שורה ב-trace ופשרה בתוכנית. חיסכון אף פעם לא קונה כלל שבור.
+- **אחרי סבב 3:** אם הכללים עוברים ורק התקציב עדיין פוסל, סוכן הנסיעות מיישם את החיסכונות של סוכן התקציב אחד אחד (למשל "רן ואיתי עוברים לאכסניה הזולה"), וכל אחד נבדק שוב על ידי שני הבודקים. כל חיסכון שיושם הוא שורה ב-trace ופשרה בתוכנית. חיסכון אף פעם לא קונה כלל שבור, וחיסכון שעולה למישהו ברצון שלו (נועה במלון לא שקט) נוסה רק אחרי החיסכונות שלא עולים לאף אחד כלום.
 - **אחרת** היעד נכשל, ומנסים את הבא.
 - **בתוך כל סבב**, כל מציע בודק קודם את התשובה שלו עם הפונקציות של הבודקים ומנסה שוב (עד פעמיים, ראו שלב 3). גם כל ניסיון כזה הוא שורה ב-trace.
+- **לפני שהבודקים רואים תוכנית יומית**, סוכן הנסיעות מוריד בקוד ביקורים חוזרים: אם אותו אדם באותה פעילות פעמיים, נשאר רק הביקור הראשון (ארוחות מותר לחזור). הורדת אדם מפעילות לא יכולה לשבור חוק והיא רק חוסכת כסף, לכן הבודקים בודקים את התוכנית הנקייה, ולא מבזבזים חיסכון על כסף שהלך על חזרה. גם זו שורה ב-trace.
 
 ## איך הסוכנים מדברים
 - **הסוכנים לא מדברים זה עם זה.** סוכן הנסיעות קורא לכל אחד, לוקח את התשובה ומחליט מה עובר למי. כל הודעה היא שורה ב-`trace_<id>.json`.
@@ -105,13 +124,23 @@ The official validator (`instructions_and_data/selfValidationTool/validate.py`):
 - ה-trace בעברית, בשביל נועה. פרטי הפסילה של הבודקים נשארים במילים שלהם, כדי שאפשר יהיה למצוא אותם בקוד.
 
 ## תוצאות (הריצה הסופית, `gemini-2.5-flash`)
-הבודק הרשמי: **"הכול עבר. אפשר להגיש."** בכל 4 התרחישים.
+הבודק הרשמי: **"הכול עבר. אפשר להגיש."** בכל 4 התרחישים. הקבצים: [`outputs/`](../outputs/).
 
 | תרחיש | סטטוס | מה קרה |
 |---|---|---|
 | s1, תקציב נדיב | אפשרי: אילת, 18,805 מתוך 38,000 ₪ | אתונה נפסלה (הדרכון של יעל). אילת ולונדון חוקיות ובתקציב, והמודל דירג את אילת ראשונה: מלון שקט שדנה יכולה להגיע אליו, בלי מסמכי כניסה, ונשאר כסף. |
-| s2, סוף שבוע עמוס | אפשרי: אילת, 12,195 מתוך 17,500 ₪ | אתונה נפסלה, לונדון מעל התקציב. נשאר יעד אחד. בשבת רק חיי הלילה שפתוחים. |
-| s3, האותיות הקטנות | אפשרי: אילת, 19,930 מתוך 30,000 ₪ | אתונה ה"מפתה" נפסלה בגלל הדרכון של יעל, לפני שמשהו הוזמן. |
-| s4, רק בחו"ל, 17,000 ₪ | **אין פתרון**, 3 חלופות | אילת לא בחו"ל, אתונה פוסלת את הדרכון של יעל, ולונדון עולה לפחות 21,305 ₪. חלופות: אילת (16,105 ₪), אתונה בלי יעל (14,710 ₪), לונדון בחריגה (25,570 ₪). |
+| s2, סוף שבוע עמוס | אפשרי: אילת, 14,155 מתוך 17,500 ₪ | אתונה נפסלה, לונדון מעל התקציב. **פסילה אמיתית בין סוכנים:** הימים חרגו ב-255 ₪ מתקציב הקבוצה, ורן חרג ב-250 ₪ מהתקרה שלו. סוכן התקציב פסל, סוכן הנסיעות החזיר את שתי הסיבות, וסבב 2 אושר. |
+| s3, האותיות הקטנות | אפשרי: אילת, 20,905 מתוך 30,000 ₪ | אתונה ה"מפתה" נפסלה בגלל הדרכון של יעל, לפני שמשהו הוזמן. |
+| s4, רק בחו"ל, 17,000 ₪ | **אין פתרון**, 3 חלופות | אילת לא בחו"ל, אתונה פוסלת את הדרכון של יעל, ולונדון עולה לפחות 21,305 ₪. חלופות: אילת (16,825 ₪), אתונה בלי יעל (15,420 ₪), לונדון בחריגה (25,280 ₪). |
 
-**הערה כנה:** בריצה הזו כל הצעה עברה את שני הבודקים בסבב 1, כי הבדיקה העצמית של המציעים תפסה הכול קודם (למשל 26 בעיות בניסיון הראשון של המסלול ב-s1), והניסיונות האלה מופיעים ב-trace. סבבי התיקון בין הסוכנים והחיסכונות אחרי סבב 3 נבדקים בטסטים עם סוכנים מזויפים (13 טסטים, וכל תוכנית ו-trace נבדקים בבודק הרשמי).
+### האם זה יציב? (3 ריצות לכל תרחיש)
+ה-LLM עונה אחרת בכל פעם, אז ריצה טובה אחת יכולה להיות מזל. [`orchestrator/stability.py`](../yourProjectCode/orchestrator/stability.py) הריץ כל תרחיש עוד 3 פעמים ובדק כל ריצה בבודק הרשמי (הטבלה למעלה בחלק האנגלי, והקבצים ב-[`stability/`](stability/)).
+
+**12 מתוך 12 ריצות עברו**, תמיד עם אותו סטטוס ואותו יעד. בריצה אחת של s4 חלופת לונדון נפלה, כי Gemini ענה "503 עומס" ארבע פעמים ברצף (נשארו 2 חלופות). מאז, סוכן הנסיעות מחכה 30 שניות ומנסה פעם נוספת לפני שהוא מוותר על קריאה.
+
+### הדגמה: לולאת הפסילות בלי הבדיקה העצמית
+כשהבדיקה העצמית פועלת, רוב הטעויות מתוקנות בתוך המציע, ולכן ב-trace רואים מעט פסילות בין סוכנים. כדי להראות את הלולאה עצמה, `python -m orchestrator.run --no-self-check` מריץ את אותו צוות, וכל מציע שולח את התשובה הראשונה שלו. הבודקים תופסים טעויות אמיתיות, והמציעים מתקנים בסבבים 2–3. הקבצים: [`demo_no_self_check/`](demo_no_self_check/), וכל 4 עוברים את הבודק הרשמי. מהריצה הזו (s4, החלופות):
+- **פסילות של סוכן האילוצים:** בר באתונה שתוכנן בצהריים (פתוח 18:00–23:00), אחר כך פעילות עם 14 מדרגות לדנה (מקסימום 10), ואישור בסבב 3; תאריך שבור (`2027-03-010`).
+- **פסילות של סוכן התקציב:** חלופת אילת מעל תקציב הקבוצה בסבבים 1, 2 ו-3 (17,825 ← 17,025 ← אושר אחרי ניקוי החזרות); שלד לונדון שהשאיר מעט מדי לפעילויות, הוחזר לסוכן הלוגיסטיקה ותוקן בסבב 2.
+
+גם החיסכונות אחרי סבב 3 נבדקים בטסטים עם סוכנים מזויפים (16 טסטים, וכל תוכנית ו-trace נבדקים בבודק הרשמי).

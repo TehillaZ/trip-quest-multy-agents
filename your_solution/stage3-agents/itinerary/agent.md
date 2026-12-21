@@ -28,7 +28,7 @@ What the model actually receives (`build_itinerary_input`) is built in code, so 
   - shape (`format_problems`), including broken JSON,
   - rules (`rule_problems`): the Constraints Agent's own `check_plan`, used as a tool,
   - money (`money_problems`): code adds up the prices and says by exactly how much the group or a traveler is over,
-  - repeats (`repeat_problems`): the same traveler in the same activity twice,
+  - repeats (`repeat_problems`): the same traveler in the same activity twice (meals may repeat: the vegetarian restaurant is Itai's only option),
   - wishes (`wish_problems`): every wish ("quiet", "nature", "nightlife") needs at least one matching activity, or a trade-off for that traveler that explains why not.
 - **The best attempt, not the last.** Attempts are ranked in the team's priority order, constraints > budget > wishes: well-formed first, then the fewest broken rules, then the smallest overspend (`money_gap`), then the fewest other problems. If a retry fails (quota, network), the agent keeps what it already has.
 
@@ -76,7 +76,7 @@ Wishes (soft: try, and say what you gave up):
 - "שקט" (quiet): activities with `quiet: true`, away from crowded places.
 - "טבע" (nature): activities with category "nature".
 - "חיי לילה" (nightlife): evening activities with category "nightlife".
-- Variety: never put a traveler in the same activity twice during the trip.
+- Variety: never put a traveler in the same activity twice during the trip. Restaurants (category `food`) are the exception: a second meal at the same restaurant is fine.
 - Build from free and cheap activities first, then add paid ones while the sums allow. A traveler in `personal_max_ils` joins only the paid activities that fit their number.
 - The group may split: not everyone has to do every activity. Give every traveler at least one activity for EACH of their wishes, and at least one activity on most days.
 - If a wish cannot be met (no money, no matching activity they may join), add a trade-off for that traveler that says so.
@@ -117,7 +117,7 @@ Covered by 28 automated tests with a fake LLM (`yourProjectCode/tests/test_itine
 - **Filtering before the model works; asking the model does not always.** Stairs and diet were never broken in any run, because the model never saw an illegal option. Opening days and hours, which it had to read itself, broke again and again (the spa on Shabbat, the British Museum until 18:15 when it closes at 17:00). Once code gave each date its own open list and a `latest_start`, **the Constraints Agent approved all 3 cases** for the first time.
 - **The model cannot add up.** In the first run it wrote that Ran's activities cost 710 ILS; they cost 1,110. So code adds up the prices and sends back the exact gap and the model's own last days. It narrows the gap (case 2 ended 1,305 ILS over in run 5 and 25 over in the final run) but does not always close it.
 - **A broken JSON answer is a shape problem, not a crash.** It happened in several runs; each time the next call fixed it.
-- **The prompt alone did not stop repeats.** Counting them in code helped, but some still remain. Repeats are soft, so they are reported and not blocking.
+- **The prompt alone did not stop repeats.** Counting them in code helped, but some still remain. Repeats are soft, so they are reported and not blocking. Since stage 4, the Travel Agent removes the leftover repeats by code before the checkers see the plan (removing a person from an activity cannot break a rule, and it saves money).
 - **"Best" must follow the team's priorities.** The first version ranked attempts by money only and once picked a cheaper plan that broke opening hours. Now rules come first: a legal plan always beats a cheaper illegal one (constraints > budget > wishes). In the final run, London returned attempt 1 because attempts 2 and 3 were worse.
 - **One run is not proof.** With the same cases and temperature 0.2, the results moved from run to run. That is why the system does not depend on one answer: in stage 4 the Travel Agent runs up to 3 veto rounds, and the Budget Agent's `savings_options` already hold deterministic fixes (for example, "ran skips A-ETH-02, saves 220").
 
@@ -159,7 +159,7 @@ Covered by 28 automated tests with a fake LLM (`yourProjectCode/tests/test_itine
   - **מבנה**, כולל JSON שבור.
   - **כללים:** ה-`check_plan` של סוכן האילוצים, שמשמש כאן ככלי.
   - **כסף:** הקוד מחבר את המחירים ואומר בדיוק בכמה הקבוצה או מטייל חורגים.
-  - **חזרות:** אותו מטייל באותה פעילות פעמיים.
+  - **חזרות:** אותו מטייל באותה פעילות פעמיים (ארוחות מותר לחזור: המסעדה הצמחונית היא האפשרות היחידה של איתי).
   - **רצונות:** לכל רצון ("שקט", "טבע", "חיי לילה") צריכה להיות לפחות פעילות אחת שמתאימה לו, או פשרה שמסבירה למה לא.
 - **הניסיון הטוב ביותר, לא האחרון.** הניסיונות מדורגים לפי סדר העדיפויות של הצוות, אילוצים > תקציב > רצונות: קודם מבנה תקין, אחר כך הכי מעט הפרות כללים, אחר כך החריגה הכי קטנה בכסף. אם קריאה חוזרת נכשלת (מכסה, רשת), הסוכן שומר את מה שכבר יש לו.
 
@@ -185,6 +185,6 @@ Covered by 28 automated tests with a fake LLM (`yourProjectCode/tests/test_itine
 - **סינון לפני המודל עובד, ובקשה מהמודל לא תמיד.** מדרגות ותזונה לא נשברו באף ריצה. ימים ושעות פתיחה, שהמודל היה צריך לקרוא בעצמו, נשברו שוב ושוב (ספא בשבת, המוזיאון הבריטי עד 18:15 כשהוא נסגר ב-17:00). אחרי שהקוד נתן לכל תאריך רשימה משלו ושעת התחלה אחרונה, **סוכן האילוצים אישר את כל 3 המקרים** בפעם הראשונה.
 - **המודל לא יודע לחבר.** הוא כתב שהפעילויות של רן עולות 710 ₪, והן עלו 1,110 ₪. הבדיקה בקוד מצמצמת את הפער (מקרה 2 הסתיים בחריגה של 1,305 ₪ בריצה 5, ושל 25 ₪ בריצה האחרונה), אבל לא תמיד סוגרת אותו.
 - **JSON שבור הוא בעיית מבנה, לא קריסה.** זה קרה בכמה ריצות, ובכל פעם הקריאה הבאה תיקנה את זה.
-- **הפרומפט לבד לא עצר חזרות.** ספירה בקוד עזרה, אבל עדיין נשארות כמה. חזרות הן רכות, ולכן הן מדווחות ולא חוסמות.
+- **הפרומפט לבד לא עצר חזרות.** ספירה בקוד עזרה, אבל עדיין נשארות כמה. חזרות הן רכות, ולכן הן מדווחות ולא חוסמות. משלב 4, סוכן הנסיעות מוריד בקוד את החזרות שנשארו, לפני שהבודקים רואים את התוכנית (הורדת אדם מפעילות לא יכולה לשבור חוק, והיא חוסכת כסף).
 - **"הכי טוב" חייב ללכת לפי סדר העדיפויות.** הגרסה הראשונה דירגה ניסיונות רק לפי כסף, ופעם אחת בחרה תוכנית זולה יותר ששוברת שעות פתיחה. עכשיו כללים קודמים: תוכנית חוקית תמיד מנצחת תוכנית זולה ולא חוקית.
 - **ריצה אחת היא לא הוכחה.** עם אותם מקרים וטמפרטורה 0.2, התוצאות זזו מריצה לריצה (הטבלה בחלק האנגלי). לכן המערכת לא תלויה בתשובה אחת: בשלב 4 סוכן הנסיעות מריץ עד 3 סבבי וטו, ולסוכן התקציב כבר יש תיקונים קבועים בקוד (למשל "רן מוותר על הג'יפים, חוסך 220 ₪").

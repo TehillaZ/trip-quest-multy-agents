@@ -28,7 +28,7 @@ Wishes (soft: try, and say what you gave up):
 - "שקט" (quiet): activities with `quiet: true`, away from crowded places.
 - "טבע" (nature): activities with category "nature".
 - "חיי לילה" (nightlife): evening activities with category "nightlife".
-- Variety: never put a traveler in the same activity twice during the trip.
+- Variety: never put a traveler in the same activity twice during the trip. Restaurants (category `food`) are the exception: a second meal at the same restaurant is fine.
 - Build from free and cheap activities first, then add paid ones while the sums allow. A traveler in `personal_max_ils` joins only the paid activities that fit their number.
 - The group may split: not everyone has to do every activity. Give every traveler at least one activity for EACH of their wishes, and at least one activity on most days.
 - If a wish cannot be met (no money, no matching activity they may join), add a trade-off for that traveler that says so.

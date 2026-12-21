@@ -24,17 +24,11 @@ from agents.proposal_format import Stage, format_problems
 from agents.proposer import ask_with_self_check, broken_json_problems, explained_travelers
 from common.llm_client import ask_llm
 from common.time_utils import parse_date, to_minutes, weekday_code
+from common.wishes import WISH_MATCHERS
 
 AGENT_NAME = "itinerary"
 PROMPT_PATH = Path(__file__).parent / "prompts" / "itinerary.md"
 SKELETON_KEYS = ("destination", "transport", "lodging")
-
-# Which activities answer which wish (the wishes are written in Hebrew in the scenarios).
-WISH_MATCHERS = {
-    "שקט": ("quiet", lambda activity: activity["quiet"] is True),
-    "טבע": ("nature", lambda activity: activity["category"] == "nature"),
-    "חיי לילה": ("nightlife", lambda activity: activity["category"] == "nightlife"),
-}
 
 
 # --- Part 1: what the model sees ---------------------------------------------------
@@ -179,11 +173,22 @@ def money_gap(world: dict, plan: dict, money: dict) -> int:
     return gap
 
 
-def repeat_problems(plan: dict) -> list[str]:
-    """The prompt asks for variety; models still repeat. Code counts it."""
+REPEATABLE_CATEGORIES = {"food"}  # going back to the one vegetarian restaurant is fine; a second jeep trip is not
+
+
+def is_repeatable(activities: dict, activity_id: str) -> bool:
+    activity = activities.get(activity_id)
+    return bool(activity) and activity["category"] in REPEATABLE_CATEGORIES
+
+
+def repeat_problems(world: dict, plan: dict) -> list[str]:
+    """The prompt asks for variety; models still repeat. Code counts it (meals may repeat)."""
+    activities = index_by_id(world["activities"])
     seen = {}  # (traveler_id, activity_id) -> dates
     for day in plan["days"]:
         for item in day["items"]:
+            if is_repeatable(activities, item["activity_id"]):
+                continue
             for traveler_id in item["traveler_ids"]:
                 seen.setdefault((traveler_id, item["activity_id"]), []).append(day["date"])
     return [f"{traveler_id} is in {activity_id} more than once ({', '.join(dates)}). "
@@ -240,7 +245,7 @@ def check_attempt(scenario: dict, world: dict, skeleton: dict, answer: dict, mon
         "proposal": plan, "notes": split_notes(answer), "format_problems": shape,
         "rule_problems": [v["detail"] for v in check_plan(scenario, world, plan)["violations"]] if well_formed else [],
         "money_problems": money_problems(world, plan, money) if well_formed else [],
-        "repeat_problems": repeat_problems(plan) if well_formed else [],
+        "repeat_problems": repeat_problems(world, plan) if well_formed else [],
         "wish_problems": wish_problems(scenario, world, plan, answer.get("tradeoffs")) if well_formed else [],
         "money_gap": money_gap(world, plan, money) if well_formed else 0,
     }

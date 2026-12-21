@@ -22,6 +22,8 @@ python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (ca
 | `single_agent/` | Stage 1 script: one agent with one prompt (`prompt.md`) gets everything | `../stage1-single-agent/runs/<model>/<time>/trip_plan_<id>.json` |
 | `agent_tests/` | Stage 3 script: runs one agent alone on `test_input.json` | `../stage3-agents/<agent>/test_output.json` |
 | `orchestrator/` | Stage 4 script: `python -m orchestrator.run s1 s2 s3 s4` runs the Travel Agent (`agents/travel_agent.py`) with the whole team | `../outputs/trip_plan_<id>.json`, `../outputs/trace_<id>.json` |
+| `orchestrator/` (demo) | `python -m orchestrator.run --no-self-check` runs the same team with the proposers' self-check off, so the vetoes between agents show | `../stage4-travel-agent/demo_no_self_check/` |
+| `orchestrator/stability.py` | `python -m orchestrator.stability --runs 3` runs each scenario 3 times and checks every run with the official validator | `../stage4-travel-agent/stability/` |
 | `tests/` | Automated pytest tests, including a cross-check against the official self-validator | Pass / fail in the terminal |
 | `.env.example` | The environment variables needed, without values | Copy to `.env` (never committed) |
 | `requirements.txt` | Python packages | |
@@ -56,5 +58,7 @@ python -m single_agent.run s2 s3        # stage 1: the single-agent baseline (ca
 - **`single_agent/`**: הסקריפט של שלב 1. הוא כותב את התשובות של הסוכן היחיד ל-`stage1-single-agent/runs/`.
 - **`agent_tests/`**: הסקריפט של שלב 3. הוא מריץ סוכן אחד לבד וכותב את `test_output.json` לתיקייה של הסוכן ב-`stage3-agents/`.
 - **`orchestrator/`**: הסקריפט של שלב 4. `python -m orchestrator.run s1 s2 s3 s4` מריץ את סוכן הנסיעות (`agents/travel_agent.py`) עם כל הצוות, וכותב את `trip_plan_<id>.json` ואת `trace_<id>.json` לתיקייה `outputs/`.
+  - `--no-self-check`: הדגמה. אותו צוות, בלי הבדיקה העצמית של המציעים, כדי שרואים את הפסילות בין הסוכנים. הפלט נכתב ל-`stage4-travel-agent/demo_no_self_check/`.
+  - `python -m orchestrator.stability --runs 3`: מריץ כל תרחיש 3 פעמים ובודק כל ריצה בבודק הרשמי. הפלט נכתב ל-`stage4-travel-agent/stability/`.
 - **`tests/`**: טסטים אוטומטיים, כולל השוואה לבודק העצמי הרשמי.
 - **`.env.example`**: שמות משתני הסביבה בלי ערכים. הקובץ `.env` האמיתי לא עולה לגיט.

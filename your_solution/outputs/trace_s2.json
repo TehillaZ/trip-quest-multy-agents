@@ -52,7 +52,7 @@
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-2",
+    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
     "round": 1
   },
   {
@@ -66,7 +66,7 @@
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "מאשר, נשארו 7,100 ₪",
+    "summary": "מאשר, נשארו 5,100 ₪",
     "round": 1
   },
   {
@@ -80,42 +80,84 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "ימים, בדיקה עצמית, ניסיון 1: 1 בעיות, מתקן ושולח שוב. noa is in A-ETH-01 more than once (2027-03-11, 2027-03-12, 2027-03-13, 2027-03-14, 2027-03-15). Keep one and replace the others with a different activity or free time.",
+    "summary": "ימים, בדיקה עצמית, ניסיון 1: 22 בעיות, מתקן ושולח שוב. Your activities cost 8175 ILS in total; the most is 5100 ILS. Remove or shrink activities worth at least 3075 ILS.; ran's activities cost 1635 ILS; the most is 840 ILS. Take ran out of activities worth at least 795 ILS.; noa is in A-ETH-01 more than once (2027-03-11, 2027-03-12, 2027-03-13, 2027-03-14, 2027-03-15). Keep one and replace the others with a different activity or free time. ועוד 19",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "ימים, בדיקה עצמית, ניסיון 2: 3 בעיות, מתקן ושולח שוב. In A-ETH-02 and A-ETH-06 at the same time on 2027-03-12; noa is in A-ETH-01 more than once (2027-03-11, 2027-03-13). Keep one and replace the others with a different activity or free time.; noa is in A-ETH-08 more than once (2027-03-14, 2027-03-15). Keep one and replace the others with a different activity or free time.",
+    "summary": "ימים, בדיקה עצמית, ניסיון 2: 11 בעיות, מתקן ושולח שוב. Your activities cost 6340 ILS in total; the most is 5100 ILS. Remove or shrink activities worth at least 1240 ILS.; ran's activities cost 1325 ILS; the most is 840 ILS. Take ran out of activities worth at least 485 ILS.; noa is in A-ETH-01 more than once (2027-03-11, 2027-03-13). Keep one and replace the others with a different activity or free time. ועוד 8",
     "round": 1
   },
   {
     "step": 14,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "ימים: 8 פעילויות ב-5 ימים (נבחר ניסיון 1 מתוך 3)",
+    "summary": "ימים: 12 פעילויות ב-5 ימים (נבחר ניסיון 2 מתוך 3)",
     "round": 1
   },
   {
     "step": 15,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-01 (2027-03-13); dana: A-ETH-01 (2027-03-13); itai: A-ETH-01 (2027-03-13); ran: A-ETH-01 (2027-03-13); yael: A-ETH-01 (2027-03-13); noa: A-ETH-03 (2027-03-14); itai: A-ETH-03 (2027-03-14); ran: A-ETH-03 (2027-03-14); yael: A-ETH-03 (2027-03-14); noa: A-ETH-03 (2027-03-15); itai: A-ETH-03 (2027-03-15); ran: A-ETH-03 (2027-03-15); yael: A-ETH-03 (2027-03-15))",
+    "round": 1
+  },
+  {
+    "step": 16,
     "agent": "constraints",
     "action": "approve",
     "summary": "מאשר",
     "round": 1
   },
   {
-    "step": 16,
+    "step": 17,
     "agent": "budget",
-    "action": "approve",
-    "summary": "מאשר, נשארו 5,305 ₪",
+    "action": "veto",
+    "summary": "פוסל: תקציב קבוצתי: Total 17755 ILS is over the group budget of 17500 ILS; תקציב אישי: ran's share 3450 ILS is over their personal budget of 3200 ILS",
     "round": 1
   },
   {
-    "step": 17,
+    "step": 18,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר ל-itinerary לתיקון (0 פסילות כללים, 2 פסילות תקציב)",
+    "round": 2
+  },
+  {
+    "step": 19,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "ימים, בדיקה עצמית, ניסיון 1: 1 בעיות, מתקן ושולח שוב. ran's activities cost 930 ILS; the most is 840 ILS. Take ran out of activities worth at least 90 ILS.",
+    "round": 2
+  },
+  {
+    "step": 20,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "ימים: 4 פעילויות ב-5 ימים (נבחר ניסיון 2 מתוך 2)",
+    "round": 2
+  },
+  {
+    "step": 21,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "מאשר",
+    "round": 2
+  },
+  {
+    "step": 22,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "מאשר, נשארו 3,345 ₪",
+    "round": 2
+  },
+  {
+    "step": 23,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "התוכנית לאילת מוכנה: 12,195 ₪ מתוך 17,500 ₪",
-    "round": 1
+    "summary": "התוכנית לאילת מוכנה: 14,155 ₪ מתוך 17,500 ₪",
+    "round": 2
   }
 ]

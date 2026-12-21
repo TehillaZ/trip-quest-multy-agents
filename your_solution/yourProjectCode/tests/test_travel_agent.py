@@ -198,7 +198,29 @@ def test_a_bad_ranking_falls_back_to_cheapest_first(world):
     assert any("הדירוג של המודל נכשל" in e["summary"] for e in trace)
 
 
-def test_a_destination_that_fails_moves_to_the_next(world, official):
+def test_a_busy_model_is_asked_once_more(world, official, monkeypatch):
+    """Gemini answers 503 once: the Travel Agent waits, asks again, and the plan is still made."""
+    import agents.travel_agent as travel_agent
+    monkeypatch.setattr(travel_agent, "CALL_RETRY_WAIT_SECONDS", 0)
+    calls = []
+
+    def busy_once(scenario, world_, destination, envelope, feedback=None):
+        calls.append(destination)
+        if len(calls) == 1:
+            return {"agent": "logistics", "error": "LLM call failed: 503", "attempts": 1}
+        return fake_logistics(scenario, world_, destination, envelope)
+
+    scenario = load_scenario("s2")
+    plan, trace = run_scenario(scenario, world, Team(busy_once, empty_days, no_llm))
+    assert plan["status"] == "feasible" and calls == ["ETH", "ETH"]
+    assert any("מנסה שוב" in e["summary"] for e in trace)
+    assert_official_ok(official, scenario, plan, trace)
+
+
+def test_a_destination_that_fails_moves_to_the_next(world, official, monkeypatch):
+    import agents.travel_agent as travel_agent
+    monkeypatch.setattr(travel_agent, "CALL_RETRY_WAIT_SECONDS", 0)
+
     def london_is_down(scenario, world_, destination, envelope, feedback=None):
         if destination == "LON":
             return {"agent": "logistics", "error": "LLM call failed: 503", "attempts": 1}
@@ -228,3 +250,42 @@ def test_the_proposers_self_check_is_visible_in_the_trace(world):
     final = trace[trace.index(line) + 1]
     assert final["action"] == "revise" and "נבחר ניסיון 2 מתוך 2" in final["summary"]
     assert "ניסיון 1: 2 בעיות" in line["summary"] and "24 steps" in line["summary"]
+
+
+# --- tidy: repeats ---------------------------------------------------------------------------
+
+def test_drop_repeats_keeps_the_first_visit_only():
+    from agents.travel_agent import drop_repeats
+    activities = {"A": {"category": "nature"}, "FOOD": {"category": "food"}}
+    plan = {"days": [
+        {"date": "d1", "items": [{"activity_id": "A", "traveler_ids": ["noa", "dana"]},
+                                 {"activity_id": "FOOD", "traveler_ids": ["itai"]}]},
+        {"date": "d2", "items": [{"activity_id": "A", "traveler_ids": ["dana"]},
+                                 {"activity_id": "A", "traveler_ids": ["noa", "itai"]},
+                                 {"activity_id": "FOOD", "traveler_ids": ["itai"]}]}]}
+    tidy, removed = drop_repeats(plan, activities)
+    assert tidy["days"][1]["items"] == [{"activity_id": "A", "traveler_ids": ["itai"]},   # Dana's item is gone
+                                        {"activity_id": "FOOD", "traveler_ids": ["itai"]}]  # a second meal stays
+    assert removed == ["dana: A (d2)", "noa: A (d2)"]
+    assert plan["days"][1]["items"][0]["traveler_ids"] == ["dana"]                         # original untouched
+
+
+def test_repeated_visits_are_removed_and_rechecked(world, official):
+    """Dana goes to the spa twice. The Travel Agent removes the second visit before the checkers see
+    the plan, and the trace says what was removed."""
+    def spa_twice(scenario, world_, skeleton, feedback=None):
+        result = empty_days(scenario, world_, skeleton)
+        days = {d["date"]: d for d in result["proposal"]["days"]}
+        for date in ("2027-03-12", "2027-03-14"):
+            days[date]["items"] = [{"activity_id": "A-ETH-08", "start": "10:00", "end": "12:00", "traveler_ids": ["dana"]}]
+        return result
+
+    scenario = load_scenario("s2")
+    plan, trace = run_scenario(scenario, world, Team(fake_logistics, spa_twice, no_llm))
+    visits = [i for d in plan["days"] for i in d["items"] if i["activity_id"] == "A-ETH-08"]
+    assert len(visits) == 1 and visits[0]["traveler_ids"] == ["dana"]
+    line = next(e for e in trace if "מנקה חזרות" in e["summary"])
+    assert line["agent"] == "travel_agent" and "dana: A-ETH-08 (2027-03-14)" in line["summary"]
+    checked = trace[trace.index(line) + 1]                  # the checkers see the tidy plan
+    assert checked["agent"] == "constraints" and checked["action"] == "approve"
+    assert_official_ok(official, scenario, plan, trace)

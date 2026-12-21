@@ -1,0 +1,199 @@
+{
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-ETH-F1",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-15",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "noa"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": []
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": []
+    }
+  ],
+  "documents": [],
+  "budget": {
+    "total": 15875,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 9600,
+      "activities": 3475,
+      "documents": 0,
+      "local_transport": 0
+    }
+  },
+  "tradeoffs": [
+    {
+      "traveler_id": "itai",
+      "issue": "קרוב לחיי הלילה",
+      "decision": "לינה במלון H-ETH-1 השקט והמרוחק מעט ממוקד הברים",
+      "reason": "חובה להתאים את המלון למגבלות הנגישות של דאנה, ולכן כל הקבוצה מתארחת באותו מלון נגיש."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "אי יכולת לבקר במצפה התת-ימי עקב מדרגות ספירלה",
+      "decision": "שילוב שנורקלינג חוף האלמוגים וספא במקום",
+      "reason": "שמירה על בטיחות ומגבלת 10 המדרגות של דנה"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "אי יכולת להשתתף במסעדות בשריות או דגים שאינן מתאימות לצמחונות",
+      "decision": "השתתפות במסעדה הצמחונית \"הפרדס\" ובשאר הפעילויות החברתיות",
+      "reason": "התאמה להעדפות התזונתיות של איתי"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "תקציב אישי מוגבל (840 ש\"ח)",
+      "decision": "בחירת פעילויות בעלות נמוכה יחסית והימנעות מטיול ג'יפים יקר",
+      "reason": "שמירה מדוקדקת על התקציב האישי של רן מתחת ל-840 ש\"ח"
+    }
+  ]
+}

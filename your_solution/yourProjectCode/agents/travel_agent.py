@@ -17,15 +17,17 @@ import copy
 import json
 import logging
 import math
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from agents.budget_agent import (activity_reserve_pp, apply_saving, calculate_costs, check_budget,
                                  destination_floor, relaxation_prices, set_envelope)
 from agents.constraints_agent import Verdict, check_plan, check_skeleton, index_by_id, screen_destinations
-from agents.itinerary_agent import WISH_MATCHERS, propose_itinerary
+from agents.itinerary_agent import is_repeatable, propose_itinerary
 from agents.logistics_agent import propose_skeleton
 from common.llm_client import ask_llm
+from common.wishes import WISH_MATCHERS, unmet_wishes
 
 AGENT_NAME = "travel_agent"
 PROMPT_PATH = Path(__file__).parent / "prompts" / "travel_agent.md"
@@ -34,6 +36,7 @@ MAX_SAVINGS_STEPS = 6          # Budget Agent savings the Travel Agent may apply
 MAX_ALTERNATIVES = 3           # complete alternatives to build when infeasible (at least 2 required)
 NEVER_OFFERED = {"passport"}   # an alternative that ignores a passport law would not let Yael board
 BUDGET_MARGIN = 1.15           # a relaxed budget: the cheapest trip + activities, plus 15%
+CALL_RETRY_WAIT_SECONDS = 30   # a failed model call (e.g. 503 "high demand") is tried once more after this
 
 logger = logging.getLogger(__name__)
 
@@ -322,6 +325,11 @@ def run_phase(ctx: Context, propose, phase_he: str) -> dict:
         result = propose(feedback)
         agent = result["agent"]
         action = "propose" if round_ == 1 else "revise"
+        if "error" in result:  # the model is busy or down: wait and ask once more before giving up
+            ctx.trace.log(agent, action, f"{ctx.label}{phase_he}: הקריאה למודל נכשלה ({result['error']}), "
+                          f"מנסה שוב בעוד {CALL_RETRY_WAIT_SECONDS} שניות", round_)
+            time.sleep(CALL_RETRY_WAIT_SECONDS)
+            result = propose(feedback)
         if "error" in result:
             ctx.trace.log(agent, action, f"{ctx.label}{phase_he}: הקריאה למודל נכשלה ({result['error']})", round_)
             return {"ok": False, "problems": [f"{phase_he}: הקריאה למודל נכשלה"]}
@@ -329,9 +337,11 @@ def run_phase(ctx: Context, propose, phase_he: str) -> dict:
         action = log_self_check(ctx, agent, result, phase_he, round_, action)
         chosen = f" (נבחר ניסיון {result['chosen_attempt']} מתוך {result['attempts']})" if result.get("attempts", 1) > 1 else ""
         ctx.trace.log(agent, action, f"{ctx.label}{phase_he}: {describe(proposal)}{chosen}", round_)
+        if "days" in proposal:
+            proposal = tidy_days(ctx, proposal, round_)
         verdicts = ctx.check(proposal)
         if log_verdicts(ctx, verdicts, round_):
-            return {"ok": True, "proposal": proposal, "notes": result.get("notes", {}), "savings": []}
+            return {"ok": True, "proposal": proposal, "notes": result.get("notes", {}), "savings": [], "round": round_}
         if round_ < MAX_ROUNDS:
             feedback = feedback_for(verdicts, proposal)
             ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}מחזיר ל-{agent} לתיקון "
@@ -341,41 +351,53 @@ def run_phase(ctx: Context, propose, phase_he: str) -> dict:
     applied = []
     repaired = repair_budget(ctx, proposal, verdicts, applied)
     if repaired:
-        return {"ok": True, "proposal": repaired[0], "notes": result.get("notes", {}), "savings": applied}
+        return {"ok": True, "proposal": repaired[0], "notes": result.get("notes", {}), "savings": applied,
+                "round": MAX_ROUNDS}
     problems = [violations_he(verdicts["constraints"]["violations"] + verdicts["budget"]["violations"])]
     return {"ok": False, "problems": [f"{phase_he}: {p}" for p in problems if p]}
+
+
+# --- Tidy: repeats the checkers allow but nobody wants -------------------------------------
+
+def drop_repeats(plan: dict, activities: dict) -> tuple[dict, list[str]]:
+    """Each traveler keeps the first visit to an activity; later visits lose that traveler, and an
+    item nobody is left in is removed. Meals may repeat. Only removes, so it can only make the plan cheaper."""
+    tidy, seen, removed = copy.deepcopy(plan), set(), []
+    for day in tidy["days"]:
+        kept_items = []
+        for item in day["items"]:
+            if is_repeatable(activities, item["activity_id"]):
+                kept_items.append(item)
+                continue
+            stays = [tid for tid in item["traveler_ids"] if (tid, item["activity_id"]) not in seen]
+            removed += [f"{tid}: {item['activity_id']} ({day['date']})" for tid in item["traveler_ids"] if tid not in stays]
+            seen.update((tid, item["activity_id"]) for tid in stays)
+            if stays:
+                kept_items.append({**item, "traveler_ids": stays})
+        day["items"] = kept_items
+    return tidy, removed
+
+
+def tidy_days(ctx: Context, proposal: dict, round_: int) -> dict:
+    """Before the checkers see a days proposal: remove repeated visits (and say so in the trace).
+    Removing people from activities cannot break a rule and only lowers the cost, so the checkers
+    then judge the tidy plan, and no saving is spent on money a repeat was wasting."""
+    tidy, removed = drop_repeats(proposal, index_by_id(ctx.world["activities"]))
+    if removed:
+        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות "
+                      f"פעמיים. מוריד את הביקור השני ({'; '.join(removed)})", round_)
+    return tidy
 
 
 # --- The whole plan for one destination --------------------------------------------------
 
 def missing_wish_tradeoffs(ctx: Context, plan: dict, tradeoffs: list[dict]) -> list[dict]:
     """No silent compromise: every wish nobody answered and nobody explained gets a trade-off line."""
-    hotels = index_by_id(ctx.world["hotels"])
-    activities = index_by_id(ctx.world["activities"])
     explained = {t.get("traveler_id") for t in tradeoffs}
-    sleeps_in = {tid: s["hotel_id"] for s in plan["lodging"] for r in s["rooms"] for tid in r["traveler_ids"]}
-    joined = {}
-    for day in plan["days"]:
-        for item in day["items"]:
-            for tid in item["traveler_ids"]:
-                joined.setdefault(tid, []).append(activities[item["activity_id"]])
-    added = []
-    for traveler in ctx.planning["travelers"]:
-        tid = traveler["id"]
-        if tid in explained:
-            continue
-        for wish in traveler["wishes"]:
-            if wish not in WISH_MATCHERS:
-                continue
-            _, matches = WISH_MATCHERS[wish]
-            answered = any(matches(a) for a in joined.get(tid, []))
-            if wish == "שקט":  # quiet is answered by the hotel too
-                answered = answered and hotels[sleeps_in[tid]]["quiet"]
-            if not answered:
-                added.append({"traveler_id": tid, "issue": f"הרצון \"{wish}\" לא נענה במלואו",
-                              "decision": "התוכנית נשארה כך",
-                              "reason": "סוכן הנסיעות מצא שזה מה שאפשר בתוך האילוצים והתקציב"})
-    return added
+    return [{"traveler_id": tid, "issue": f"הרצון \"{wish}\" לא נענה במלואו",
+             "decision": "התוכנית נשארה כך",
+             "reason": "סוכן הנסיעות מצא שזה מה שאפשר בתוך האילוצים והתקציב"}
+            for tid, wish in sorted(unmet_wishes(ctx.planning, ctx.world, plan)) if tid not in explained]
 
 
 def plan_destination(ctx: Context) -> dict:

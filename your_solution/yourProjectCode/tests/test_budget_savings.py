@@ -100,3 +100,18 @@ def test_no_veto_no_options(world, s2, ran_over_cap):
     s2["travelers"] = [{**t, "personal_budget_ils": None} for t in s2["travelers"]]
     result = check_budget(s2, world, ran_over_cap)
     assert result["verdict"] == Verdict.APPROVE and result["savings_options"] == []
+
+
+def test_a_saving_that_costs_a_wish_comes_last(world, s2, ran_over_cap, monkeypatch):
+    """Priority constraints > budget > wishes: moving Noa out of the quiet hotel saves money,
+    but costs her "quiet", so every option that hurts nobody comes first."""
+    import agents.budget_agent as budget_agent
+    monkeypatch.setattr(budget_agent, "MAX_SAVINGS_OPTIONS", 100)   # see the whole list, not the top 5
+    ran_over_cap["days"][0]["items"].append(   # Noa's quiet: a quiet hotel and a quiet activity (the spa)
+        {"activity_id": "A-ETH-08", "start": "15:00", "end": "17:00", "traveler_ids": ["noa"]})
+    options = savings_options(s2, world, ran_over_cap, [{"type": "group_budget", "over_by": 5_000}])
+    hurts = [bool(o["hurts_wishes"]) for o in options]
+    assert any(hurts) and not hurts[0]
+    assert hurts == sorted(hurts)                                  # all the harmless ones first
+    noa_moves = [o for o in options if o["detail"].startswith("Move noa")]
+    assert noa_moves and all("noa: שקט" in o["hurts_wishes"] for o in noa_moves if "quiet=False" in o["detail"])

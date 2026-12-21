@@ -25,6 +25,7 @@ from agents.constraints_agent import (RELAXABLE, Verdict, ViolationType, check_d
                                        check_skeleton, index_by_id)
 from agents.constraints_filters import allowed_hotels, allowed_transport
 from common.time_utils import parse_date
+from common.wishes import unmet_wishes
 
 AGENT_NAME = "budget"
 BUDGET_RELAX = "budget"
@@ -467,6 +468,7 @@ def savings_options(scenario: dict, world: dict, proposal: dict, violations: lis
     relaxes = set(relaxes or ())
     rejected = rejected if rejected is not None else []
     problems_before = constraint_problems(scenario, world, proposal, relaxes)
+    wishes_before = unmet_wishes(scenario, world, proposal)
     before = build_cost_sheet(scenario, world, proposal)
     over_cap = next((v for v in violations if v["type"] in PERSONAL_TYPES and v.get("traveler_id")), None)
     focus = focus_traveler(violations)
@@ -486,14 +488,18 @@ def savings_options(scenario: dict, world: dict, proposal: dict, violations: lis
                              "constraints_veto": sorted({p[3] for p in new_problems})})
             continue
         needed = over_cap["over_by"] if over_cap else group["over_by"]
+        hurts = sorted(f"{tid}: {wish}" for tid, wish in unmet_wishes(scenario, world, changed) - wishes_before)
         options.append({
             "action": action,
             "detail": detail,
             "saves_total": saves_total,
             "saves_for": {focus: saves_for_focus} if focus else {},
             "enough_alone": relevant >= needed,
+            "hurts_wishes": hurts,
         })
-    options.sort(key=lambda o: (not o["enough_alone"], -(o["saves_for"].get(focus, 0) if focus else o["saves_total"])))
+    # Priority constraints > budget > wishes: a saving that costs someone a wish comes after those that don't.
+    options.sort(key=lambda o: (bool(o["hurts_wishes"]), not o["enough_alone"],
+                                -(o["saves_for"].get(focus, 0) if focus else o["saves_total"])))
     return pick_varied(options)
 
 

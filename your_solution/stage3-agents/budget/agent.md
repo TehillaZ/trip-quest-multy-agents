@@ -24,7 +24,7 @@ Holds the money. Before anything is booked, it sets the budget envelope for each
 | `set_envelope` | Before booking (step 2) | Cheapest legal trip per destination: cheapest transport that runs that day, cheapest hotel and room mix everyone may stay in (all 243 assignments tried), documents, local transport. Says which destinations are affordable and how much Logistics may spend on transport + hotel (`skeleton_max`) |
 | `calculate_costs` | Any time | Exact cost: tickets, rooms split equally between occupants, activities, UK ETA, local transport per day. Matches the official self-validator shekel for shekel |
 | `check_budget` | After every proposal | Veto on group or personal overrun, compared before rounding (3,200.40 is over 3,200). On a skeleton it also counts the entry documents not listed yet (UK ETA), and vetoes (`no_room_for_activities`) a skeleton that leaves a capped traveler, or the group, less than 100 ILS per traveler per day for activities |
-| `savings_options` | On a veto | Up to 5 varied changes. Each is applied to a copy of the plan, re-costed, and re-checked by the Constraints Agent. An option that adds a violation is dropped and listed in `savings_rejected` with the reason |
+| `savings_options` | On a veto | Up to 5 varied changes. Each is applied to a copy of the plan, re-costed, and re-checked by the Constraints Agent. An option that adds a violation is dropped and listed in `savings_rejected` with the reason. Each option also says whose wish it would cost (`hurts_wishes`, e.g. moving Noa to a hotel that is not quiet), and those come after every option that costs nobody anything |
 | `relaxation_prices` | When nothing fits | For each destination: which relaxes make it legal, or which travelers stay home, then its cheapest cost and how far over budget it is. Fewest compromises first, then cheapest |
 
 ## Guardrails (what it may not do)
@@ -79,7 +79,7 @@ The first version of the savings options suggested taking the cheaper outbound b
 - **`set_envelope`**, לפני ההזמנה: הטיול הזול ביותר שמותר לכולם בכל יעד. בלינה הקוד מנסה את כל 243 השיבוצים האפשריים.
 - **`calculate_costs`**: עלות מדויקת. מחיר החדר מתחלק בין מי שישן בו. התוצאה זהה לבודק הרשמי, שקל אחרי שקל.
 - **`check_budget`**, אחרי כל הצעה: פסילה על חריגה קבוצתית או אישית. ההשוואה נעשית לפני העיגול. על שלד הוא סופר גם מסמכים שעוד לא ברשימה (ETA), ופוסל שלד שלא משאיר 100 ₪ ליום לכל מטייל בשביל פעילויות.
-- **`savings_options`**, כשיש פסילה: עד 5 הצעות מגוונות. כל הצעה מחושבת מחדש ו**נבדקת שוב על ידי סוכן האילוצים**.
+- **`savings_options`**, כשיש פסילה: עד 5 הצעות מגוונות. כל הצעה מחושבת מחדש ו**נבדקת שוב על ידי סוכן האילוצים**. כל הצעה אומרת גם על הרצון של מי היא תוותר (`hurts_wishes`, למשל להעביר את נועה למלון לא שקט), והצעות כאלה באות אחרי כל ההצעות שלא עולות לאף אחד כלום.
 - **`relaxation_prices`**, כשאין טיול שמתאים: מחיר לכל ויתור. החלופות עם הכי מעט ויתורים מופיעות קודם.
 
 ## מה אסור לו (Guardrails)

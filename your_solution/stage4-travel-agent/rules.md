@@ -26,7 +26,7 @@ It returns:
 ## What it does not do
 - **No silent compromise.** Every veto, every revision, every self-check attempt and every applied saving is a trace line. Every unmet wish is a trade-off.
 - **It never overrides a veto**, and never returns `feasible` while one is open.
-- **It does not invent a solution.** It never picks a flight, hotel or activity itself. The only changes it makes are the Budget Agent's own savings options, each re-checked by both checkers.
+- **It does not invent a solution.** It never picks a flight, hotel or activity itself. The only changes it makes are deterministic: the Budget Agent's own savings options after round 3, each re-checked by both checkers, and removing repeated visits before the checkers see a daily plan.
 - **A saving never buys a broken rule:** constraints first, then budget, then wishes.
 - **It never offers an alternative that ignores a passport rule** (`relaxes: passport`). The format allows it, but in practice Yael would not be allowed to board. Instead, the alternative where she stays home (`everyone_travels`) is offered, and Noa decides.
 - It does not trust the model's ranking blindly: a ranking that names a screened-out destination is ignored, and the trace says so.
@@ -61,7 +61,7 @@ It returns:
 ## מה הוא לא עושה
 - **לא מתפשר בשקט.** כל פסילה, כל תיקון, כל ניסיון של בדיקה עצמית וכל חיסכון שיושם הם שורה ב-trace. כל רצון שלא נענה הוא פשרה.
 - **לא עוקף וטו**, ולא מחזיר `feasible` כשיש פסילה פתוחה.
-- **לא ממציא פתרון.** הוא לא בוחר בעצמו טיסה, מלון או פעילות. השינויים היחידים שהוא עושה הם החיסכונות של סוכן התקציב, וכל אחד נבדק שוב בשני הבודקים.
+- **לא ממציא פתרון.** הוא לא בוחר בעצמו טיסה, מלון או פעילות. השינויים היחידים שהוא עושה הם בקוד: החיסכונות של סוכן התקציב אחרי סבב 3, וכל אחד נבדק שוב בשני הבודקים, והורדת ביקורים חוזרים לפני שהבודקים רואים תוכנית יומית.
 - **חיסכון אף פעם לא קונה כלל שבור:** קודם אילוצים, אחר כך תקציב, ובסוף רצונות.
 - **לא מציע חלופה שמתעלמת מכלל דרכון** (`relaxes: passport`). הפורמט מאפשר את זה, אבל בפועל לא היו נותנים ליעל לעלות לטיסה. במקום זה מוצעת החלופה שבה היא נשארת בבית (`everyone_travels`), ונועה מחליטה.
 - לא סומך על הדירוג של המודל בעיניים עצומות: דירוג שכולל יעד שנפסל לא נלקח, וה-trace אומר את זה.

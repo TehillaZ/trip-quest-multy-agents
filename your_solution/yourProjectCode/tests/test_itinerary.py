@@ -327,3 +327,14 @@ def test_quiet_and_nature_are_both_checked_for_noa(world, s2):
     result = propose_itinerary(s2, world, SKELETON, ask=FakeLLM(loud_nature, loud_nature, loud_nature))
     assert result["wish_problems"] == [
         'noa wished for "שקט" (quiet) but has no quiet activity. Add one, or add a trade-off for noa that explains why not.']
+
+
+def test_a_second_meal_at_the_same_restaurant_is_not_a_repeat(world):
+    from agents.itinerary_agent import repeat_problems
+    plan = {"days": [
+        {"date": "d1", "items": [{"activity_id": "A-ETH-06", "traveler_ids": ["itai"]},    # vegetarian restaurant
+                                 {"activity_id": "A-ETH-02", "traveler_ids": ["itai"]}]},  # jeep trip
+        {"date": "d2", "items": [{"activity_id": "A-ETH-06", "traveler_ids": ["itai"]},
+                                 {"activity_id": "A-ETH-02", "traveler_ids": ["itai"]}]}]}
+    problems = repeat_problems(world, plan)
+    assert len(problems) == 1 and "A-ETH-02" in problems[0]

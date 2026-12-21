@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה: תרחיש 1: יוצאים לדרך. תקציב 38,000 ₪, 2027-03-07 עד 2027-03-11",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "constraints",
+    "action": "veto",
+    "summary": "פוסל את אתונה: הדרכון של יעל בתוקף עד 2027-05-20, וזה לא מספיק לכללי הכניסה לאתונה",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "יעדים חוקיים לכל הקבוצה: אילת, לונדון",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "אילת: הטיול הזול ביותר 6,240 ₪, מותר עד 22,120 ₪ לטיסות ומלון",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "לונדון: הטיול הזול ביותר 21,305 ₪, מותר עד 27,528 ₪ לטיסות ומלון",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "סדר היעדים: אילת ← לונדון. נועה, דירגתי את אילת ראשונה כי אין בה בעיות דרכון או כניסה, יש בה שפע תקציב פנוי לשדרוגים והיא עונה על כל משאלות הנוסעים כולל מלון שקט שמתאים לדנה. לונדון במקום השני כיוון שהיא יקרה משמעותית, מותירה פחות תקציב לפעילויות, דורשת אישורי כניסה ואין בה מלון שקט מובטח שנגיש לכולם.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מבקש מסוכן הלוגיסטיקה שלד לאילת, עד 22,120 ₪ לטיסות ומלון",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "logistics",
+    "action": "propose",
+    "summary": "שלד: T-ETH-F1 + T-ETH-R2, מלון H-ETH-1",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "מאשר",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "מאשר, נשארו 25,600 ₪",
+    "round": 1
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "השלד אושר. מבקש מסוכן המסלול את הימים",
+    "round": 1
+  },
+  {
+    "step": 12,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "ימים: 13 פעילויות ב-5 ימים",
+    "round": 1
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מנקה חזרות לפני הבדיקה: אותו אדם באותה פעילות פעמיים. מוריד את הביקור השני (noa: A-ETH-01 (2027-03-10); noa: A-ETH-04 (2027-03-10); dana: A-ETH-04 (2027-03-10); itai: A-ETH-04 (2027-03-10); ran: A-ETH-04 (2027-03-10); yael: A-ETH-04 (2027-03-10); itai: A-ETH-08 (2027-03-11))",
+    "round": 1
+  },
+  {
+    "step": 14,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "מאשר",
+    "round": 1
+  },
+  {
+    "step": 15,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "מאשר, נשארו 19,315 ₪",
+    "round": 1
+  },
+  {
+    "step": 16,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "התוכנית לאילת מוכנה: 18,685 ₪ מתוך 38,000 ₪",
+    "round": 1
+  }
+]

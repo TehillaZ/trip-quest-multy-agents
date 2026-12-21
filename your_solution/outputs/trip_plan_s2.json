@@ -35,22 +35,22 @@
   ],
   "lodging": [
     {
-      "hotel_id": "H-ETH-2",
+      "hotel_id": "H-ETH-1",
       "check_in": "2027-03-11",
       "check_out": "2027-03-15",
       "rooms": [
         {
           "room_type": "double",
           "traveler_ids": [
-            "noa",
-            "yael"
+            "dana",
+            "ran"
           ]
         },
         {
           "room_type": "double",
           "traveler_ids": [
-            "dana",
-            "ran"
+            "noa",
+            "yael"
           ]
         },
         {
@@ -77,6 +77,22 @@
             "ran",
             "yael"
           ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
         },
         {
           "activity_id": "A-ETH-04",
@@ -93,20 +109,16 @@
       ]
     },
     {
-      "date": "2027-03-12",
+      "date": "2027-03-13",
+      "items": []
+    },
+    {
+      "date": "2027-03-14",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "12:00",
-          "end": "13:30",
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -118,88 +130,33 @@
       ]
     },
     {
-      "date": "2027-03-13",
-      "items": [
-        {
-          "activity_id": "A-ETH-01",
-          "start": "10:00",
-          "end": "13:00",
-          "traveler_ids": [
-            "noa"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-14",
-      "items": [
-        {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai"
-          ]
-        }
-      ]
-    },
-    {
       "date": "2027-03-15",
-      "items": [
-        {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa"
-          ]
-        }
-      ]
+      "items": []
     }
   ],
   "documents": [],
   "budget": {
-    "total": 12195,
+    "total": 14155,
     "by_category": {
       "transport": 2800,
-      "lodging": 7600,
-      "activities": 1795,
+      "lodging": 9600,
+      "activities": 1755,
       "documents": 0,
       "local_transport": 0
     }
   },
   "tradeoffs": [
     {
-      "traveler_id": "noa",
-      "issue": "רצון לשקט",
-      "decision": "לינה במלון H-ETH-2 שהוא רועש בערבים",
-      "reason": "המלון נבחר בשל התאמתו למסגרת התקציב הקבוצתית ולקרבה לחיי הילה של איתי."
-    },
-    {
       "traveler_id": "itai",
-      "issue": "קבלת מלון שקט",
-      "decision": "שוכנו במלון H-ETH-2 הפעיל והרועש בערבים",
-      "reason": "מלון זה קרוב למוקדי חיי הלילה כמבוקש, על חשבון השקט."
+      "issue": "קרוב לחיי הלילה",
+      "decision": "לינה במלון H-ETH-1 השקט והמרוחק מהטיילת",
+      "reason": "חובה להתאים את המלון לצרכי הנגישות של דנה, ו-H-ETH-1 הוא היחיד שמתאים למגבלותיה מבחינת מדרגות."
     },
     {
-      "traveler_id": "dana",
-      "issue": "השתתפות במצפה התת-ימי",
-      "decision": "דנה לא השתתפה במצפה התת-ימי",
-      "reason": "המקום כולל מדרגות ספירלה רבות החורגות ממגבלת 10 המדרגות שלה."
-    },
-    {
-      "traveler_id": "itai",
-      "issue": "מגוון רחב יותר של חיי לילה",
-      "decision": "איתי שובץ לבילוי חיי לילה בודד בבר אלמוג",
-      "reason": "שאר אופציות חיי הילה כללו מקומות שלא התאימו למגבלות התקציב או השעות של שאר הימים."
+      "traveler_id": "ran",
+      "issue": "התקציב האישי של רן מוגבל מאוד",
+      "decision": "רן הוסר מפעילויות מסעדות יקרות ומספא",
+      "reason": "עמידה במגבלת התקציב האישי של 840 ש\"ח"
     }
   ]
 }

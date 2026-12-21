@@ -14,12 +14,13 @@ flowchart TD
     V1 -->|veto, round < 3| F1[Travel Agent: send all violations back<br/>constraints first + savings options]
     F1 --> L
     V1 -->|yes| I[Itinerary: fill the days<br/>self-check with the checkers' functions]
-    I --> V2{Constraints + Budget<br/>both approve?}
+    I --> T[Travel Agent: remove repeated visits<br/>same person, same activity twice]
+    T --> V2{Constraints + Budget<br/>both approve?}
     V2 -->|veto, round < 3| F2[Travel Agent: send violations back]
     F2 --> I
     V1 -->|veto after round 3| SV{Only the budget?}
     V2 -->|veto after round 3| SV
-    SV -->|yes| AP[Travel Agent: apply the Budget Agent's savings,<br/>each re-checked by both checkers]
+    SV -->|yes| AP[Travel Agent: apply the Budget Agent's savings,<br/>harmless ones first, each re-checked by both checkers]
     AP -->|approved| OK
     SV -->|no, or savings ran out| NX{Another destination?}
     AP -->|not enough| NX
@@ -48,12 +49,13 @@ flowchart TD
     V1 -->|פסילה, סבב קטן מ-3| F1[סוכן הנסיעות: מחזיר את כל הסיבות<br/>קודם אילוצים + אפשרויות חיסכון]
     F1 --> L
     V1 -->|כן| I[מסלול: ממלא את הימים<br/>בדיקה עצמית עם פונקציות הבודקים]
-    I --> V2{אילוצים + תקציב<br/>שניהם מאשרים?}
+    I --> T[סוכן הנסיעות: מוריד ביקורים חוזרים<br/>אותו אדם באותה פעילות פעמיים]
+    T --> V2{אילוצים + תקציב<br/>שניהם מאשרים?}
     V2 -->|פסילה, סבב קטן מ-3| F2[סוכן הנסיעות: מחזיר את הסיבות]
     F2 --> I
     V1 -->|פסילה אחרי סבב 3| SV{רק התקציב?}
     V2 -->|פסילה אחרי סבב 3| SV
-    SV -->|כן| AP[סוכן הנסיעות: מיישם חיסכונות של סוכן התקציב,<br/>כל אחד נבדק שוב בשני הבודקים]
+    SV -->|כן| AP[סוכן הנסיעות: מיישם חיסכונות של סוכן התקציב,<br/>קודם אלה שלא פוגעים באף אחד, כל אחד נבדק שוב]
     AP -->|אושר| OK
     SV -->|לא, או שנגמרו החיסכונות| NX{יש יעד נוסף?}
     AP -->|לא מספיק| NX
