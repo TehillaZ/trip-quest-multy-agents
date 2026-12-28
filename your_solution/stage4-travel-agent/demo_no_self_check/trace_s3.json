@@ -38,7 +38,7 @@
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "Destination order: Eilat -> London. Eilat (ETH) is ranked first because it is significantly cheaper, leaves ample money for the group, has no entry document hurdles, and satisfies all traveler wishes including accessibility for Dana. London (LON) is ranked second as it leaves very little budget margin and lacks a verified quiet hotel accessible for Dana.",
+    "summary": "Destination order: Eilat -> London. Eilat (ETH) is ranked first because it requires no entry documents, has a quiet hotel suitable for everyone, covers all travelers' wishes, and leaves a substantial budget for activities and upgrades. London (LON) is ranked second due to higher baseline costs leaving less flexible money, stricter entry document requirements, and lacking a confirmed quiet hotel for everyone.",
     "round": 1
   },
   {
@@ -80,35 +80,63 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Days: 14 activities in 5 days",
+    "summary": "Days: broken answer (1 structure problems, e.g. proposal.days must be a list)",
     "round": 1
   },
   {
     "step": 13,
-    "agent": "travel_agent",
-    "action": "revise",
-    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-07 on 2027-03-23 (noa, dana, itai, ran, yael); A-ETH-01 on 2027-03-24 (noa, dana, itai, ran, yael); A-ETH-10 on 2027-03-24 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-25 (noa, dana, itai, ran, yael)",
+    "agent": "constraints",
+    "action": "veto",
+    "summary": "Vetoed: structure: proposal.days must be a list",
     "round": 1
   },
   {
     "step": 14,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "Approved",
+    "agent": "budget",
+    "action": "veto",
+    "summary": "Vetoed: cannot price: Cannot price a broken proposal: proposal.days must be a list",
     "round": 1
   },
   {
     "step": 15,
-    "agent": "budget",
-    "action": "approve",
-    "summary": "Approved, 11,475 ILS left",
-    "round": 1
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "Sends it back to itinerary (1 rule vetoes, 1 budget vetoes)",
+    "round": 2
   },
   {
     "step": 16,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "Days: 10 activities in 5 days",
+    "round": 2
+  },
+  {
+    "step": 17,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-01 on 2027-03-24 (noa, dana, itai, ran, yael); A-ETH-04 on 2027-03-25 (noa, dana, itai, ran, yael)",
+    "round": 2
+  },
+  {
+    "step": 18,
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "Approved",
+    "round": 2
+  },
+  {
+    "step": 19,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "Approved, 12,855 ILS left",
+    "round": 2
+  },
+  {
+    "step": 20,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "The plan for Eilat is ready: 18,525 ILS of 30,000 ILS",
-    "round": 1
+    "summary": "The plan for Eilat is ready: 17,145 ILS of 30,000 ILS",
+    "round": 2
   }
 ]

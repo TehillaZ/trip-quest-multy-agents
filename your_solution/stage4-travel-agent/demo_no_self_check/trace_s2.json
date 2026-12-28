@@ -52,7 +52,7 @@
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-2",
+    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-1",
     "round": 1
   },
   {
@@ -66,7 +66,7 @@
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 7,100 ILS left",
+    "summary": "Approved, 5,100 ILS left",
     "round": 1
   },
   {
@@ -80,14 +80,14 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Days: 9 activities in 5 days",
+    "summary": "Days: 11 activities in 5 days",
     "round": 1
   },
   {
     "step": 13,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-13 (noa, dana, itai, ran, yael); A-ETH-07 on 2027-03-14 (noa, dana, itai, ran, yael); A-ETH-01 on 2027-03-15 (noa, dana, itai, ran, yael)",
+    "summary": "Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-01 on 2027-03-13 (noa); A-ETH-07 on 2027-03-13 (itai); A-ETH-01 on 2027-03-14 (noa, dana, itai, ran, yael); A-ETH-01 on 2027-03-15 (noa)",
     "round": 1
   },
   {
@@ -101,14 +101,14 @@
     "step": 15,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 3,625 ILS left",
+    "summary": "Approved, 1,515 ILS left",
     "round": 1
   },
   {
     "step": 16,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "The plan for Eilat is ready: 13,875 ILS of 17,500 ILS",
+    "summary": "The plan for Eilat is ready: 15,985 ILS of 17,500 ILS",
     "round": 1
   }
 ]

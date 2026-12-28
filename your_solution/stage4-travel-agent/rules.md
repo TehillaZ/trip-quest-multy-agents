@@ -9,7 +9,7 @@ All of these, for one destination:
 2. The Budget Agent's envelope says the cheapest trip there fits the group budget and every personal cap, with money left for activities.
 3. The skeleton and then the full plan were **approved by both checkers** (the Constraints Agent's `check_plan` and the Budget Agent's `check_budget`). No veto is open.
 4. `budget.total` is the Budget Agent's calculation (the same numbers as the official validator).
-5. Every wish that was not met is in `tradeoffs`, with what was decided and why. If no proposer explained it, the Travel Agent adds the line. Every saving it applied is there too.
+5. Every wish that was not met is in `tradeoffs`, with what was decided and why. Code writes these lines from the final plan, so they are always true to it. Every saving it applied is there too.
 
 ## When it stops and asks Noa (`infeasible`)
 When no destination can reach "feasible":
@@ -44,7 +44,7 @@ It returns:
 2. לפי מסגרת סוכן התקציב, הטיול הזול ביותר ליעד נכנס לתקציב הקבוצה ולכל תקרה אישית, ונשאר כסף לפעילויות.
 3. השלד ואחריו התוכנית המלאה **אושרו על ידי שני הבודקים**, ואין פסילה פתוחה.
 4. `budget.total` הוא החישוב של סוכן התקציב (אותם מספרים כמו הבודק הרשמי).
-5. כל רצון שלא נענה מופיע ב-`tradeoffs`, עם מה הוחלט ולמה. אם אף מציע לא הסביר אותו, סוכן הנסיעות מוסיף את השורה. גם כל חיסכון שהוא יישם מופיע שם.
+5. כל רצון שלא נענה מופיע ב-`tradeoffs`, עם מה הוחלט ולמה. קוד כותב את השורות האלה מתוך התוכנית הסופית, ולכן הן תמיד תואמות לה. גם כל חיסכון שהוא יישם מופיע שם.
 
 ## מתי עוצרים ופונים לנועה (`infeasible`)
 כשאף יעד לא מגיע ל"אפשרי":

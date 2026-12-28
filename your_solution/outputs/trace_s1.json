@@ -38,7 +38,7 @@
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "Destination order: Eilat -> London. Eilat is ranked first because it requires no entry documents, leaves significantly more money after the cheapest trip, and accommodates Dana with a quiet hotel for everyone, whereas London requires additional entry documents and does not guarantee a quiet hotel for everyone.",
+    "summary": "Destination order: Eilat -> London. Eilat (ETH) is ranked first because it requires no entry documents, leaves substantial budget headroom, has a quiet hotel accessible for Dana, and satisfies all travelers' wishes. London (LON) is ranked second as it is significantly more expensive, leaves less budget for personal caps, requires entry documents, and lacks a suitable quiet hotel for Dana.",
     "round": 1
   },
   {
@@ -80,28 +80,28 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Days, self-check, attempt 1: 15 problems, fixing and trying again. noa is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time. and 12 more",
+    "summary": "Days, self-check, attempt 1: 11 problems, fixing and trying again. A-ETH-04 is open 17:00-19:00 on thu, planned 13:00-15:00; noa is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-07, 2027-03-10). Keep one and replace the others with a different activity or free time. and 8 more",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Days, self-check, attempt 2: 5 problems, fixing and trying again. A-ETH-05 has no vegetarian option; noa is in A-ETH-03 more than once (2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-03 more than once (2027-03-09, 2027-03-11). Keep one and replace the others with a different activity or free time. and 2 more",
+    "summary": "Days, self-check, attempt 2: 10 problems, fixing and trying again. Must leave by 16:00, but A-ETH-04 ends at 19:00; Must leave by 16:00, but A-ETH-04 ends at 19:00; Must leave by 16:00, but A-ETH-04 ends at 19:00 and 7 more",
     "round": 1
   },
   {
     "step": 14,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Days: 15 activities in 5 days (chose attempt 1 of 3)",
+    "summary": "Days: 7 activities in 5 days (chose attempt 3 of 3)",
     "round": 1
   },
   {
     "step": 15,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-04 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-11 (noa, dana, itai, ran, yael)",
+    "summary": "Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-01 on 2027-03-11 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
@@ -115,14 +115,14 @@
     "step": 17,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 17,795 ILS left",
+    "summary": "Approved, 22,445 ILS left",
     "round": 1
   },
   {
     "step": 18,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "The plan for Eilat is ready: 20,205 ILS of 38,000 ILS",
+    "summary": "The plan for Eilat is ready: 15,555 ILS of 38,000 ILS",
     "round": 1
   }
 ]

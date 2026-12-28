@@ -30,7 +30,8 @@ from agents.itinerary_agent import is_repeatable, propose_itinerary
 from agents.logistics_agent import propose_skeleton
 from agents.proposal_format import Stage, format_problems
 from common.llm_client import ask_llm
-from common.wishes import WISH_MATCHERS, unmet_wishes
+from common.tradeoffs import plan_tradeoffs
+from common.wishes import WISH_MATCHERS
 
 AGENT_NAME = "travel_agent"
 PROMPT_PATH = Path(__file__).parent / "prompts" / "travel_agent.md"
@@ -56,7 +57,6 @@ RELAX_LABEL = {"budget": "over budget", "abroad_only": "not abroad", "everyone_t
                "passport": "ignoring a passport rule"}
 SAVING_HE = {"cheaper_transport": "תחבורה זולה יותר", "cheaper_hotel": "מלון זול יותר",
              "share_room": "חדר משותף", "skip_activity": "ויתור על פעילות"}  # trade-offs are for Noa
-
 
 # --- The trace: one line per message ------------------------------------------------
 
@@ -390,11 +390,14 @@ def run_phase(ctx: Context, propose, phase: str) -> dict:
 
 def drop_repeats(plan: dict, activities: dict) -> tuple[dict, list[str]]:
     """Each traveler keeps the first visit to an activity; later visits lose that traveler, and an
-    item nobody is left in is removed. Meals may repeat. Only removes, so it can only make the plan cheaper."""
+    item nobody is left in (or nobody was ever in) is removed. Meals may repeat. Only removes, so it can only make the plan cheaper."""
     tidy, seen, removed = copy.deepcopy(plan), set(), []
     for day in tidy["days"]:
         kept_items = []
         for item in day["items"]:
+            if not item["traveler_ids"]:
+                removed.append(f"{item['activity_id']} on {day['date']} (nobody is in it)")
+                continue
             if is_repeatable(activities, item["activity_id"]):
                 kept_items.append(item)
                 continue
@@ -415,21 +418,12 @@ def tidy_days(ctx: Context, proposal: dict, round_: int) -> dict:
     then judge the tidy plan, and no saving is spent on money a repeat was wasting."""
     tidy, removed = drop_repeats(proposal, index_by_id(ctx.world["activities"]))
     if removed:
-        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}Removes repeats before checking (the same person in "
-                      f"the same activity twice keeps the first visit): {'; '.join(removed)}", round_)
+        ctx.trace.log(AGENT_NAME, "revise", f"{ctx.label}Tidies the days before checking (removes a second visit "
+                      f"to the same activity, and activities with nobody in them): {'; '.join(removed)}", round_)
     return tidy
 
 
 # --- The whole plan for one destination --------------------------------------------------
-
-def missing_wish_tradeoffs(ctx: Context, plan: dict, tradeoffs: list[dict]) -> list[dict]:
-    """No silent compromise: every wish nobody answered and nobody explained gets a trade-off line."""
-    explained = {t.get("traveler_id") for t in tradeoffs}
-    return [{"traveler_id": tid, "issue": f"הרצון \"{wish}\" לא נענה במלואו",
-             "decision": "התוכנית נשארה כך",
-             "reason": "סוכן הנסיעות מצא שזה מה שאפשר בתוך האילוצים והתקציב"}
-            for tid, wish in sorted(unmet_wishes(ctx.planning, ctx.world, plan)) if tid not in explained]
-
 
 def plan_destination(ctx: Context) -> dict:
     """Skeleton (Logistics) then days (Itinerary), each with up to 3 rounds. {ok, plan | problems}."""
@@ -452,14 +446,12 @@ def plan_destination(ctx: Context) -> dict:
         return days
 
     plan = days["proposal"]
-    tradeoffs = [t for t in (skeleton["notes"].get("tradeoffs") or []) + (days["notes"].get("tradeoffs") or [])
-                 if isinstance(t, dict) and t.get("issue")]
+    costs = calculate_costs(ctx.scenario, world, plan)
+    tradeoffs = plan_tradeoffs(ctx.planning, world, plan, costs)  # facts from the plan, not the models' own story
     for option in skeleton["savings"] + days["savings"]:
         tradeoffs.append({"issue": f"חיסכון: {SAVING_HE.get(option['action'], option['action'])}",
                           "decision": "סוכן הנסיעות יישם את החיסכון שסוכן התקציב הציע",
                           "reason": f"ההצעה לא נכנסה לתקציב אחרי {MAX_ROUNDS} סבבים; החיסכון חוסך {shekels(option['saves_total'])}"})
-    tradeoffs += missing_wish_tradeoffs(ctx, plan, tradeoffs)
-    costs = calculate_costs(ctx.scenario, world, plan)
     return {"ok": True, "plan": {**plan, "budget": {"total": costs["total"], "by_category": costs["by_category"]},
                                  "tradeoffs": tradeoffs}}
 

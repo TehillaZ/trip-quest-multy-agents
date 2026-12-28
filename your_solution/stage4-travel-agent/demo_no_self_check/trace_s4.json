@@ -80,280 +80,287 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Alternative 1 (Eilat, not abroad): Days: 12 activities in 5 days",
+    "summary": "Alternative 1 (Eilat, not abroad): Days: 10 activities in 5 days",
     "round": 1
   },
   {
     "step": 13,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Alternative 1 (Eilat, not abroad): Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-09 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-10 (noa, dana, itai, ran, yael)",
+    "summary": "Alternative 1 (Eilat, not abroad): Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-01 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-11 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
     "step": 14,
     "agent": "constraints",
-    "action": "veto",
-    "summary": "Alternative 1 (Eilat, not abroad): Vetoed: activity: A-ETH-07 needs at least 180 minutes",
+    "action": "approve",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved",
     "round": 1
   },
   {
     "step": 15,
     "agent": "budget",
     "action": "veto",
-    "summary": "Alternative 1 (Eilat, not abroad): Vetoed: group budget: Total 17825 ILS is over the group budget of 17000 ILS",
+    "summary": "Alternative 1 (Eilat, not abroad): Vetoed: group budget: Total 17005 ILS is over the group budget of 17000 ILS",
     "round": 1
   },
   {
     "step": 16,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Alternative 1 (Eilat, not abroad): Sends it back to itinerary (1 rule vetoes, 1 budget vetoes)",
+    "summary": "Alternative 1 (Eilat, not abroad): Sends it back to itinerary (0 rule vetoes, 1 budget vetoes)",
     "round": 2
   },
   {
     "step": 17,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Alternative 1 (Eilat, not abroad): Days: 8 activities in 5 days",
+    "summary": "Alternative 1 (Eilat, not abroad): Days: the model call failed (LLM call failed: 503 UNAVAILABLE), trying again in 30 seconds",
     "round": 2
   },
   {
     "step": 18,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "Alternative 1 (Eilat, not abroad): Approved",
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "Alternative 1 (Eilat, not abroad): Days: 7 activities in 5 days",
     "round": 2
   },
   {
     "step": 19,
-    "agent": "budget",
-    "action": "veto",
-    "summary": "Alternative 1 (Eilat, not abroad): Vetoed: group budget: Total 17025 ILS is over the group budget of 17000 ILS",
+    "agent": "constraints",
+    "action": "approve",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved",
     "round": 2
   },
   {
     "step": 20,
-    "agent": "travel_agent",
-    "action": "revise",
-    "summary": "Alternative 1 (Eilat, not abroad): Sends it back to itinerary (0 rule vetoes, 1 budget vetoes)",
-    "round": 3
+    "agent": "budget",
+    "action": "approve",
+    "summary": "Alternative 1 (Eilat, not abroad): Approved, 795 ILS left",
+    "round": 2
   },
   {
     "step": 21,
-    "agent": "itinerary",
-    "action": "revise",
-    "summary": "Alternative 1 (Eilat, not abroad): Days: 4 activities in 5 days",
-    "round": 3
-  },
-  {
-    "step": 22,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "Alternative 1 (Eilat, not abroad): Approved",
-    "round": 3
-  },
-  {
-    "step": 23,
-    "agent": "budget",
-    "action": "approve",
-    "summary": "Alternative 1 (Eilat, not abroad): Approved, 2,775 ILS left",
-    "round": 3
-  },
-  {
-    "step": 24,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "Alternative 1 (Eilat, not abroad): Ready: 14,225 ILS",
+    "summary": "Alternative 1 (Eilat, not abroad): Ready: 16,205 ILS",
     "round": 1
   },
   {
-    "step": 25,
+    "step": 22,
     "agent": "travel_agent",
     "action": "propose",
     "summary": "Alternative 2 (Athens, not everyone travels): Builds a complete plan",
     "round": 1
   },
   {
-    "step": 26,
+    "step": 23,
     "agent": "travel_agent",
     "action": "propose",
     "summary": "Alternative 2 (Athens, not everyone travels): Asks the Logistics Agent for a skeleton for Athens, up to 12,570 ILS for transport and hotel",
     "round": 1
   },
   {
-    "step": 27,
+    "step": 24,
     "agent": "logistics",
     "action": "propose",
-    "summary": "Alternative 2 (Athens, not everyone travels): Skeleton: T-ATH-F1 + T-ATH-R2 + T-ATH-R1, hotel H-ATH-2",
+    "summary": "Alternative 2 (Athens, not everyone travels): Skeleton: T-ATH-F1 + T-ATH-R2, hotel H-ATH-2",
     "round": 1
   },
   {
-    "step": 28,
+    "step": 25,
     "agent": "constraints",
     "action": "approve",
     "summary": "Alternative 2 (Athens, not everyone travels): Approved",
     "round": 1
   },
   {
-    "step": 29,
+    "step": 26,
     "agent": "budget",
     "action": "approve",
     "summary": "Alternative 2 (Athens, not everyone travels): Approved, 6,620 ILS left",
     "round": 1
   },
   {
-    "step": 30,
+    "step": 27,
     "agent": "travel_agent",
     "action": "propose",
     "summary": "Alternative 2 (Athens, not everyone travels): Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
-    "step": 31,
+    "step": 28,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "Alternative 2 (Athens, not everyone travels): Days: the model call failed (LLM call failed: 503 UNAVAILABLE), trying again in 30 seconds",
+    "round": 1
+  },
+  {
+    "step": 29,
     "agent": "itinerary",
     "action": "propose",
     "summary": "Alternative 2 (Athens, not everyone travels): Days: 14 activities in 5 days",
     "round": 1
   },
   {
-    "step": 32,
+    "step": 30,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Alternative 2 (Athens, not everyone travels): Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ATH-04 on 2027-03-09 (noa, dana, itai, ran); A-ATH-02 on 2027-03-10 (noa, dana, itai, ran); A-ATH-09 on 2027-03-11 (noa, dana, itai, ran)",
+    "summary": "Alternative 2 (Athens, not everyone travels): Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ATH-04 on 2027-03-08 (noa, dana, itai, ran); A-ATH-02 on 2027-03-09 (noa, dana, itai, ran); A-ATH-04 on 2027-03-09 (noa, dana, itai, ran); A-ATH-09 on 2027-03-10 (noa, dana, itai, ran); A-ATH-04 on 2027-03-10 (noa, dana, itai, ran); A-ATH-02 on 2027-03-11 (noa, dana, itai, ran); A-ATH-04 on 2027-03-11 (noa, dana, itai, ran)",
     "round": 1
   },
   {
-    "step": 33,
+    "step": 31,
     "agent": "constraints",
     "action": "approve",
     "summary": "Alternative 2 (Athens, not everyone travels): Approved",
     "round": 1
   },
   {
-    "step": 34,
+    "step": 32,
     "agent": "budget",
     "action": "approve",
-    "summary": "Alternative 2 (Athens, not everyone travels): Approved, 1,890 ILS left",
+    "summary": "Alternative 2 (Athens, not everyone travels): Approved, 3,200 ILS left",
     "round": 1
   },
   {
-    "step": 35,
+    "step": 33,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "Alternative 2 (Athens, not everyone travels): Ready: 15,110 ILS",
+    "summary": "Alternative 2 (Athens, not everyone travels): Ready: 13,800 ILS",
     "round": 1
   },
   {
-    "step": 36,
+    "step": 34,
     "agent": "travel_agent",
     "action": "propose",
     "summary": "Alternative 3 (London, over budget): Builds a complete plan",
     "round": 1
   },
   {
-    "step": 37,
+    "step": 35,
     "agent": "travel_agent",
     "action": "propose",
     "summary": "Alternative 3 (London, over budget): Asks the Logistics Agent for a skeleton for London, up to 22,278 ILS for transport and hotel",
     "round": 1
   },
   {
-    "step": 38,
+    "step": 36,
     "agent": "logistics",
     "action": "propose",
-    "summary": "Alternative 3 (London, over budget): Skeleton: T-LON-F1 + T-LON-R1, hotel H-LON-1",
+    "summary": "Alternative 3 (London, over budget): Skeleton: T-LON-F1 + T-LON-R2, hotel H-LON-1",
     "round": 1
   },
   {
-    "step": 39,
+    "step": 37,
     "agent": "constraints",
     "action": "approve",
     "summary": "Alternative 3 (London, over budget): Approved",
     "round": 1
   },
   {
-    "step": 40,
+    "step": 38,
     "agent": "budget",
     "action": "veto",
-    "summary": "Alternative 3 (London, over budget): Vetoed: no money left for activities: After transport, hotel and documents (26625 ILS) the group has 875 ILS left, less than 500 ILS per traveler for activities; no money left for activities: ran's transport, room and documents cost 5125 ILS, leaving 275 of their 5400 ILS cap; at least 500 ILS must stay for activities",
+    "summary": "Alternative 3 (London, over budget): Vetoed: no money left for activities: After transport, hotel and documents (26125 ILS) the group has 1375 ILS left, less than 500 ILS per traveler for activities; no money left for activities: ran's transport, room and documents cost 5025 ILS, leaving 375 of their 5400 ILS cap; at least 500 ILS must stay for activities",
     "round": 1
   },
   {
-    "step": 41,
+    "step": 39,
     "agent": "travel_agent",
     "action": "revise",
     "summary": "Alternative 3 (London, over budget): Sends it back to logistics (0 rule vetoes, 2 budget vetoes)",
     "round": 2
   },
   {
-    "step": 42,
+    "step": 40,
     "agent": "logistics",
     "action": "revise",
-    "summary": "Alternative 3 (London, over budget): Skeleton: T-LON-F2 + T-LON-R2, hotel H-LON-3",
+    "summary": "Alternative 3 (London, over budget): Skeleton: T-LON-F2 + T-LON-R2, hotel H-LON-2, H-LON-3",
     "round": 2
   },
   {
-    "step": 43,
+    "step": 41,
     "agent": "constraints",
     "action": "approve",
     "summary": "Alternative 3 (London, over budget): Approved",
     "round": 2
   },
   {
-    "step": 44,
+    "step": 42,
     "agent": "budget",
     "action": "approve",
-    "summary": "Alternative 3 (London, over budget): Approved, 6,195 ILS left",
+    "summary": "Alternative 3 (London, over budget): Approved, 4,355 ILS left",
     "round": 2
   },
   {
-    "step": 45,
+    "step": 43,
     "agent": "travel_agent",
     "action": "propose",
     "summary": "Alternative 3 (London, over budget): Skeleton approved. Asks the Itinerary Agent for the days",
     "round": 1
   },
   {
-    "step": 46,
+    "step": 44,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Alternative 3 (London, over budget): Days: 11 activities in 5 days",
+    "summary": "Alternative 3 (London, over budget): Days: 7 activities in 5 days",
+    "round": 1
+  },
+  {
+    "step": 45,
+    "agent": "constraints",
+    "action": "veto",
+    "summary": "Alternative 3 (London, over budget): Vetoed: overlap: In A-LON-01 and A-LON-05 at the same time on 2027-03-08; overlap: In A-LON-01 and A-LON-05 at the same time on 2027-03-08; overlap: In A-LON-01 and A-LON-05 at the same time on 2027-03-08; overlap: In A-LON-01 and A-LON-05 at the same time on 2027-03-08; overlap: In A-LON-01 and A-LON-05 at the same time on 2027-03-08",
+    "round": 1
+  },
+  {
+    "step": 46,
+    "agent": "budget",
+    "action": "veto",
+    "summary": "Alternative 3 (London, over budget): Vetoed: group budget: Total 27540 ILS is over the group budget of 27500 ILS; personal budget: ran's share 5530 ILS is over their personal budget of 5400 ILS",
     "round": 1
   },
   {
     "step": 47,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Alternative 3 (London, over budget): Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-LON-08 on 2027-03-09 (noa, itai, ran); A-LON-07 on 2027-03-10 (noa, dana, itai, ran, yael); A-LON-01 on 2027-03-11 (dana, yael)",
-    "round": 1
+    "summary": "Alternative 3 (London, over budget): Sends it back to itinerary (5 rule vetoes, 2 budget vetoes)",
+    "round": 2
   },
   {
     "step": 48,
-    "agent": "constraints",
-    "action": "approve",
-    "summary": "Alternative 3 (London, over budget): Approved",
-    "round": 1
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "Alternative 3 (London, over budget): Days: 7 activities in 5 days",
+    "round": 2
   },
   {
     "step": 49,
-    "agent": "budget",
+    "agent": "constraints",
     "action": "approve",
-    "summary": "Alternative 3 (London, over budget): Approved, 980 ILS left",
-    "round": 1
+    "summary": "Alternative 3 (London, over budget): Approved",
+    "round": 2
   },
   {
     "step": 50,
-    "agent": "travel_agent",
+    "agent": "budget",
     "action": "approve",
-    "summary": "Alternative 3 (London, over budget): Ready: 26,520 ILS",
-    "round": 1
+    "summary": "Alternative 3 (London, over budget): Approved, 770 ILS left",
+    "round": 2
   },
   {
     "step": 51,
     "agent": "travel_agent",
+    "action": "approve",
+    "summary": "Alternative 3 (London, over budget): Ready: 26,730 ILS",
+    "round": 1
+  },
+  {
+    "step": 52,
+    "agent": "travel_agent",
     "action": "escalate",
-    "summary": "No plan meets every constraint. Asking Noa to choose between 3 complete alternatives: (1) Eilat, 14,225 ILS, not abroad; (2) Athens, 15,110 ILS, not everyone travels; (3) London, 26,520 ILS, over budget",
+    "summary": "No plan meets every constraint. Asking Noa to choose between 3 complete alternatives: (1) Eilat, 16,205 ILS, not abroad; (2) Athens, 13,800 ILS, not everyone travels; (3) London, 26,730 ILS, over budget",
     "round": 1
   }
 ]

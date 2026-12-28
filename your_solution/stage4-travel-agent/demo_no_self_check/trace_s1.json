@@ -38,7 +38,7 @@
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "Destination order: Eilat -> London. Eilat is ranked first because it is a legal abroad-only destination in this context, has plenty of money left for activities, satisfies all wishes, requires no documents, and provides accessible quiet hotels for Dana. London is ranked second since it leaves much less money after the cheapest trip and lacks a quiet hotel suitable for everyone.",
+    "summary": "Destination order: Eilat -> London. Eilat (ETH) is ranked first because it requires no entry documents, has ample funds left over, satisfies all travelers' wishes, and has a quiet hotel suitable for Dana's mobility needs. London (LON) is ranked second due to high costs leaving less budget flexibility and lacking a guaranteed quiet hotel that fits Dana's strict accessibility needs.",
     "round": 1
   },
   {
@@ -87,7 +87,7 @@
     "step": 13,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-09 (noa, dana, itai, ran, yael); A-ETH-07 on 2027-03-09 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-10 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-04 on 2027-03-11 (noa, dana, itai, ran, yael)",
+    "summary": "Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-01 on 2027-03-09 (noa, dana, itai, ran, yael); A-ETH-07 on 2027-03-09 (itai, ran); A-ETH-08 on 2027-03-10 (noa, dana, itai, ran, yael); A-ETH-10 on 2027-03-10 (itai, ran); A-ETH-01 on 2027-03-11 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
@@ -101,14 +101,14 @@
     "step": 15,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 19,475 ILS left",
+    "summary": "Approved, 19,985 ILS left",
     "round": 1
   },
   {
     "step": 16,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "The plan for Eilat is ready: 18,525 ILS of 38,000 ILS",
+    "summary": "The plan for Eilat is ready: 18,015 ILS of 38,000 ILS",
     "round": 1
   }
 ]

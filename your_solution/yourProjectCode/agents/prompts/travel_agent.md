@@ -14,7 +14,7 @@ How to rank:
 1. A trip that gives every traveler something they wished for beats one that leaves someone out.
 2. Money left after the cheapest trip matters: little money left means personal caps will be hard to keep and the plan may fail.
 3. Prefer the simpler trip when the two are close (no entry documents, no long transfers).
-Put every candidate in the ranking, best first. The team tries them in this order and moves to the next one only if a plan cannot pass the checkers.
+Put EVERY candidate in the ranking, best first, even one you would not choose: `ranking` has exactly as many ids as `candidates`. The team tries them in this order and moves to the next one only if a plan cannot pass the checkers.
 
 Answer with JSON only, in exactly this shape:
 {

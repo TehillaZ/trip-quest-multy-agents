@@ -5,6 +5,7 @@ Part 2: check_skeleton()       - is a transport + hotel proposal legal for every
 Part 3: check_plan()           - the full plan: skeleton + daily activities + entry documents.
 """
 
+import re
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
@@ -13,6 +14,8 @@ from agents.proposal_format import Stage, format_problems
 from common.time_utils import add_months, parse_date, to_minutes, weekday_code
 
 AGENT_NAME = "constraints"
+# The data pack gives a fixed departure only as free text: "יציאה אחת ביום, 08:00" (one departure a day)
+FIXED_DEPARTURE = re.compile(r"יציאה אחת ביום, (\d{2}:\d{2})")
 
 
 class Verdict:
@@ -267,6 +270,12 @@ def opening_hours(activity: dict, weekday: str) -> tuple[str, str]:
     return (override[0], override[1]) if override else (activity["open"], activity["close"])
 
 
+def fixed_departure(activity: dict) -> str | None:
+    """'08:00' for an activity that leaves once a day at a set time (the jeep tour), else None."""
+    match = FIXED_DEPARTURE.search(activity.get("notes") or "")
+    return match.group(1) if match else None
+
+
 def free_time_window(world: dict, proposal: dict) -> tuple[dict, dict]:
     """Per traveler: earliest minute on day 1 (landing + transfer to the hotel) and
     latest minute on the last day (departure - check-in buffer - transfer to the airport)."""
@@ -292,7 +301,7 @@ def format_minutes(minutes: int) -> str:
 
 
 def check_activity_item(item: dict, activity: dict, day: date) -> list[Violation]:
-    """Rules about the activity itself: open that day, within opening hours, long enough."""
+    """Rules about the activity itself: open that day, within opening hours, on its departure, long enough."""
     weekday = weekday_code(day)
     activity_id = activity["id"]
     if weekday not in activity["days"]:
@@ -303,6 +312,9 @@ def check_activity_item(item: dict, activity: dict, day: date) -> list[Violation
     start, end = to_minutes(item["start"]), to_minutes(item["end"])
     if start < to_minutes(opens) or end > to_minutes(closes):
         violations.append(Violation(ViolationType.ACTIVITY, f"{activity_id} is open {opens}-{closes} on {weekday}, planned {item['start']}-{item['end']}", item_id=activity_id))
+    departure = fixed_departure(activity)
+    if departure and start != to_minutes(departure):
+        violations.append(Violation(ViolationType.ACTIVITY, f"{activity_id} leaves once a day, at {departure}, planned {item['start']}", item_id=activity_id))
     if end - start < activity["duration_min"]:
         violations.append(Violation(ViolationType.ACTIVITY, f"{activity_id} needs at least {activity['duration_min']} minutes", item_id=activity_id))
     return violations

@@ -75,22 +75,17 @@ When the checkers disagree (Budget says *"take the cheaper hotel"*, Constraints 
 6. ❌ **Vetoed?** The proposer gets the exact reasons and tries again, up to 3 rounds.
 7. ✅ **A plan is ready** only when both checkers approve it. Every wish that wasn't met is written down as a trade-off. Nothing is compromised silently.
 
-Every message between agents is logged in a **trace**. This is a real moment from s4, while the team builds the "Eilat instead of abroad" alternative
+Every message between agents is logged in a **trace**. This is a real moment from s4, while the team builds the "London, over budget" alternative
 (from the demo run, where the self-check is off so the vetoes between agents are easy to see):
 
 ```text
-🗓️ itinerary    propose  Days: 12 activities in 5 days
-🧭 travel_agent revise   Removes repeats before checking (the same person in the same activity twice keeps the first visit)
-⚖️ constraints  veto     activity: A-ETH-07 needs at least 180 minutes
-💰 budget       veto     group budget: Total 17825 ILS is over the group budget of 17000 ILS
-🧭 travel_agent revise   Sends it back to itinerary (1 rule vetoes, 1 budget vetoes)
-🗓️ itinerary    revise   Days: 8 activities in 5 days
+⚖️ constraints  veto     overlap: In A-LON-01 and A-LON-05 at the same time on 2027-03-08
+💰 budget       veto     Total 27540 ILS is over the group budget of 27500 ILS; ran's share 5530 ILS is over their personal budget of 5400 ILS
+🧭 travel_agent revise   Sends it back to itinerary (5 rule vetoes, 2 budget vetoes)
+🗓️ itinerary    revise   Days: 7 activities in 5 days
 ⚖️ constraints  approve  Approved
-💰 budget       veto     group budget: Total 17025 ILS is over the group budget of 17000 ILS
-🧭 travel_agent revise   Sends it back to itinerary (0 rule vetoes, 1 budget vetoes)
-🗓️ itinerary    revise   Days: 4 activities in 5 days
-⚖️ constraints  approve  Approved
-💰 budget       approve  Approved, 2,775 ILS left
+💰 budget       approve  Approved, 770 ILS left
+🧭 travel_agent approve  Ready: 26,730 ILS
 ```
 *(shortened)*
 
@@ -102,9 +97,9 @@ The official self-validator: **"הכול עבר. אפשר להגיש."** (*"Ever
 
 | Scenario | Result |
 |---|---|
-| s1 · Hitting the road | ✅ **Eilat**, 20,205 of 38,000 ILS |
-| s2 · A packed weekend | ✅ **Eilat**, 16,225 of 17,500 ILS. London is ruled out by the budget before anything is booked |
-| s3 · The fine print | ✅ **Eilat**, 17,385 of 30,000 ILS. The passport rule caught the tempting Athens |
+| s1 · Hitting the road | ✅ **Eilat**, 15,555 of 38,000 ILS |
+| s2 · A packed weekend | ✅ **Eilat**, 15,875 of 17,500 ILS. London is ruled out by the budget before anything is booked |
+| s3 · The fine print | ✅ **Eilat**, 21,605 of 30,000 ILS. The passport rule caught the tempting Athens |
 | s4 · Management's demands | 🛑 **No plan meets every demand**, so the team asks Noa |
 
 Is it luck? Each scenario ran **3 more times**: **12 of 12 runs passed**, always with the same answer.
@@ -115,9 +110,9 @@ Eilat isn't abroad. Athens won't let Yael in. London costs at least 21,305 ILS a
 Instead of a vague "impossible", the team builds **three complete, checked plans** and asks one question:
 
 > **Noa, it isn't possible to meet every demand at once. Which compromise do you prefer?**
-> 1. 🏖️ **Eilat**, 16,825 ILS: in Israel instead of abroad
-> 2. 🏛️ **Athens**, 14,650 ILS: without Yael
-> 3. 🎡 **London**, 26,595 ILS: 9,595 over the budget, and 775 over Ran's cap
+> 1. 🏖️ **Eilat**, 16,575 ILS: in Israel instead of abroad
+> 2. 🏛️ **Athens**, 14,780 ILS: without Yael
+> 3. 🎡 **London**, 26,650 ILS: 9,650 over the budget, and 760 over Ran's cap
 
 It will never offer *"ignore Yael's passport"*. That isn't a compromise: she wouldn't be allowed on the plane.
 
@@ -126,6 +121,7 @@ It will never offer *"ignore Yael's passport"*. That isn't a compromise: she wou
 ## Run it yourself
 
 Built with **Python 3** and the **Google Gemini API** (`gemini-2.5-flash`), with Claude Code as a coding assistant. Amazon Bedrock works too (one setting).
+In the final runs, Google answered `gemini-2.5-flash` requests with `gemini-3.5-flash-lite` (the API response says which model replied).
 
 From `your_solution/yourProjectCode`, in PowerShell (on macOS/Linux use `python3` and `source .venv/bin/activate`):
 
@@ -134,7 +130,7 @@ py -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt
 copy .env.example .env                    # put your GEMINI_API_KEY in .env
 python -m orchestrator.run s1 s2 s3 s4    # the whole team -> your_solution/outputs/
 python ../../instructions_and_data/selfValidationTool/validate.py
-python -m pytest -q                       # 178 automated tests, no API key needed
+python -m pytest -q                       # 186 automated tests, no API key needed
 ```
 
 Want to watch the agents argue? `python -m orchestrator.run --no-self-check` turns off each proposer's self-check, so the checkers have to catch the mistakes themselves: a bar planned at noon, 14 stairs for Dana, a broken date.

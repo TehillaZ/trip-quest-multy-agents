@@ -18,7 +18,8 @@ from datetime import timedelta
 from pathlib import Path
 
 from agents.budget_agent import check_budget
-from agents.constraints_agent import check_plan, format_minutes, free_time_window, index_by_id, opening_hours
+from agents.constraints_agent import (check_plan, fixed_departure, format_minutes, free_time_window, index_by_id,
+                                      opening_hours)
 from agents.constraints_filters import allowed_activities
 from agents.proposal_format import Stage, format_problems
 from agents.proposer import ask_with_self_check, broken_json_problems, explained_travelers
@@ -46,7 +47,8 @@ def traveler_view(traveler: dict) -> dict:
 def trip_dates(scenario: dict, activities: list[dict]) -> list[dict]:
     """Every date of the trip with the activities open THAT day and that day's real hours
     (Friday closes early, most places are closed on Shabbat). The model never reads `days` itself.
-    `latest_start` = close - duration: models get "15:15 + 3 hours" wrong, code does not."""
+    `latest_start` = close - duration: models get "15:15 + 3 hours" wrong, code does not.
+    An activity with one departure a day gets that time as its latest start."""
     day, end = parse_date(scenario["trip"]["start_date"]), parse_date(scenario["trip"]["end_date"])
     dates = []
     while day <= end:
@@ -55,7 +57,7 @@ def trip_dates(scenario: dict, activities: list[dict]) -> list[dict]:
         for activity in activities:
             if weekday in activity["days"]:
                 opens, closes = opening_hours(activity, weekday)
-                latest_start = format_minutes(to_minutes(closes) - activity["duration_min"])
+                latest_start = fixed_departure(activity) or format_minutes(to_minutes(closes) - activity["duration_min"])
                 open_today.append({"activity_id": activity["id"], "open": opens, "close": closes,
                                    "latest_start": latest_start})
         dates.append({"date": day.isoformat(), "weekday": weekday, "open_activities": open_today})

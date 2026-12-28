@@ -35,22 +35,22 @@
   ],
   "lodging": [
     {
-      "hotel_id": "H-ETH-2",
+      "hotel_id": "H-ETH-1",
       "check_in": "2027-03-11",
       "check_out": "2027-03-15",
       "rooms": [
         {
           "room_type": "double",
           "traveler_ids": [
-            "noa",
-            "yael"
+            "dana",
+            "ran"
           ]
         },
         {
           "room_type": "double",
           "traveler_ids": [
-            "dana",
-            "ran"
+            "noa",
+            "yael"
           ]
         },
         {
@@ -91,25 +91,13 @@
           ]
         },
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
           "activity_id": "A-ETH-07",
           "start": "20:30",
           "end": "23:30",
           "traveler_ids": [
-            "itai",
             "noa",
             "dana",
+            "itai",
             "ran",
             "yael"
           ]
@@ -119,18 +107,6 @@
     {
       "date": "2027-03-12",
       "items": [
-        {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
         {
           "activity_id": "A-ETH-06",
           "start": "12:30",
@@ -147,28 +123,15 @@
     },
     {
       "date": "2027-03-13",
-      "items": [
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "noa",
-            "dana",
-            "ran",
-            "yael"
-          ]
-        }
-      ]
+      "items": []
     },
     {
       "date": "2027-03-14",
       "items": [
         {
-          "activity_id": "A-ETH-02",
-          "start": "09:00",
-          "end": "14:00",
+          "activity_id": "A-ETH-08",
+          "start": "11:00",
+          "end": "13:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -178,9 +141,9 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "14:30",
-          "end": "16:00",
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -198,33 +161,26 @@
   ],
   "documents": [],
   "budget": {
-    "total": 16225,
+    "total": 15875,
     "by_category": {
       "transport": 2800,
-      "lodging": 7600,
-      "activities": 5825,
+      "lodging": 9600,
+      "activities": 3475,
       "documents": 0,
       "local_transport": 0
     }
   },
   "tradeoffs": [
     {
-      "traveler_id": "noa",
-      "issue": "מלון רועש ולא שקט",
-      "decision": "לינה במלון H-ETH-2",
-      "reason": "פשרה לטובת קרבה לחיי הילה עבור איתי ומגבלות הנגישות של דנה, בתקציב הכולל של הקבוצה"
-    },
-    {
-      "traveler_id": "ran",
-      "issue": "חריגה מהתקציב האישי בפעילויות הקודמות",
-      "decision": "הוצאה של רן מאחת הפעילויות היקרות ביום האחרון",
-      "reason": "עמידה במגבלת התקציב האישי של רן (עד 1240 ש\"ח)"
-    },
-    {
       "traveler_id": "itai",
-      "issue": "התאמה לתזונה צמחונית",
-      "decision": "החלפת מסעדת הבשרים במסעדה צמחונית",
-      "reason": "מניעת השתתפות איתי בפעילות שאינה מתאימה לדיאטה שלו"
+      "issue": "אין מלון קרוב לברים",
+      "decision": "לינה ב-H-ETH-1",
+      "reason": "H-ETH-1 הוא המלון השקט, ו-H-ETH-2 רועש. הקבוצה לא התפצלה בין מלונות"
+    },
+    {
+      "issue": "ימים בלי פעילות מתוכננת: 2027-03-13, 2027-03-15",
+      "decision": "זמן חופשי לכל הקבוצה",
+      "reason": "בתקציב הקבוצתי נשארו 1,625 ₪"
     }
   ]
 }

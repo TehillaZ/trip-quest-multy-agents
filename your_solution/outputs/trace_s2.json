@@ -52,7 +52,7 @@
     "step": 8,
     "agent": "logistics",
     "action": "propose",
-    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-2",
+    "summary": "Skeleton: T-ETH-F1 + T-ETH-R2, hotel H-ETH-1",
     "round": 1
   },
   {
@@ -66,7 +66,7 @@
     "step": 10,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 7,100 ILS left",
+    "summary": "Approved, 5,100 ILS left",
     "round": 1
   },
   {
@@ -80,28 +80,28 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Days, self-check, attempt 1: 17 problems, fixing and trying again. Your activities cost 7125 ILS in total; the most is 7100 ILS. Remove or shrink activities worth at least 25 ILS.; ran's activities cost 1425 ILS; the most is 1240 ILS. Take ran out of activities worth at least 185 ILS.; noa is in A-ETH-01 more than once (2027-03-11, 2027-03-13, 2027-03-15). Keep one and replace the others with a different activity or free time. and 14 more",
+    "summary": "Days, self-check, attempt 1: 7 problems, fixing and trying again. ran's activities cost 855 ILS; the most is 840 ILS. Take ran out of activities worth at least 15 ILS.; noa is in A-ETH-01 more than once (2027-03-11, 2027-03-12, 2027-03-13). Keep one and replace the others with a different activity or free time.; noa is in A-ETH-08 more than once (2027-03-14, 2027-03-15). Keep one and replace the others with a different activity or free time. and 4 more",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Days, self-check, attempt 2: 4 problems, fixing and trying again. A-ETH-03 is closed on sat (2027-03-13); A-ETH-09 has no vegetarian option; Your activities cost 7180 ILS in total; the most is 7100 ILS. Remove or shrink activities worth at least 80 ILS. and 1 more",
+    "summary": "Days, self-check, attempt 2: 6 problems, fixing and trying again. A-ETH-04 is open 17:00-19:00 on mon, planned 10:00-12:00; noa is in A-ETH-04 more than once (2027-03-14, 2027-03-15). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-04 more than once (2027-03-14, 2027-03-15). Keep one and replace the others with a different activity or free time. and 3 more",
     "round": 1
   },
   {
     "step": 14,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Days: 11 activities in 5 days (chose attempt 3 of 3)",
+    "summary": "Days: 7 activities in 5 days (chose attempt 3 of 3)",
     "round": 1
   },
   {
     "step": 15,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-01 on 2027-03-13 (noa, dana, itai, ran, yael); A-ETH-08 on 2027-03-15 (noa, dana, itai, yael)",
+    "summary": "Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-01 on 2027-03-15 (noa, yael)",
     "round": 1
   },
   {
@@ -115,14 +115,14 @@
     "step": 17,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 1,275 ILS left",
+    "summary": "Approved, 1,625 ILS left",
     "round": 1
   },
   {
     "step": 18,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "The plan for Eilat is ready: 16,225 ILS of 17,500 ILS",
+    "summary": "The plan for Eilat is ready: 15,875 ILS of 17,500 ILS",
     "round": 1
   }
 ]

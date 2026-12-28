@@ -145,3 +145,11 @@ def test_london_needs_eta_for_everyone(world):
 
 def test_eilat_needs_no_documents(world):
     assert check_documents(world, {"destination": "ETH", "documents": []}, EVERYONE) == []
+
+
+def test_the_jeep_tour_leaves_only_at_its_one_departure(world, s2, good_plan):
+    """Its notes say one departure a day, 08:00. 09:00-14:00 is inside opening hours, but there is no such tour."""
+    jeep = next(i for d in good_plan["days"] for i in d["items"] if i["activity_id"] == "A-ETH-02")
+    jeep["start"], jeep["end"] = "09:00", "14:00"
+    result = check_plan(s2, world, good_plan)
+    assert any("leaves once a day, at 08:00" in v["detail"] for v in result["violations"])

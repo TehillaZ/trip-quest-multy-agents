@@ -21,7 +21,7 @@ Guards the rules and the travelers: screens destinations by passport and entry r
 |---|---|---|
 | `screen_destinations` | Before booking | Destination allowed, `abroad_only`, passport rule per destination (none / Schengen +3 months / valid through stay) |
 | `check_skeleton` | After Logistics | One outbound + one return ticket per traveler on the right dates, service runs that weekday (Shabbat), one bed per night, room capacity, hotel stairs |
-| `check_plan` | After Itinerary | Everything above, plus: activity open that day and hours (incl. Friday hours), minimum duration, stairs, vegetarian food, time after landing and before the return trip, no overlaps, entry documents (UK ETA) |
+| `check_plan` | After Itinerary | Everything above, plus: activity open that day and hours (incl. Friday hours), a fixed departure (the jeep tour leaves only at 08:00), minimum duration, stairs, vegetarian food, time after landing and before the return trip, no overlaps, entry documents (UK ETA) |
 | `format_problems` | Before every check | Proposal shape: required fields, `YYYY-MM-DD` dates, `HH:MM` times. A malformed LLM answer becomes a `format` violation, never a crash |
 | `allowed_transport` / `allowed_hotels` / `allowed_activities` | Before proposing | Pre-filters for the proposers: only transport that runs on the needed days, hotels and activities marked with who may use them |
 
@@ -71,7 +71,7 @@ Writing the test input by hand, we planted a Saturday activity by mistake and th
 `rules.json` וחבילת הנתונים, לקריאה בלבד, ובודקים דטרמיניסטיים ב-Python:
 - **`screen_destinations`**, לפני ההזמנה: יעד מותר, `abroad_only`, וחוק הדרכון של כל יעד.
 - **`check_skeleton`**, אחרי הלוגיסטיקה: כרטיס הלוך וחזור לכל מטייל, טיסה שפועלת באותו יום (שבת), מיטה בכל לילה, גודל חדר ומדרגות במלון.
-- **`check_plan`**, אחרי המסלול: כל זה, ובנוסף שעות וימי פתיחה (כולל שישי), משך מינימלי, מדרגות, צמחונות, זמן אחרי הנחיתה ולפני טיסת החזור, חפיפות ומסמכי כניסה.
+- **`check_plan`**, אחרי המסלול: כל זה, ובנוסף שעות וימי פתיחה (כולל שישי), שעת יציאה קבועה (טיול הג'יפים יוצא רק ב-08:00), משך מינימלי, מדרגות, צמחונות, זמן אחרי הנחיתה ולפני טיסת החזור, חפיפות ומסמכי כניסה.
 - **`format_problems`**, לפני כל בדיקה: מבנה ההצעה. תשובה שבורה של המודל הופכת לפסילה ברורה, ולא לקריסה.
 - **פונקציות סינון למציעים**: רק טיסות שפועלות בימים הנכונים, ומלונות ופעילויות מסומנים במי מותר לו להשתמש בהם.
 

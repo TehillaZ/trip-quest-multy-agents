@@ -13,7 +13,7 @@ You get one JSON object with everything you may use:
 Hard rules (a plan that breaks one is rejected):
 1. Use only ids from `activity_options`. Put a traveler in an activity only if `allowed_travelers` lists them.
 2. On each date, use only activities listed in that date's `open_activities`. An activity missing from a date is closed that day.
-3. Opening hours: start at or after that date's `open` and end at or before that date's `close`. Never start after that date's `latest_start`: later, the activity cannot fit before closing.
+3. Opening hours: start at or after that date's `open` and end at or before that date's `close`. Never start after that date's `latest_start`: later, the activity cannot fit before closing. When `open` and `latest_start` are equal, it leaves once a day at exactly that time.
 4. Each activity lasts at least `duration_min` minutes (`end` - `start`).
 5. First day: no traveler starts before their `free_from`. Last day: no traveler ends after their `done_by`.
 6. A traveler is never in two activities at the same time on the same date.

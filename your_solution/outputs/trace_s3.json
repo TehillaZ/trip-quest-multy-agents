@@ -38,7 +38,7 @@
     "step": 6,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "Destination order: Eilat -> London. Eilat is ranked first because it fulfills all travelers' wishes, leaves a substantial budget surplus of 23,760 ILS, and requires no entry documents or complex travel. London is ranked second as it is significantly more expensive, leaves very little budget room, and lacks a suitable quiet hotel option for Dana.",
+    "summary": "Destination order: Eilat -> London. Eilat is ranked first because it requires no entry documents, offers a very large budget buffer for upgrades, and has a suitable quiet hotel for Dana. London is ranked second due to a much higher base cost leaving little money for personal caps, entry document requirements, and lacking a guaranteed quiet hotel accessible to Dana.",
     "round": 1
   },
   {
@@ -80,28 +80,28 @@
     "step": 12,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Days, self-check, attempt 1: 7 problems, fixing and trying again. noa is in A-ETH-01 more than once (2027-03-21, 2027-03-24). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-07 more than once (2027-03-21, 2027-03-23). Keep one and replace the others with a different activity or free time.; noa is in A-ETH-08 more than once (2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time. and 4 more",
+    "summary": "Days, self-check, attempt 1: 20 problems, fixing and trying again. noa is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time.; itai is in A-ETH-01 more than once (2027-03-21, 2027-03-23, 2027-03-25). Keep one and replace the others with a different activity or free time. and 17 more",
     "round": 1
   },
   {
     "step": 13,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Days, self-check, attempt 2: 6 problems, fixing and trying again. A-ETH-04 is open 17:00-19:00 on thu, planned 10:00-12:00; noa is in A-ETH-04 more than once (2027-03-22, 2027-03-25). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-04 more than once (2027-03-22, 2027-03-25). Keep one and replace the others with a different activity or free time. and 3 more",
+    "summary": "Days, self-check, attempt 2: 6 problems, fixing and trying again. A-ETH-04 is open 17:00-19:00 on thu, planned 10:00-12:00; noa is in A-ETH-04 more than once (2027-03-21, 2027-03-25). Keep one and replace the others with a different activity or free time.; dana is in A-ETH-04 more than once (2027-03-21, 2027-03-25). Keep one and replace the others with a different activity or free time. and 3 more",
     "round": 1
   },
   {
     "step": 14,
     "agent": "itinerary",
     "action": "revise",
-    "summary": "Days: 11 activities in 5 days (chose attempt 3 of 3)",
+    "summary": "Days: 15 activities in 5 days (chose attempt 3 of 3)",
     "round": 1
   },
   {
     "step": 15,
     "agent": "travel_agent",
     "action": "revise",
-    "summary": "Removes repeats before checking (the same person in the same activity twice keeps the first visit): A-ETH-08 on 2027-03-25 (noa, dana, itai, ran, yael)",
+    "summary": "Tidies the days before checking (removes a second visit to the same activity, and activities with nobody in them): A-ETH-08 on 2027-03-25 (noa, dana, itai, ran, yael)",
     "round": 1
   },
   {
@@ -115,14 +115,14 @@
     "step": 17,
     "agent": "budget",
     "action": "approve",
-    "summary": "Approved, 12,615 ILS left",
+    "summary": "Approved, 8,395 ILS left",
     "round": 1
   },
   {
     "step": 18,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "The plan for Eilat is ready: 17,385 ILS of 30,000 ILS",
+    "summary": "The plan for Eilat is ready: 21,605 ILS of 30,000 ILS",
     "round": 1
   }
 ]

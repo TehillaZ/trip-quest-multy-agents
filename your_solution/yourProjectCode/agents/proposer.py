@@ -43,6 +43,11 @@ def self_check_feedback(agent_name: str, problems: list[str], last: dict | None)
     return feedback
 
 
+def short_error(error: Exception) -> str:
+    """'429 RESOURCE_EXHAUSTED' for the trace; the full provider answer (a page of JSON) stays in the log."""
+    return str(error).split(". {", 1)[0]
+
+
 def ask_with_self_check(agent_name: str, ask, system_prompt: str, task: dict,
                         feedback: list[dict] | None, check_answer) -> dict:
     """Ask the model, self-check each answer, retry with the problems, return the best attempt.
@@ -58,7 +63,7 @@ def ask_with_self_check(agent_name: str, ask, system_prompt: str, task: dict,
             logger.exception("%s Agent: the LLM call failed", agent_name.capitalize())
             if tried:  # keep what we already have rather than lose it
                 break
-            return {"agent": agent_name, "error": f"LLM call failed: {error}", "attempts": 1}
+            return {"agent": agent_name, "error": f"LLM call failed: {short_error(error)}", "attempts": 1}
 
         attempt = check_answer(answer if isinstance(answer, dict) else {})
         tried.append(attempt)

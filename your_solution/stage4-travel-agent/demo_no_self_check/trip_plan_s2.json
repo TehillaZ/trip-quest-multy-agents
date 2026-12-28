@@ -35,14 +35,14 @@
   ],
   "lodging": [
     {
-      "hotel_id": "H-ETH-2",
+      "hotel_id": "H-ETH-1",
       "check_in": "2027-03-11",
       "check_out": "2027-03-15",
       "rooms": [
         {
           "room_type": "double",
           "traveler_ids": [
-            "itai",
+            "dana",
             "ran"
           ]
         },
@@ -56,7 +56,7 @@
         {
           "room_type": "single",
           "traveler_ids": [
-            "dana"
+            "itai"
           ]
         }
       ]
@@ -108,9 +108,9 @@
       "date": "2027-03-12",
       "items": [
         {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -120,15 +120,11 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
           "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
+            "itai"
           ]
         }
       ]
@@ -141,9 +137,21 @@
       "date": "2027-03-14",
       "items": [
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "15:00",
+          "end": "17:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -161,27 +169,26 @@
   ],
   "documents": [],
   "budget": {
-    "total": 13875,
+    "total": 15985,
     "by_category": {
       "transport": 2800,
-      "lodging": 7600,
-      "activities": 3475,
+      "lodging": 9600,
+      "activities": 3585,
       "documents": 0,
       "local_transport": 0
     }
   },
   "tradeoffs": [
     {
-      "traveler_id": "noa",
-      "issue": "רצון לשקט",
-      "decision": "לינה במלון H-ETH-2 שאינו שקט",
-      "reason": "המלון נבחר כדי לאפשר דרישות נגישות לדנה וקירבה לחיי הלילה לאיתי, וכן שמירה על מסגרת התקציב."
+      "traveler_id": "itai",
+      "issue": "אין מלון קרוב לברים",
+      "decision": "לינה ב-H-ETH-1",
+      "reason": "H-ETH-1 הוא המלון השקט, ו-H-ETH-2 רועש. הקבוצה לא התפצלה בין מלונות"
     },
     {
-      "traveler_id": "itai",
-      "issue": "לא השתתף בכל פעילויות חיי הילה האפשריות עקב מגבלות תקציב ומסגרת זמנים",
-      "decision": "השתתף בפעילויות בר ומועדון נבחרות",
-      "reason": "שמירה על מסגרת התקציב הכללית"
+      "issue": "ימים בלי פעילות מתוכננת: 2027-03-13, 2027-03-15",
+      "decision": "זמן חופשי לכל הקבוצה",
+      "reason": "בתקציב הקבוצתי נשארו 1,515 ₪"
     }
   ]
 }

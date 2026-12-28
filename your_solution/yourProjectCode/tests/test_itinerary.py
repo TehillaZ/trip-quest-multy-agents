@@ -85,10 +85,12 @@ def test_friday_comes_with_friday_hours(world, s2):
 
 
 def test_latest_start_is_worked_out_in_code(world, s2):
-    """The desert trip takes 300 minutes: on Friday (closes 14:00) it must start by 09:00."""
+    """The spa takes 120 minutes: on Friday (closes 14:00) it must start by 12:00.
+    The jeep tour leaves once a day, so its latest start is that departure, not close - duration."""
     day = next(d for d in build_itinerary_input(s2, world, SKELETON)["dates"] if d["date"] == "2027-03-12")
-    jeep = next(a for a in day["open_activities"] if a["activity_id"] == "A-ETH-02")
-    assert jeep["latest_start"] == "09:00"
+    latest = {a["activity_id"]: a["latest_start"] for a in day["open_activities"]}
+    assert latest["A-ETH-08"] == "12:00"
+    assert latest["A-ETH-02"] == "08:00"
 
 
 def test_model_no_longer_reads_opening_days_itself(world, s2):
@@ -338,3 +340,9 @@ def test_a_second_meal_at_the_same_restaurant_is_not_a_repeat(world):
                                  {"activity_id": "A-ETH-02", "traveler_ids": ["itai"]}]}]}
     problems = repeat_problems(world, plan)
     assert len(problems) == 1 and "A-ETH-02" in problems[0]
+
+
+def test_a_provider_error_is_short_in_the_trace():
+    from agents.proposer import short_error
+    assert short_error(RuntimeError("429 RESOURCE_EXHAUSTED. {'error': {'code': 429}}")) == "429 RESOURCE_EXHAUSTED"
+    assert short_error(RuntimeError("no network")) == "no network"

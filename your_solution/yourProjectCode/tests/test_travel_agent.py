@@ -108,9 +108,9 @@ def test_athens_alternative_names_who_stays_home(world):
 def test_missed_wishes_become_tradeoffs(world):
     """Empty days answer nobody's wish. The Travel Agent never compromises silently."""
     plan, _ = run_scenario(load_scenario("s2"), world, FAKE_TEAM)
-    wished = {(t["traveler_id"], t["issue"]) for t in plan["tradeoffs"]}
-    assert ("noa", 'הרצון "טבע" לא נענה במלואו') in wished
-    assert ("itai", 'הרצון "חיי לילה" לא נענה במלואו') in wished
+    wished = {(t.get("traveler_id"), t["issue"]) for t in plan["tradeoffs"]}
+    assert ("noa", 'הרצון "טבע" לא נענה בפעילויות') in wished
+    assert ("itai", 'הרצון "חיי לילה" לא נענה בפעילויות') in wished
 
 
 # --- the veto loop -----------------------------------------------------------------------
@@ -284,7 +284,7 @@ def test_repeated_visits_are_removed_and_rechecked(world, official):
     plan, trace = run_scenario(scenario, world, Team(fake_logistics, spa_twice, no_llm))
     visits = [i for d in plan["days"] for i in d["items"] if i["activity_id"] == "A-ETH-08"]
     assert len(visits) == 1 and visits[0]["traveler_ids"] == ["dana"]
-    line = next(e for e in trace if "Removes repeats" in e["summary"])
+    line = next(e for e in trace if "Tidies the days" in e["summary"])
     assert line["agent"] == "travel_agent" and "A-ETH-08 on 2027-03-14 (dana)" in line["summary"]
     checked = trace[trace.index(line) + 1]                  # the checkers see the tidy plan
     assert checked["agent"] == "constraints" and checked["action"] == "approve"
@@ -320,3 +320,23 @@ def test_the_trace_is_english_and_noas_parts_are_hebrew(world):
     hebrew = re.compile("[\u0590-\u05FF]")
     assert not [e["summary"] for e in trace if hebrew.search(e["summary"])]
     assert hebrew.search(plan["question_for_human"]) and all(hebrew.search(a["summary"]) for a in plan["alternatives"])
+
+
+# --- found by reading the plans by hand: the official validator does not check these ---------
+
+def test_an_activity_with_nobody_in_it_is_removed_even_a_meal():
+    from agents.travel_agent import drop_repeats
+    plan = {"days": [{"date": "d1", "items": [{"activity_id": "FOOD", "traveler_ids": []}]}]}
+    tidy, removed = drop_repeats(plan, {"FOOD": {"category": "food"}})
+    assert tidy["days"][0]["items"] == [] and removed == ["FOOD on d1 (nobody is in it)"]
+
+
+def test_tradeoffs_come_from_the_plan_not_from_the_model(world):
+    """The model claims Ran was taken out of an activity. No such thing in the plan, so Noa never reads it."""
+    def storyteller(scenario, world_, skeleton, feedback=None):
+        result = empty_days(scenario, world_, skeleton)
+        result["notes"] = {"tradeoffs": [{"traveler_id": "ran", "issue": "a story", "decision": "-", "reason": "-"}]}
+        return result
+
+    plan, _ = run_scenario(load_scenario("s2"), world, Team(fake_logistics, storyteller, no_llm))
+    assert not any(t["issue"] == "a story" for t in plan["tradeoffs"])

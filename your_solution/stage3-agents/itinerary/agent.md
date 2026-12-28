@@ -9,7 +9,7 @@ Fills an approved skeleton with daily activities: who does what, on which date, 
 - `feedback` (optional): violations from the checkers on the previous plan.
 
 What the model actually receives (`build_itinerary_input`) is built in code, so the model chooses and code calculates:
-- **for every date, only the activities open that day**, with that day's real hours (Friday closes early, most places are closed on Shabbat) and a `latest_start` (close - duration),
+- **for every date, only the activities open that day**, with that day's real hours (Friday closes early, most places are closed on Shabbat) and a `latest_start` (close - duration, or the departure time of a tour that leaves once a day),
 - **only activities someone may join**, each with `allowed_travelers` (stairs and diet already filtered by the Constraints Agent's `allowed_activities`), and only travelers who are on this trip,
 - `time_limits`: when each traveler reaches the hotel on day 1 (landing + transfer) and when they must leave on the last day (departure - check-in buffer - transfer),
 - `activity_money`: what is left for activities after transport, rooms, local transport and entry documents, for the group and for each capped traveler.
@@ -61,7 +61,7 @@ You get one JSON object with everything you may use:
 Hard rules (a plan that breaks one is rejected):
 1. Use only ids from `activity_options`. Put a traveler in an activity only if `allowed_travelers` lists them.
 2. On each date, use only activities listed in that date's `open_activities`. An activity missing from a date is closed that day.
-3. Opening hours: start at or after that date's `open` and end at or before that date's `close`. Never start after that date's `latest_start`: later, the activity cannot fit before closing.
+3. Opening hours: start at or after that date's `open` and end at or before that date's `close`. Never start after that date's `latest_start`: later, the activity cannot fit before closing. When `open` and `latest_start` are equal, it leaves once a day at exactly that time.
 4. Each activity lasts at least `duration_min` minutes (`end` - `start`).
 5. First day: no traveler starts before their `free_from`. Last day: no traveler ends after their `done_by`.
 6. A traveler is never in two activities at the same time on the same date.
@@ -142,7 +142,7 @@ Covered by 28 automated tests with a fake LLM (`yourProjectCode/tests/test_itine
 - **משוב** (לא חובה): הפסילות מהסבב הקודם.
 
 מה שהמודל באמת מקבל נבנה בקוד. **המודל בוחר, והקוד מחשב:**
-- **לכל תאריך, רק הפעילויות שפתוחות באותו יום**, עם השעות האמיתיות של אותו יום (שישי נסגר מוקדם, רוב המקומות סגורים בשבת), ו**שעת התחלה אחרונה** (שעת סגירה פחות משך הפעילות).
+- **לכל תאריך, רק הפעילויות שפתוחות באותו יום**, עם השעות האמיתיות של אותו יום (שישי נסגר מוקדם, רוב המקומות סגורים בשבת), ו**שעת התחלה אחרונה** (שעת סגירה פחות משך הפעילות, או שעת היציאה של סיור שיוצא פעם אחת ביום).
 - **רק פעילויות שמישהו יכול להצטרף אליהן**, ולכל אחת רשימה של מי מותר לו (מדרגות ותזונה כבר מסוננות בקוד).
 - **חלון זמן:** מתי כל מטייל מגיע למלון ביום הראשון, ומתי הוא חייב לצאת ביום האחרון.
 - **כסף לפעילויות:** כמה נשאר אחרי טיסות, חדרים, תחבורה מקומית ומסמכים, לקבוצה ולכל מטייל עם תקרה.
